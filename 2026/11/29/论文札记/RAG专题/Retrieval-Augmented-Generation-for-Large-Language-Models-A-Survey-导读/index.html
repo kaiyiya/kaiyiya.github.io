@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>Retrieval-Augmented Generation for Large Language Models: A Survey 导读 | 飞向月球的猫</title><meta name="keywords" content="RAG 导读 Retrieval-Augmented Generation"><meta name="author" content="飞向月球的猫"><meta name="copyright" content="飞向月球的猫"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f9fe"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="Retrieval-Augmented Generation for Large Language Models: A Survey 导读"><meta name="application-name" content="Retrieval-Augmented Generation for Large Language Models: A Survey 导读"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7f9fe"><meta property="og:type" content="article"><meta property="og:title" content="Retrieval-Augmented Generation for Large Language Models: A Survey 导读"><meta property="og:url" content="https://kaiyiya.github.io/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/index.html"><meta property="og:site_name" content="飞向月球的猫"><meta property="og:description" content="Gao 等人 RAG 综述导读：Naive &amp;#x2F; Advanced &amp;#x2F; Modular RAG。"><meta property="og:locale" content="zh-CN"><meta property="og:image" content="https://bu.dusays.com/2026/11/21/6b01b30f69eb2.jpg"><meta property="article:author" content="飞向月球的猫"><meta property="article:tag" content="技术笔记 论文札记 读书 随笔 Agent 企业知识库"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://bu.dusays.com/2026/11/21/6b01b30f69eb2.jpg"><meta name="description" content="Gao 等人 RAG 综述导读：Naive &amp;#x2F; Advanced &amp;#x2F; Modular RAG。"><link rel="shortcut icon" href="/img/icon_man.png"><link rel="canonical" href="https://kaiyiya.github.io/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/"><link rel="preconnect" href="//cdn.cbd.int"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.cbd.int/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/anzhiyu-theme-static@1.0.0/swiper/swiper.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  linkPageTop: undefined,
+  peoplecanvas: undefined,
+  postHeadAiDescription: undefined,
+  diytitle: {"enable":true,"leaveTitle":"w(ﾟДﾟ)w 不要走！再看看嘛！","backTitle":"♪(^∇^*)欢迎肥来！"},
+  LA51: undefined,
+  greetingBox: undefined,
+  twikooEnvId: '',
+  commentBarrageConfig:undefined,
+  music_page_default: "nav_music",
+  root: '/',
+  preloader: {"source":3},
+  friends_vue_info: undefined,
+  navMusic: false,
+  mainTone: undefined,
+  authorStatus: {"skills":["🤖 Agent 应用开发","📚 企业知识库与 RAG","📄 论文阅读与札记","🎓 在职读研慢慢啃","🧠 把模糊问题拆清楚","🏃 脚踏实地行动派","✍️ 读书与长期规划"]},
+  algolia: {"appId":"Z7A3XW4R2I","apiKey":"12db1ad54372045549ef465881c17e743","indexName":"my-hexo-blog","hits":{"per_page":6},"languages":{"input_placeholder":"输入关键词后按下回车查找","hits_empty":"找不到您查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
+  noticeOutdate: {"limitDay":800,"position":"top","messagePrev":"距离上次更新已过去","messageNext":"天，文中部分内容可能已过时。"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":330},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    simplehomepage: true,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"作者: 飞向月球的猫","link":"链接: ","source":"来源: 飞向月球的猫","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。","copySuccess":"复制成功，复制和转载请标注本文地址"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: true,
+  shortcutKey: undefined,
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  configTitle: '飞向月球的猫',
+  title: 'Retrieval-Augmented Generation for Large Language Models: A Survey 导读',
+  postAI: '',
+  pageFillDescription: 'TLTR, 摘要, 引言, RAG的定义, RAG 框架, Naive RAG, Advanced RAG, 模块化RAG（Modular RAG）, 检索, 增强语义表示, 对齐查询和文档, 对齐检索器和LLM, Adapters（适配器）, 生成（Generation）, 使用LLM进行检索后处理, 为RAG微调LLM, RAG中的增强, RAG增强阶段, 增强来源, 增强过程, RAG与微调, 未来展望, RAG的未来挑战, RAG的模态扩展, RAG生态系统, 技术栈, 结论原文本文综述了检索增强生成技术在提升大型语言模型性能方面的进展通过结合的内在知识和外部数据库的非参数化数据提高了模型在知识密集型任务中的准确性和可信度文章详细讨论了的三个发展阶段初级高级和模块化并分析了其在检索生成和增强技术方面的关键组件此外文章还探讨了在多模态领域的扩展以及如何通过改进评估方法来适应其不断发展的应用范围最后文章强调了生态系统的增长以及为了充分利用技术需要进一步的研究和开发摘要大型语言模型如系列和系列在自然语言处理领域取得了显著的成功但它们面临着幻觉过时知识和不透明不可追溯的推理过程等挑战检索增强生成通过整合外部数据库的知识作为一种有前景的解决方案增强了模型的准确性和可信度特别是对于知识密集型任务将的内在知识与外部数据库的庞大动态的知识库相结合这篇综述论文详细考察了范式的进展包括和它仔细审查了框架的三个组成部分检索生成和增强技术论文强调了这些关键组件中嵌入的最新技术提供了对系统进展的深刻理解此外本文介绍了评估模型的指标和基准以及最新的评估框架最后论文描绘了未来的研究方向包括识别挑战扩展多模态性和基础设施及其生态系统的发展引言如系列和系列在各种基准测试中表现出色但它们在处理特定领域或高度专业化的查询时存在显著局限性一个常见问题是生成不正确的信息或称为幻觉这些缺陷强调了在没有额外信息的情况下将作为黑盒解决方案部署在现实生产环境中的不切实际通过将外部数据检索整合到生成过程中从而提高了模型提供准确和相关响应的能力涉及一个初始检索步骤其中查询外部数据源以获取相关信息然后再进行回答问题或生成文本这个过程不仅为后续的生成阶段提供信息而且确保响应基于检索到的可解释性从而显著提高了输出的准确性和相关性初始阶段年前后的研究主要集中在如何通过预训练模型来增强语言模型的知识这一时期的工作主要是探索如何将额外的知识融入到语言模型中以提高其性能这个阶段的研究为奠定了基础主要集中在优化预训练方法上相对休眠期年至年在这个阶段的研究进展相对缓慢主要是因为等大型语言模型尚未出现研究者们对的兴趣有限在这段时间里的相关研究主要集中在如何提高检索的质量和效率时代年至年随着的出现研究迎来了一个转折点研究者们开始关注如何利用来提高的可控性和适应性在这个阶段的研究主要集中在推理过程上尤其是如何通过检索来增强模型的生成能力及以后年至今随着等更先进的语言模型的推出技术经历了显著的变革研究的重点转向了结合和微调的混合方法同时仍有一部分人继续专注于优化预训练方法这个阶段的技术更加注重实用性和高效性研究者们开始探索如何将应用于实际问题以及如何通过来解决在特定任务上的性能瓶颈的定义的定义可以从其工作流程中总结出来如图二中的工作流示例用户询问关于一个最近的高调事件例如首席执行官的突然解雇和复职这引起了公众的广泛讨论作为最著名和广泛使用的受到其预训练数据的限制缺乏对最近事件的了解通过从外部知识库检索最新的文档摘要来解决这一差距这些文章与初始问题一起被合并成一个丰富的提示使能够综合出一个知情的回应这个例子说明了过程展示了它通过实时信息检索增强模型响应的能力通过各种创新方法得到了丰富这些方法解决了检索什么何时检索和如何使用检索到的信息等关键问题是一种通过整合外部知识库来增强的范式它采用协同方法结合信息检索机制和上下文学习来提升的性能在这个框架中用户发起的查询通过搜索算法触发相关信息的检索然后将这些信息编织到的提示中为生成过程提供额外的上下文的关键优势在于它消除了对进行任务特定应用的重新训练的需要开发者可以添加一个外部知识库丰富输入从而提高模型输出的精确度由于其高度实用性和低门槛已成为系统中最受欢迎的架构之一许多对话产品几乎完全建立在之上工作流程包括三个关键步骤首先语料库被分割成离散的块然后利用编码器模型构建这些块的向量索引其次根据查询和索引块的向量相似性识别和检索块最后模型根据从检索到的块中获得的上下文信息合成响应这些步骤构成了过程的基本框架支撑其信息检索和上下文感知生成能力索引检索生成三个工作流程框架的研究范式一直在进化可以总结为三大类和模块化不论是在效果上还是性价比上都比单独使用要好得多当然也有部分问题和的发展的出现就是为了解决在使用上出现的缺点朴素研究范式代表了最早的方法论它在广泛采用后不久就获得了显著地位朴素遵循一个传统的过程包括索引检索和生成它也被描述为一个检索阅读框架索引索引过程是数据准备中的一个关键初始步骤它在离线状态下进行并涉及多个阶段它从数据索引开始原始数据被清洗和提取各种文件格式如和被转换成标准化的纯文本为了适应语言模型的上下文限制这些文本随后被分割成更小更易于管理的块这个过程被称为分块这些块随后通过一个嵌入模型转换为向量表示模型因其在推理效率和模型大小之间的平衡而被选择这有助于在检索阶段进行相似性比较最后创建一个索引来存储这些文本块及其向量嵌入作为键值对这允许高效和可扩展的搜索能力检索在收到用户查询后系统使用与索引阶段相同的编码模型将输入转换为向量表示然后计算查询向量与索引语料库中向量化块之间的相似度分数系统优先检索与查询最相似的前个块这些块随后被用作扩展的上下文基础以解决用户的请求生成提出的查询和选定的文档被渲染成一个提示大型语言模型生成回答模型的回答方法可能因任务特定标准而异允许它要么利用其内在的参数知识要么将其回应限制在提供的文档内包含的信息在持续对话的情况下任何现有的对话历史可以被整合到提示中使模型能够有效地参与多轮对话互动朴素的缺陷朴素在三个关键领域面临重大挑战检索生成和增强检索质量提出了多种挑战包括低精度导致检索到的块与查询不一致可能出现幻觉或空中掉物等问题低召回率也会出现导致无法检索到所有相关块从而阻碍了构建全面回应的能力过时的信息进一步加剧了问题可能导致检索结果不准确回答生成质量呈现幻觉挑战模型生成的答案没有基于提供的上下文以及模型输出中可能出现的无关上下文和潜在的有害或偏见问题增强过程在有效地将检索到的段落的上下文与当前生成任务整合方面也面临挑战可能导致输出不连贯或不连贯冗余和重复也是问题特别是当多个检索到的段落包含相似信息时会导致生成的回应内容重复辨别多个检索到的段落对生成任务的重要性和相关性是另一个挑战需要适当平衡每个段落的价值此外调和写作风格和语调的差异以确保输出的一致性至关重要最后生成模型过度依赖增强信息的风险可能导致输出仅重复检索到的内容而没有提供新的价值或综合信息是为了解决的不足而开发的它实现了预检索和后检索策略为了解决在索引过程中遇到的挑战改进了其索引方法使用了滑动窗口细粒度分割和元数据等技术它还引入了各种方法来优化检索过程预检索过程优化数据索引优化数据索引的目标是提高被索引内容的质量这涉及五种主要策略增强数据粒度优化索引结构添加元数据对齐优化和混合检索增强数据粒度旨在提高文本的标准化一致性事实准确性和丰富上下文以改善系统的性能这包括移除无关信息消除实体和术语的歧义确认事实准确性保持上下文和更新过时文档优化索引结构涉及调整块的大小以捕获相关上下文跨多个索引路径查询并利用图结构中的节点关系来捕获相关上下文添加元数据信息涉及将引用的元数据如日期和目的整合到块中以用于过滤并整合章节和子部分的参考元数据以提高检索效率对齐优化通过在文档中引入假设性问题来解决文档之间的对齐问题和差异混合检索指通过多路召回的方式进行检索融合例如的和深度学习模型的方式检索在检索阶段主要关注点是通过计算查询和块之间的相似度来识别适当的上下文嵌入模型是这个过程的核心在高级中嵌入模型有优化的潜力微调嵌入模型微调嵌入模型显著影响系统中检索内容的相关性这个过程涉及定制嵌入模型以增强特定领域背景下的检索相关性特别是对于处理不断演变或罕见术语的专业领域例如嵌入模型是一个可以微调以优化检索相关性的高性能嵌入模型微调训练数据可以使用像这样的语言模型生成以形成基于文档块的问题然后用作微调对动态嵌入适应于单词使用的上下文与静态嵌入不同后者为每个单词使用单一向量例如在等模型中同一个词可以根据周围的词有不同的嵌入的模型是一个复杂的动态嵌入模型能够捕捉上下文理解检索后处理从数据库检索到有价值的上下文后关键是将其与查询合并作为的输入同时解决上下文窗口限制带来的挑战简单地一次性向展示所有相关文档可能会超出上下文窗口限制引入噪声并妨碍对关键信息的关注需要对检索到的内容进行额外处理以解决这些问题重新排名检索到的信息将最相关内容重新定位到提示的边缘是一个关键策略这个概念已经在和等框架中实现例如多样性优先考虑基于文档多样性的重新排序而则交替将最佳文档放在上下文窗口的开头和结尾此外和等方法重新计算相关文本和查询之间的语义相似度解决了解释基于向量的模拟搜索的语义相似度的挑战提示压缩研究表明检索文档中的噪声对性能有不利影响在后处理中重点是压缩无关上下文突出关键段落并减少整体上下文长度例如和等方法利用小型语言模型计算提示的互信息或困惑度估计元素的重要性通过在不同粒度上训练压缩器来解决这个问题而和设计了摘要技术以增强对关键信息的感知特别是在处理广泛上下文时模块化模块化结构与传统的朴素框架不同提供了更大的灵活性和适应性它整合了各种方法来增强功能模块例如加入搜索模块进行相似性检索并在检索器中应用微调方法重构的模块和迭代方法已被开发出来以解决特定问题模块化范式在领域越来越成为常态允许通过多个模块进行序列化流水线或端到端训练然而模块化并非独立存在高级是模块化的一种特殊形式而朴素本身是高级的一个特例这三种范式之间的关系是继承和发展新模块搜索模块与朴素高级中的相似性检索不同搜索模块针对特定场景进行定制并结合了对额外语料库的直接搜索这种整合是通过生成的代码或等查询语言以及其他自定义工具实现的这些搜索的数据源可以包括搜索引擎文本数据表格数据和知识图谱记忆模块该模块利用的记忆能力来指导检索方法涉及识别与当前输入最相似的记忆利用检索增强的生成器迭代地创建一个无界记忆池结合原始问题和双重问题通过使用一个利用自身输出来改进自身的检索增强生成模型文本在推理过程中与数据分布更加对齐因此模型自己的输出被用来代替训练数据融合通过使用大模型技术对用户的原始和历史对话信息进行扩写改写生成从而增强了传统搜索系统解决了它们的局限性这种方法不仅捕捉用户寻求的显式信息还揭示了更深层次的变革性的知识融合过程涉及原始查询和扩展查询的并行向量搜索智能重排以优化结果并将最佳结果与新查询配对这种复杂方法确保搜索结果与用户的显式和隐式意图紧密对齐从而发现更有洞察力和相关性的信息路由系统的检索过程利用了不同领域语言和格式的多样化来源这些来源可以根据情况交替或合并查询路由决定了用户查询的后续动作选项包括摘要搜索特定数据库或将不同路径合并为单一响应查询路由器还为查询选择合适的数据存储可能包括向量存储图数据库或关系数据库或层次化的索引例如用于多文档存储的摘要索引和文档块向量索引查询路由器的决策是通过调用预定义并执行的它将查询定向到所选的索引预测它解决了检索内容中常见的冗余和噪声问题该模块不直接从数据源检索而是利用生成必要的上下文生成的内容比通过直接检索获得的内容更可能包含相关信息任务适配器该模块专注于将适配到各种下游任务自动化了从预构建的数据池中检索零样本任务输入的提示从而提高了跨任务和模型的通用性同时利用作为少量样本查询生成器并基于生成的数据创建特定任务的检索器通过利用的泛化能力它使得能够用最少的示例开发特定任务的端到端检索器模块化通过引入新的模块和方法提供了一种灵活的方式来增强和定制系统这些模块包括搜索模块记忆模块融合路由和预测它们共同工作以提高检索的效率和质量此外任务适配器模块使得能够适应不同的下游任务提高了系统的通用性和实用性这种模块化的方法允许研究者和开发者根据特定需求定制系统从而在各种应用场景中实现更好的性能新模式模块化的组织结构高度适应性强允许在过程中替换或重新排列模块以适应特定的问题背景朴素和高级都可以被视为由一些固定模块组成如图所示朴素主要由检索和阅读模块组成典型的高级模式在朴素的基础上增加了重写和重排模块然而总的来说模块化享有更大的多样性和灵活性当前研究主要探索两种组织范式第一种涉及添加或替换模块而第二种专注于调整模块之间的组织流程这种灵活性使得过程能够有效地解决广泛的任务添加或替换模块引入或替换模块的策略涉及在保持检索阅读过程的核心结构的同时整合额外的模块以增强特定功能模型引入了重写检索阅读过程利用的性能作为重写模块的强化学习激励这使得重写器能够微调检索查询从而提高阅读器的下游任务性能同样可以在等方法中选择性地交换模块其中的生成模块取代了检索模块方法将外部检索转化为从模型权重中检索要求最初记忆特定任务的信息然后产生能够处理知识密集型自然语言处理任务的输出调整模块之间的流程在模块流程调整领域重点是增强语言模型和检索模型之间的互动框架将上下文学习系统视为一个明确的程序而不是最终的任务提示从而更有效地处理知识密集型任务方法利用生成的内容指导检索在检索阅读检索阅读流程中迭代实施检索增强生成和生成增强检索这种方法展示了一种创新的方式即使用一个模块的输出来改善另一个模块的功能优化流水线检索过程的优化旨在提高系统中信息的效率和质量当前研究集中在整合多样化的搜索技术精炼检索步骤融入认知回溯实施多功能查询策略和利用嵌入相似性这些努力共同旨在在检索效率和系统中上下文信息深度之间实现平衡混合搜索探索系统通过智能整合各种技术包括基于关键词的搜索语义搜索和向量搜索来优化其性能这种方法利用每种方法的独特优势以适应多样化的查询类型和信息需求确保持续检索到高度相关和内容丰富的信息混合搜索的使用作为检索策略的有力补充从而增强了流水线的整体效能递归检索和查询引擎递归检索涉及在初始检索阶段获取较小的块以捕获关键的语义含义随后在过程的后期阶段向提供包含更多上下文信息的较大块这种两步检索方法有助于在效率和提供丰富上下文的响应之间取得平衡子查询根据场景可以采用各种查询策略例如使用等框架提供的查询引擎利用树查询使用向量查询或执行块的简单顺序查询假设文档嵌入基于这样一个信念生成的答案可能在嵌入空间中比直接查询更接近使用为查询创建一个假设性文档答案嵌入这个文档并使用结果嵌入来检索与假设文档相似的真实文档这种方法不是基于查询寻求嵌入相似性而是关注从一个答案到另一个答案的嵌入相似性然而它可能不会始终产生理想的结果特别是当语言模型对主题不熟悉时可能导致更多错误实例检索在的背景下从数据源高效地检索相关文档至关重要然而创建一个熟练的检索器面临着重大挑战本节将探讨三个基本问题如何实现准确的语义表示什么方法可以对齐查询和文档的语义空间如何使检索器的输出与大型语言模型的偏好对齐增强语义表示在中语义空间至关重要因为它涉及查询和文档的多维映射在这个语义空间中的检索准确性显著影响的结果本节将介绍两种构建准确语义空间的方法块优化管理外部文档的初始步骤涉及将它们分解成较小的块以提取细粒度特征然后嵌入这些特征以表示它们的语义然而嵌入过大或过小的文本块可能导致次优结果因此确定语料库中文档的最优块大小对于确保检索结果的准确性和相关性至关重要选择合适的分块策略需要仔细考虑几个关键因素如索引内容的性质嵌入模型及其最佳块大小用户查询的预期长度和复杂性以及特定应用对检索结果的利用例如分块模型的选择应基于内容的长度无论它是长还是短此外不同的嵌入模型在不同块大小下表现出不同的性能特征例如在处理单个句子时表现更好而在处理包含或个标记的块时表现出色此外用户输入问题的长短和复杂性以及应用的具体需求例如语义搜索或问答也会影响分块策略的选择这个选择可以直接受到所选的标记限制的影响需要调整块大小实际上获得精确的查询结果涉及灵活应用不同的分块策略没有一种通用最佳策略只有最适合特定上下文的策略当前领域的研究探索了各种块优化技术旨在提高检索效率和准确性其中一种方法涉及使用滑动窗口技术通过在多个检索过程中合并全局相关信息来实现分层检索另一种策略称为方法在初始搜索阶段使用小文本块随后为语言模型提供更大的相关文本块进行处理抽象嵌入技术根据文档摘要或摘要优先进行前检索提供对整个文档上下文的全面理解此外元数据过滤技术利用文档元数据来增强过滤过程一种创新的方法图索引技术将实体和关系转化为节点和连接显著提高了相关性特别是在多跳问题的背景下这些多样化方法的结合带来了显著的进步提高了检索结果并改善了的性能微调嵌入模型一旦确定了合适的块大小下一步关键步骤是使用嵌入模型将这些块和查询嵌入到语义空间中嵌入的有效性至关重要因为它影响模型表示语料库的能力最近的研究引入了诸如等著名的嵌入模型这些模型已经在广泛的语料库上进行了预训练然而当应用于专业领域时它们准确捕获特定领域信息的能力可能受到限制此外针对下游任务的嵌入模型微调对于确保模型理解用户查询的内容相关性至关重要没有微调的模型可能无法充分满足特定任务的要求因此微调嵌入模型对于下游应用至关重要嵌入微调方法有两个主要范式领域知识微调为了确保嵌入模型准确捕获特定领域的信息利用特定领域的数据集进行微调至关重要这个过程与标准的语言模型微调有所不同主要在于涉及的数据集的性质通常嵌入模型微调的数据集包括三个主要元素查询语料库和相关文档模型使用这些查询在语料库中识别相关文档模型的有效性基于其对查询检索这些相关文档的能力来衡量数据集构建模型微调和评估阶段各自呈现不同的挑战引入了一系列关键的类和功能旨在增强嵌入模型微调工作流程从而简化这些复杂的过程通过策划一个充满领域知识的语料库并利用提供的方法可以巧妙地微调嵌入模型使其与目标领域的特定要求紧密对齐针对下游任务的微调针对下游任务的嵌入模型微调是提高模型性能的关键步骤在利用进行这些任务的领域中出现了创新的方法通过利用的能力来微调嵌入模型例如利用作为少量样本查询生成器来创建特定任务的检索器解决了在数据稀缺领域中的监督微调挑战另一种方法利用为多个下游任务的数据生成奖励信号检索器通过两种类型的监督信号进行微调数据集的硬标签和的软奖励这种双信号方法促进了更有效的微调过程将嵌入模型定制到多样化的下游应用中虽然这些方法通过结合领域知识和特定任务的微调提高了语义表示但检索器可能并不总是与某些大型语言模型完全兼容为了解决这个问题一些研究人员探索了使用来自的反馈直接监督微调过程这种直接监督旨在使检索器更紧密地与对齐从而提高下游任务的性能对齐查询和文档在检索式增强生成应用的背景下检索器可能使用单一的嵌入模型来编码查询和文档或者为每个任务分别使用不同的模型此外用户的原始查询可能存在表述不精确和缺乏语义信息的问题因此将用户查询的语义空间与文档的语义空间对齐至关重要本节介绍了两种旨在实现这种对齐的基本技术查询重写查询重写是调整查询和文档语义的基本方法和等方法利用通过结合原始查询和额外的指导来创建一个伪文档通过使用文本线索构建查询向量来生成一个假设性文档捕捉关键模式引入了一个框架它颠倒了传统的检索和阅读顺序专注于查询重写使能够基于高层次概念执行抽象推理和检索此外多查询检索方法利用同时生成和执行多个搜索查询这对于解决具有多个子问题的复杂问题特别有利嵌入转换除了查询重写这样的广泛策略外还存在更精细的技术专门用于嵌入转换通过引入一个适配器模块来实现这一点该模块可以在查询编码器之后集成这个适配器促进了微调从而优化了查询嵌入的表示将它们映射到更接近预期任务的潜在空间解决了将查询与结构化外部文档对齐的挑战特别是处理结构化和非结构化数据之间的不一致性它通过两种预训练策略增强了检索器对结构化信息的敏感性首先通过利用结构化和非结构化数据之间的内在对齐来指导结构感知预训练方案中的对比学习其次通过实施实体掩蔽预测后者使用以实体为中心的掩蔽策略鼓励语言模型预测并填充掩蔽实体从而促进对结构化数据的更深入理解对齐检索器和在流程中通过各种技术提高检索命中率并不一定能改善最终结果因为检索到的文档可能不符合的具体要求因此本节介绍了两种旨在将检索器输出与偏好对齐的方法微调检索器一些研究利用来自的反馈信号来完善检索模型例如通过使用编码器解码器架构为预训练的检索器引入了监督信号这是通过识别的首选文档通过交叉注意力分数实现的随后检索器通过硬负采样和标准交叉熵损失进行微调最终经过改进的检索器可以直接应用于增强未见目标从而在目标任务中提高性能此外建议可能更倾向于关注可读性而非信息丰富的文档利用检索器和计算检索文档的概率分布然后通过计算散度进行监督训练这种简单有效的训练方法通过使用作为监督信号提高了检索模型的性能消除了对特定交叉注意力机制的需求也采用冻结的来微调提示检索器和检索器都接受提示输入对作为输入并利用提供的分数来监督检索器的训练有效地将视为数据集标签器此外提出了四种监督微调嵌入模型的方法注意力蒸馏这种方法利用在输出期间生成的交叉注意力分数来提炼模型的知识通过使用期望最大化算法这种方法将检索到的文档作为潜在变量来训练模型困惑度蒸馏直接使用生成的标记的困惑度作为指标来训练模型这种方法提出了一种基于文档删除对预测影响的新损失函数提供了一种有效的训练策略使模型更好地适应特定任务这些方法旨在改善检索器和之间的协同作用从而提高检索性能并更准确地响应用户查询适配器适配器是一种在模型微调过程中帮助对齐的技术它可以解决通过集成功能或处理本地计算资源有限所带来的约束等挑战一些方法选择加入外部适配器来协助这一过程一种适配器训练方法通过上下文提取阶段和奖励驱动阶段来训练适配器然后使用基于标记的自回归策略来优化检索器的输出标记过滤方法利用交叉注意力分数高效地过滤标记只选择得分最高的输入标记引入了提取式和生成式压缩器用于摘要生成这些压缩器要么选择相关的句子要么合成文档信息创建针对多文档查询的定制摘要此外提出了一种创新的方法通过指令性微调将知识整合到白盒模型中在这种方法中检索器模块被直接替换根据查询生成相关文档这种方法有助于解决微调过程中遇到的困难并提高模型性能生成在检索式增强生成中生成器是一个关键组成部分它负责将检索到的信息转换为连贯流畅的文本与传统的语言模型不同的生成器通过整合检索到的数据来提高准确性和相关性在中生成器的输入不仅包括典型的上下文信息还包括通过检索器获取的相关文本片段这种全面的输入使生成器能够深入理解问题的上下文从而产生更具信息量和上下文相关性的回应此外生成器受到检索到的文本的指导以确保生成的内容与获取的信息之间保持一致性多样化的输入数据导致了在生成阶段的针对性努力所有这些努力都旨在改进大型模型对来自查询和文档的输入数据的适应性在接下来的小节中我们将通过深入探讨检索后处理和微调的方面来介绍生成器使用进行检索后处理在不可调的领域许多研究依赖于像这样的成熟模型利用它们全面的内部知识系统地综合来自各种文档的检索信息然而这些大型模型仍然存在挑战包括上下文长度的限制和对冗余信息的敏感性为了解决这些问题某些研究工作转向了检索后处理检索后处理涉及对检索器从大型文档数据库中检索到的相关信息进行处理过滤或优化其主要目标是提高检索结果的质量使其更紧密地与用户需求或后续任务对齐它可以被视为对检索阶段获得的文档进行的再处理检索后处理中的常见操作通常包括信息压缩和结果重排信息压缩检索器擅长从庞大的知识库中检索相关信息但在检索文档中管理大量信息是一个挑战正在进行的研究旨在扩展大型语言模型的上下文长度以解决这个问题然而当前的大型模型仍然在上下文限制方面存在困难因此有时需要对信息进行压缩信息压缩对于减少噪声解决上下文长度限制和增强生成效果至关重要通过训练一个信息提取器来解决这个问题在上下文提取阶段当提供输入文本时它能够产生一个输出序列代表输入文档的压缩上下文训练过程旨在最小化和实际上下文之间的差异同样采用类似的方法通过对比学习训练一个信息压缩器每个训练数据点包括一个正面样本和五个负面样本编码器在整个过程中使用对比损失进行训练另一项研究采取了不同的方法旨在通过减少文档数量来提高模型答案的准确性在的研究中他们提出了范式结合了和小型语言模型的优势在这个范式中充当过滤器而作为重新排序代理研究表明指导重新排列识别的具有挑战性的样本可以在各种信息提取任务中显著提高性能重排重排模型在优化检索器检索到的文档集方面起着关键作用语言模型在引入额外上下文时经常面临性能下降而重排有效地解决了这个问题核心概念涉及重新排列文档记录优先考虑最相关的项目从而限制文档的总数这不仅解决了检索过程中上下文窗口扩展的挑战还提高了检索效率和响应速度重排模型在整个信息检索过程中扮演双重角色既作为优化器也作为精炼器它为后续的语言模型处理提供更有效和准确的输入上下文压缩被纳入重排过程中以提供更精确的检索信息这种方法涉及减少单个文档的内容并过滤整个文档最终目标是在搜索结果中呈现最相关的信息以便更专注和准确地展示相关内容为微调优化模型中的生成器是其架构的关键方面生成器的角色是接收检索到的信息并产生相关文本形成模型的最终输出生成器的优化旨在确保生成的文本既自然又有效地利用检索到的文档以更好地满足用户的查询需求在标准生成任务中输入通常包括一个查询通过将查询和检索器检索到的各种文档结构化非结构化纳入输入这些额外的信息可以显著影响模型的理解特别是对于较小的模型在这种情况下对模型进行微调以适应查询和检索文档的输入变得至关重要在将输入呈现给微调模型之前通常会对检索器检索到的文档进行检索后处理需要注意的是中生成器的微调方法与的一般微调方法一致接下来我们将简要描述一些涉及数据格式化非格式化和优化函数的代表性工作一般优化过程作为一般优化过程的一部分训练数据通常由输入输出对组成旨在训练模型在给定输入的情况下产生输出在的工作中采用了传统的训练过程其中给定输入检索相关文档论文中选择并在整合后模型生成输出该论文利用了两种常见的微调范式即和在范式中使用基于编码器解码器的标准模型这里编码器最初对输入进行编码解码器通过注意力机制结合编码结果以自回归方式生成标记另一方面在范式中系统设置两个独立的编码器每个编码器分别对输入查询上下文和文档进行编码产生的输出按顺序经过解码器的双向交叉注意力处理这两种架构都使用作为基础块并使用负对数似然损失进行优化利用对比学习在为语言模型准备训练数据的阶段通常会创建输入和输出的交互对这种传统方法可能导致曝光偏差即模型只针对单个正确的输出示例进行训练从而限制了其对可能输出范围的曝光这种限制可能会通过使模型过度拟合训练集中的特定示例从而降低其在各种上下文中泛化的能力影响模型在现实世界中的性能为了减轻曝光偏差提出了使用图文本对比学习这种方法包括一个对比学习目标促使模型产生一系列合理且连贯的响应超越了训练数据中遇到的实例这种方法对于减少过拟合并加强模型的泛化能力至关重要对于涉及结构化数据的检索任务框架实施了三部分训练计划有效地封装了结构和语义细节初始阶段专注于检索器利用对比学习来细化查询和文档嵌入随后生成器的初步训练阶段采用对比学习将结构化数据与其非结构化文档描述对齐在生成器训练的进一步阶段模型认识到实体语义在文本数据表示学习中的关键作用如所强调这个过程从识别结构化数据中的实体开始然后在生成器的输入数据中对这些实体应用掩码为模型预测和预测这些掩蔽元素做好准备训练计划随着模型学习利用上下文信息重建掩蔽实体而进展这种练习培养了模型对文本数据结构语义的理解并促进了结构化数据中相关实体的对齐总体优化目标是训练语言模型准确地恢复被遮蔽的跨度从而丰富其对实体语义的理解中的增强本节围绕三个关键方面展开增强阶段增强数据来源和增强过程这些方面阐明了对发展至关重要的关键技术核心组件的分类如图所示增强阶段是一个知识密集型的努力涵盖了语言模型训练的预训练微调和推理阶段的各种技术方法预训练阶段在预训练阶段研究人员已经研究了通过基于检索的策略来增强开放领域问答的预训练转换模型的方法模型采用了一种结构化可解释的知识嵌入方法将预训练和微调框架为掩码语言模型框架内的检索然后预测的工作流实证证据强调了文本生成质量事实准确性减少毒性和下游任务熟练度的显著提高特别是在开放领域问答等知识密集型应用中这些结果表明将检索机制整合到自回归语言模型的预训练中是一个有前景的途径将复杂的检索技术与广泛的语言模型相结合以产生更精确和高效的语言生成增强预训练的好处包括一个强大的基础模型其在困惑度文本生成质量和特定任务性能方面优于标准模型同时使用更少的参数这种方法特别擅长处理知识密集型任务并通过在专业语料库上进行训练来促进领域特定模型的发展然而这种方法面临着挑战如需要大量的预训练数据集和资源以及随着模型大小的增加更新频率的降低尽管存在这些障碍这种方法在模型弹性方面提供了显著的优势一旦训练完成增强检索的模型可以独立于外部库运行提高生成速度和操作效率这些潜在的收益使这种方法成为人工智能和机器学习领域持续研究和创新的引人注目的主题微调阶段和微调是增强的强大工具两者结合可以满足更具体场景的需求一方面微调允许检索具有独特风格的文档实现更好的语义表达并调整查询和文档之间的差异这确保了检索器的输出更适合当前场景另一方面微调可以实现风格化和针对性的调整需求此外微调还可以用于调整检索器和生成器以提高模型协同作用推理阶段模型中的推理阶段至关重要因为它涉及与的广泛集成传统的方法也称为涉及在这个阶段加入检索内容以指导生成过程本质上这些推理阶段的增强提供了轻量级成本效益高的替代方案利用预训练模型的能力而无需进一步训练主要优势是在保持静态参数的同时提供上下文相关信息以满足特定任务需求然而这种方法并非没有局限性因为它需要精心的数据处理和优化并受到基础模型固有能力的约束为了有效地满足多样化的任务需求这种方法通常与程序优化技术如逐步推理迭代检索和自适应检索策略结合使用增强来源模型的有效性在很大程度上受到增强数据来源选择的影响不同层次的知识和维度需要不同的处理技术它们被归类为非结构化数据结构化数据和由生成的内容图展示了具有不同增强方面的代表性研究的技术树叶子以三种不同的阴影着色代表使用各种类型数据的增强非结构化数据结构化数据和由生成的内容图表清楚地表明最初增强主要是通过非结构化数据如纯文本实现的这种方法后来扩展到包括使用结构化数据例如知识图以进一步改进最近研究中出现了一个趋势利用自身生成的内容进行检索和增强使用非结构化数据增强非结构化文本是从语料库中收集的例如用于微调大型模型的提示数据等人和跨语言数据等人检索单元从标记例如等人到短语例如等人等人和文档段落不等更细的粒度提供了精确度但代价是增加了检索复杂性等人引入了一种由语言模型生成低概率词触发的主动检索方法它创建一个临时句子用于文档检索然后使用检索到的上下文重新生成句子以预测后续句子使用前一块内容检索最近邻结合前一块内容的上下文指导下一块内容的生成为了保持因果关系下一块的生成只利用前一块的最近邻而不是使用结构化数据增强结构化数据如知识图谱提供了高质量的上下文并减轻了模型幻觉等人从过去的对话中构建知识图谱记忆以供将来参考等人采用图神经网络编码相关的子图通过多模态对比学习确保检索到的事实与生成文本之间的一致性等人生成知识库搜索查询并在个性化基础上存储知识增强了模型的知识丰富性和上下文性在中生成的内容为了解决中外部辅助信息的局限性一些研究专注于利用的内部知识等人将问题分类为已知或未知有选择地应用检索增强等人用生成器替换检索器发现生成的上下文通常包含更准确的答案因为它们更好地与因果语言建模的预训练目标对齐等人通过检索增强的生成器迭代创建一个无界的记忆池使用记忆选择器选择作为原始问题的双重问题的输出从而自我增强生成模型这些方法论强调了在中创新数据源利用的广度努力提高模型性能和任务效果增强过程在领域标准做法通常涉及单一的检索步骤然后进行生成这可能导致效率不高一个值得注意的问题被称为中间迷失现象当单一检索产生冗余内容时会出现这可能会稀释或与关键信息相矛盾从而降低生成质量等人此外这种单一检索通常不足以应对需要多步推理的复杂问题因为它提供的信息范围有限等人正如图所示为了克服这些挑战当代研究提出了完善检索过程的方法迭代检索递归检索和自适应检索迭代检索允许模型进行多个检索周期增强所获得信息的深度和相关性递归检索过程中一个检索操作的结果被用作随后检索的输入它有助于深入挖掘相关信息特别是处理复杂或多步查询时递归检索通常用于需要逐步方法才能收敛到最终答案的场景例如学术研究法律案例分析或某些类型的数据挖掘任务另一方面自适应检索提供了动态调整机制根据不同任务和上下文的具体需求定制检索过程迭代检索在模型中的迭代检索是一个过程其中文档基于初始查询和迄今为止生成的文本被重复收集为提供了更全面的知识库等人等人这种方法已被证明可以通过多次检索迭代提供额外的上下文参考从而增强后续答案生成的鲁棒性然而它可能会受到语义不连续性和无关信息积累的影响因为它通常依赖于一系列个标记来界定生成文本和检索文档之间的边界为了解决特定的数据场景递归检索和多跳检索技术被利用递归检索涉及一个结构化的索引以层次化的方式处理和检索数据这可能包括在基于此摘要执行检索之前总结文档的部分或长随后在文档内进行的二次检索细化了搜索体现了过程的递归性质相比之下多跳检索旨在深入挖掘图结构化数据源提取相互关联的信息等人此外一些方法将检索和生成步骤整合在一起等人采用了一种协同方法利用检索增强生成和生成增强检索来执行需要复制特定信息的任务该模型利用所需的内容作为检索相关知识的上下文基础这反过来又促进了后续迭代中改进响应的生成递归检索递归检索通常用于信息检索和自然语言处理以提高搜索结果的深度和相关性该过程涉及根据先前搜索结果迭代地完善搜索查询递归检索旨在通过反馈循环逐步收敛到最相关的信息从而增强搜索体验等人使用思维链来指导检索过程并根据获得的检索结果细化思维链等人创建了一个澄清树系统地优化查询中的模糊部分它在复杂的搜索场景中特别有用其中用户的需求从一开始就不完全清楚或者所寻求的信息非常专业化或微妙过程的递归性质允许持续学习和适应用户的需求通常导致对搜索结果的满意度提高自适应检索自适应检索方法如和等人等人通过使能够主动确定检索的最佳时机和内容从而提高框架的效率和信息的相关性这些方法是一个更广泛趋势的一部分其中在其操作中采用主动判断如和等模型代理等人等人例如将其检索过程分为不同的步骤其中主动使用检索器应用自我提问技术并使用少量提示来启动搜索查询这种主动立场允许决定何时搜索所需信息类似于代理如何使用工具等人集成了一个强化学习框架在文本生成过程中自主地使用搜索引擎训练模型它使用特殊标记来导航这个过程这些标记促进了如搜索引擎查询浏览结果和引用参考等操作从而通过使用外部搜索引擎扩展了的能力通过监控生成过程中的置信度由生成术语的概率表示来自动化定时检索等人当概率低于某个阈值时会激活检索系统以收集相关信息从而优化检索周期等人引入了反思标记允许模型反思其输出这些标记有两种类型检索和批评模型自主决定何时激活检索或者预定义的阈值可能触发该过程在检索期间生成器在多个段落之间进行片段级别的束搜索以得出最连贯的序列批评分数用于更新细分分数具有在推理期间调整这些权重的灵活性以定制模型的行为的设计消除了对额外分类器或依赖于自然语言推理模型的需求从而简化了何时参与检索机制的决策过程并提高了模型在生成准确响应方面的自主判断能力由于的日益普及优化受到了显著关注提示工程微调和等技术各有特点如图所示虽然提示工程利用了模型的固有能力但优化通常需要应用和方法和之间的选择应基于场景的具体要求和每种方法的固有属性和的详细比较见表与微调就像给模型一本针对特定查询定制的信息检索教科书另一方面就像学生随着时间的推移内化知识更适合复制特定的结构风格或格式可以通过加强基础模型知识调整输出和教授复杂指令来提高模型的性能和效率然而它在整合新知识或快速迭代新用例方面并不如这两种方法和并不是相互排斥的而是可以互补的在不同层面增强模型的能力在某些情况下它们的结合使用可能会产生最佳性能涉及和的优化过程可能需要多次迭代才能达到满意的结果未来展望本节探讨了的三个未来前景未来的挑战模态扩展和生态系统的未来挑战尽管技术取得了显著进展但仍存在一些挑战需要深入研究上下文长度的有效性受到大型语言模型上下文窗口大小的限制平衡窗口过短可能导致信息不足过长可能导致信息稀释的权衡至关重要随着持续努力扩大上下文窗口到几乎无限大适应这些变化的研究提出了重要的问题等人等人等人鲁棒性检索过程中噪声或矛盾信息的存在可能对的输出质量产生不利影响这种情况被形象地称为错误信息可能比没有信息更糟糕提高对这种对抗性或虚假输入的抵抗力正在获得研究动力并已成为关键的性能指标等人等人等人混合方法将与微调结合正成为一种领先的策略确定和微调的最佳整合方式无论是顺序交替还是通过端到端的联合训练以及如何利用参数化和非参数化的优势都是值得探索的领域等人扩展角色除了生成最终答案还在框架中用于检索和评估寻找进一步解锁系统中潜力的方法是一个不断增长的研究方向缩放定律虽然已经建立了缩放定律等人但它们对的适用性仍然不确定初步研究等人已经开始解决这个问题但模型的参数数量仍然落后于较小模型胜过较大模型的逆缩放定律的可能性特别引人入胜值得进一步研究实际使用的实用性和与工程要求的一致性促进了它的采用然而提高检索效率改善大型知识库中的文档召回率以及确保数据安全例如防止无意中披露文档来源或元数据是需要解决的关键工程挑战等人的模态扩展已经超越了最初的基于文本的问答限制拥抱了各种模态数据的多样化这种扩展催生了创新的多模态模型这些模型在各个领域整合了概念图像等人是一个开创性的多模态模型既能检索又能生成文本和图像等人利用冻结的图像编码器与大型语言模型结合进行高效的视觉语言预训练实现零样本图像到文本的转换方法等人通过图像生成来引导语言模型的文本生成在开放式文本生成任务中显示出前景音频和视频方法检索并拼接音频片段将机器翻译数据转换为语音翻译数据在端到端自动语音识别方面取得了重大进展通过整合外部离线的语音转文本转换策略等人此外基于的注意力融合利用音频嵌入和语义相关的文本嵌入来细化自动语音识别从而加速领域适应通过在语言模型中加入专门的时间标记帮助预测事件边界和文本描述统一输出序列等人代码等人在小规模学习任务中表现出色通过编码和频率分析检索与开发者目标一致的代码示例这种方法在测试断言生成和程序修复等任务中显示出有效性对于结构化知识方法等人首先从知识图中提取与输入查询相关的事实然后将这些事实作为提示集成到输入中提高了知识图谱问答任务的性能生态系统下游任务和评估在通过利用广泛的知识库处理复杂查询和生成详细回答方面显示出相当的潜力实证证据表明在多种下游任务中表现出色包括开放式问答和事实验证的整合不仅提高了回答的精确性和相关性还提高了其多样性和深度在多个领域的可扩展性和多功能性需要进一步研究特别是在医学法律和教育等专业领域在这些领域可能相比传统的微调方法在专业领域知识问答中降低训练成本并提高性能同时完善的评估框架对于最大化其在不同任务中的有效性和实用性至关重要这需要开发细致的指标和评估工具以衡量上下文相关性内容创造性和非恶意性等方面此外提高驱动模型的可解释性仍然是一个关键目标这样做可以让用户理解模型生成回答背后的推理过程从而在使用应用时促进信任和透明度技术栈生态系统的发展受到其技术栈进展的极大影响随着的出现像和这样的关键工具迅速流行起来提供了广泛的相关并在领域变得必不可少新兴的技术栈虽然功能不如和丰富但以其专业服务而脱颖而出例如优先考虑低代码方法使用户能够通过用户友好的拖放界面部署包括在内的应用其他技术如和也因其对该领域的特殊贡献而受到关注除了专业提供商外传统的软件和云服务提供商也在扩展其产品以包括以为中心的服务的专为个人助理应用设计而亚马逊的提供了一个智能企业搜索服务允许用户使用内置连接器浏览各种内容库在技术景观的演变过程中出现了明显的分化如定制化根据特定要求定制简化使更易于使用从而降低初始学习曲线专业化改进以更有效地服务于生产环境模型与其技术栈的相互增长是显而易见的技术进步不断为现有基础设施设定新标准反过来技术栈的增强推动了能力的进化工具包正在汇聚成一个基础技术栈为高级企业应用奠定基础然而一个完全集成全面的平台的概念仍然在地平线上有待进一步的创新和发展结论本文的总结如图所示突出了在通过整合来自语言模型的参数化知识与来自外部知识库的广泛非参数化数据显著提升了大型语言模型能力的重要进步我们的调查展示了技术的演变及其对知识密集型任务的影响我们的分析在框架内划分了三个发展范式初级高级和模块化每个范式都标志着对其前身的逐步增强高级范式超越了初级方法通过整合复杂的架构元素包括查询重写块重排和提示总结这些创新导致了一种更细致和模块化的架构既提高了的性能也提高了其可解释性与其他方法如微调和强化学习的技术整合进一步扩展了其能力在内容检索方面一种利用结构化和非结构化数据源的混合方法正在成为一种趋势提供了更丰富的检索过程框架内的前沿研究正在探索新概念如的自我检索和信息检索的动态时机尽管技术取得了长足进步但在提高其鲁棒性及其管理扩展上下文的能力方面仍有许多研究机会的应用范围也在扩展到多模态领域适应其原则以解释和处理各种数据形式如图像视频和代码这种扩展强调了对部署的重要实际意义吸引了学术界和工业界的关注生态系统的增长得益于中心应用的增加和支持工具的持续开发然而随着应用领域的扩大迫切需要完善评估方法以跟上其发展的步伐确保性能评估保持准确和代表性对于捕捉对研究和开发社区的全部贡献至关重要',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-11-29 21:53:00',
+  postMainColor: '',
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fe')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.3.0"></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><div id="loading-box" onclick="document.getElementById(&quot;loading-box&quot;).classList.add(&quot;loaded&quot;)"><div class="loading-bg"><img class="loading-img nolazyload" alt="加载头像" src="/img/icon_man.png"/><div class="loading-image-dot"></div></div></div><script>const preloader = {
+  endLoading: () => {
+    document.getElementById('loading-box').classList.add("loaded");
+  },
+  initLoading: () => {
+    document.getElementById('loading-box').classList.remove("loaded")
+  }
+}
+window.addEventListener('load',()=> { preloader.endLoading() })
+setTimeout(function(){preloader.endLoading();},10000)
+
+if (true) {
+  document.addEventListener('pjax:send', () => { preloader.initLoading() })
+  document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+}</script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.10/progress_bar/progress_bar.css"/><script async="async" src="https://cdn.cbd.int/pace-js@1.2.4/pace.min.js" data-pace-options="{ &quot;restartOnRequestAfter&quot;:false,&quot;eventLag&quot;:false}"></script><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><a id="site-name" href="/" accesskey="h"><div class="title">飞向月球的猫</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button only-home" id="travellings_button" title="随机前往一个开往项目网站"><a class="site-page" onclick="anzhiyu.totraveling()" title="随机前往一个开往项目网站" href="javascript:void(0);" rel="external nofollow" data-pjax-state="external"><i class="anzhiyufont anzhiyu-icon-train"></i></a></div><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索🔍" accesskey="s"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span> 搜索</span></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="/img/wx.jpg" target="_blank"><img class="post-qr-code-img" alt="微信" src="/img/wx.jpg"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/zfb.jpg" target="_blank"><img class="post-qr-code-img" alt="支付宝" src="/img/zfb.jpg"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/BOM/" style="font-size: 1.05rem;">BOM<sup>1</sup></a><a href="/tags/DOM/" style="font-size: 1.05rem;">DOM<sup>1</sup></a><a href="/tags/ELK/" style="font-size: 1.05rem;">ELK<sup>1</sup></a><a href="/tags/JS/" style="font-size: 1.05rem;">JS<sup>33</sup></a><a href="/tags/JavaScript/" style="font-size: 1.05rem;">JavaScript<sup>4</sup></a><a href="/tags/LLM/" style="font-size: 1.05rem;">LLM<sup>4</sup></a><a href="/tags/LoRA/" style="font-size: 1.05rem;">LoRA<sup>2</sup></a><a href="/tags/RAG/" style="font-size: 1.05rem;">RAG<sup>4</sup></a><a href="/tags/React/" style="font-size: 1.05rem;">React<sup>10</sup></a><a href="/tags/TTA/" style="font-size: 1.05rem;">TTA<sup>1</sup></a><a href="/tags/centos7/" style="font-size: 1.05rem;">centos7<sup>1</sup></a><a href="/tags/css/" style="font-size: 1.05rem;">css<sup>9</sup></a><a href="/tags/docker/" style="font-size: 1.05rem;">docker<sup>3</sup></a><a href="/tags/go/" style="font-size: 1.05rem;">go<sup>2</sup></a><a href="/tags/k8s/" style="font-size: 1.05rem;">k8s<sup>4</sup></a><a href="/tags/linux/" style="font-size: 1.05rem;">linux<sup>4</sup></a><a href="/tags/nodejs/" style="font-size: 1.05rem;">nodejs<sup>21</sup></a><a href="/tags/react%E6%BA%90%E7%A0%81/" style="font-size: 1.05rem;">react源码<sup>3</sup></a><a href="/tags/ts/" style="font-size: 1.05rem;">ts<sup>4</sup></a><a href="/tags/uniapp/" style="font-size: 1.05rem;">uniapp<sup>3</sup></a><a href="/tags/vue/" style="font-size: 1.05rem;">vue<sup>9</sup></a><a href="/tags/%E4%B9%A6%E5%8D%95/" style="font-size: 1.05rem;">书单<sup>1</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/" style="font-size: 1.05rem;">入门<sup>4</sup></a><a href="/tags/%E5%89%8D%E7%AB%AF/" style="font-size: 1.05rem;">前端<sup>5</sup></a><a href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">前端开发<sup>76</sup></a><a href="/tags/%E5%8E%9F%E5%9E%8B%E9%93%BE/" style="font-size: 1.05rem;">原型链<sup>1</sup></a><a href="/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">后端开发<sup>36</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/" style="font-size: 1.05rem;">我的论文<sup>2</sup></a><a href="/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" style="font-size: 1.05rem;">推荐系统<sup>3</sup></a><a href="/tags/%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A2%98/" style="font-size: 1.05rem;">每日一题<sup>22</sup></a><a href="/tags/%E6%B5%8B%E8%AF%95%E6%97%B6%E9%80%82%E9%85%8D/" style="font-size: 1.05rem;">测试时适配<sup>1</sup></a><a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" style="font-size: 1.05rem;">深度学习<sup>11</sup></a><a href="/tags/%E7%86%B5/" style="font-size: 1.05rem;">熵<sup>1</sup></a><a href="/tags/%E7%AE%97%E6%B3%95/" style="font-size: 1.05rem;">算法<sup>79</sup></a><a href="/tags/%E8%A7%86%E7%BA%BF%E9%A2%84%E6%B5%8B/" style="font-size: 1.05rem;">视线预测<sup>2</sup></a><a href="/tags/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/" style="font-size: 1.05rem;">论文札记<sup>4</sup></a><a href="/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB/" style="font-size: 1.05rem;">论文精读<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 1.05rem;">读书<sup>1</sup></a><a href="/tags/%E9%9D%A2%E7%BB%8F/" style="font-size: 1.05rem;">面经<sup>5</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>归档</span><a class="card-more-btn" href="/archives/" title="查看更多">
+    <i class="anzhiyufont anzhiyu-icon-angle-right"></i></a></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">十一月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">6</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/09/"><span class="card-archive-list-date">九月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/08/"><span class="card-archive-list-date">八月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/06/"><span class="card-archive-list-date">六月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">15</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">五月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">19</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/04/"><span class="card-archive-list-date">四月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">24</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/03/"><span class="card-archive-list-date">三月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">20</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/01/"><span class="card-archive-list-date">一月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">17</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav></header><main id="blog-container"><div class="layout" id="content-inner"><div id="post"><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original">原创</a><span class="post-meta-categories"><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/" itemprop="url">论文札记</a><i class="anzhiyufont anzhiyu-icon-angle-right post-meta-separator"></i><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/" itemprop="url">RAG专题</a></span></div></div><h1 class="post-title" itemprop="name headline">Retrieval-Augmented Generation for Large Language Models: A Survey 导读</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" itemprop="dateCreated datePublished" datetime="2026-11-29T13:53:00.000Z" title="发表于 2026-11-29 21:53:00">2026-11-29</time><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-history post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" itemprop="dateCreated datePublished" datetime="2026-11-29T13:53:00.000Z" title="更新于 2026-11-29 21:53:00">2026-11-29</time></span></div><div class="meta-secondline"><span class="post-meta-separator">       </span><span class="post-meta-position" title="作者IP属地为中国"><i class="anzhiyufont anzhiyu-icon-location-dot"></i>中国</span></div></div></div><article class="post-content" id="article-container" itemscope itemtype="https://kaiyiya.github.io/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/"><header><a class="post-meta-categories" href="/categories/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/" itemprop="url">论文札记</a><a class="post-meta-categories" href="/categories/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/" itemprop="url">RAG专题</a><h1 id="CrawlerTitle" itemprop="name headline">Retrieval-Augmented Generation for Large Language Models: A Survey 导读</h1><span itemprop="author" itemscope itemtype="http://schema.org/Person">飞向月球的猫</span><time itemprop="dateCreated datePublished" datetime="2026-11-29T13:53:00.000Z" title="发表于 2026-11-29 21:53:00">2026-11-29</time><time itemprop="dateCreated datePublished" datetime="2026-11-29T13:53:00.000Z" title="更新于 2026-11-29 21:53:00">2026-11-29</time></header><p>原文：<a href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey/">Retrieval-Augmented Generation for Large Language Models: A Survey</a></p>
+<h2 id="TLTR"><a href="#TLTR" class="headerlink" title="TLTR"></a>TLTR</h2><p>本文综述了检索增强生成（RAG）技术在提升大型语言模型（LLMs）性能方面的进展。RAG通过结合LLMs的内在知识和外部数据库的非参数化数据，提高了模型在知识密集型任务中的准确性和可信度。文章详细讨论了RAG的三个发展阶段：初级、高级和模块化RAG，并分析了其在检索、生成和增强技术方面的关键组件。此外，文章还探讨了RAG在多模态领域的扩展，以及如何通过改进评估方法来适应其不断发展的应用范围。最后，文章强调了RAG生态系统的增长，以及为了充分利用RAG技术，需要进一步的研究和开发。</p>
+<h2 id="摘要"><a href="#摘要" class="headerlink" title="摘要"></a>摘要</h2><p>大型语言模型（LLMs）如GPT系列和LLama系列在自然语言处理领域取得了显著的成功，但它们面临着幻觉、过时知识和不透明、不可追溯的推理过程等挑战。检索增强生成（RAG）通过整合外部数据库的知识，作为一种有前景的解决方案，增强了模型的准确性和可信度，特别是对于知识密集型任务。RAG将LLMs的内在知识与外部数据库的庞大、动态的知识库相结合。这篇综述论文详细考察了RAG范式的进展，包括Naive RAG、Advanced RAG和Modular RAG。它仔细审查了RAG框架的三个组成部分：检索、生成和增强技术。论文强调了这些关键组件中嵌入的最新技术，提供了对RAG系统进展的深刻理解。此外，本文介绍了评估RAG模型的指标和基准，以及最新的评估框架。最后，论文描绘了未来的研究方向，包括识别挑战、扩展多模态性和RAG基础设施及其生态系统的发展。</p>
+<h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p>LLMs如GPT系列和LLama系列在各种基准测试中表现出色，但它们在处理特定领域或高度专业化的查询时存在显著局限性。一个常见问题是生成不正确的信息，或称为“幻觉”。这些缺陷强调了在没有额外信息的情况下，将LLMs作为黑盒解决方案部署在现实生产环境中的不切实际。RAG通过将外部数据检索整合到生成过程中，从而提高了模型提供准确和相关响应的能力。RAG涉及一个初始检索步骤，其中查询外部数据源以获取相关信息，然后再LLM进行回答问题或生成文本。这个过程不仅为后续的生成阶段提供信息，而且确保响应基于检索到的可解释性，从而显著提高了输出的准确性和相关性。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-survey/rag_tech_tree.png" alt="Refer to caption"></p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-survey/image-20261129144652048.png" alt="image-20261129144652048"></p>
+<p><strong>初始阶段（2017年前后）</strong>：<br>RAG的研究主要集中在如何通过预训练模型（Pre-Training Models, PTM）来增强语言模型的知识。这一时期的工作主要是探索如何将额外的知识融入到语言模型中，以提高其性能。这个阶段的研究为RAG奠定了基础，主要集中在优化预训练方法上。</p>
+<p><strong>相对休眠期（2017年至2022年）</strong>：<br>在这个阶段，RAG的研究进展相对缓慢，主要是因为ChatGPT等大型语言模型尚未出现，研究者们对RAG的兴趣有限。在这段时间里，RAG的相关研究主要集中在如何提高检索的质量和效率。</p>
+<p><strong>ChatGPT时代（2022年至2023年）</strong>：<br>随着ChatGPT的出现，RAG研究迎来了一个转折点。研究者们开始关注如何利用RAG来提高LLMs（Large Language Models）的可控性和适应性。在这个阶段，RAG的研究主要集中在推理过程上，尤其是如何通过检索来增强模型的生成能力。</p>
+<p><strong>GPT-4及以后（2023年至今）</strong>：<br>随着GPT-4等更先进的语言模型的推出，RAG技术经历了显著的变革。研究的重点转向了结合RAG和微调（fine-tuning）的混合方法，同时仍有一部分人继续专注于优化预训练方法。这个阶段的RAG技术更加注重实用性和高效性，研究者们开始探索如何将RAG应用于实际问题，以及如何通过RAG来解决LLMs在特定任务上的性能瓶颈。</p>
+<h2 id="RAG的定义"><a href="#RAG的定义" class="headerlink" title="RAG的定义"></a>RAG的定义</h2><p>RAG的定义可以从其工作流程中总结出来。</p>
+<p>如图二中的工作流示例：用户询问ChatGPT关于一个最近的高调事件（例如，OpenAI首席执行官的突然解雇和复职），这引起了公众的广泛讨论。ChatGPT作为最著名和广泛使用的LLM，受到其预训练数据的限制，缺乏对最近事件的了解。RAG通过从外部知识库检索最新的文档摘要来解决这一差距。这些文章与初始问题一起，被合并成一个丰富的提示，使ChatGPT能够综合出一个知情的回应。这个例子说明了RAG过程，展示了它通过实时信息检索增强模型响应的能力。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-survey/RAG_case.png" alt="Refer to caption"></p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-survey/74b578d010b361591009b4140f5197e6.png" alt="74b578d010b361591009b4140f5197e6"></p>
+<p>RAG通过各种创新方法得到了丰富，这些方法解决了“检索什么”、“何时检索”和“如何使用检索到的信息”等关键问题。</p>
+<p>RAG是一种通过整合外部知识库来增强LLMs的范式。它采用协同方法，结合信息检索机制和上下文学习（ICL）来提升LLM的性能。在这个框架中，用户发起的查询通过搜索算法触发相关信息的检索。然后将这些信息编织到LLM的提示中，为生成过程提供额外的上下文。RAG的关键优势在于它消除了对LLM进行任务特定应用的重新训练的需要。开发者可以添加一个外部知识库，丰富输入，从而提高模型输出的精确度。由于其高度实用性和低门槛，RAG已成为LLMs系统中最受欢迎的架构之一，许多对话产品几乎完全建立在RAG之上。</p>
+<p>RAG工作流程包括三个关键步骤。首先，语料库被分割成离散的块，然后利用编码器模型构建这些块的向量索引。其次，RAG根据查询和索引块的向量相似性识别和检索块。最后，模型根据从检索到的块中获得的上下文信息合成响应。这些步骤构成了RAG过程的基本框架，支撑其信息检索和上下文感知生成能力。</p>
+<p>索引-&gt; 检索-&gt; 生成， 三个工作流程。</p>
+<h2 id="RAG-框架"><a href="#RAG-框架" class="headerlink" title="RAG 框架"></a>RAG 框架</h2><p>RAG的研究范式一直在进化，可以总结为三大类：Naive RAG, Advanced RAG 和 Modular(模块化) RAG。RAG不论是在效果上还是性价比上都比单独使用LLM要好得多，当然也有部分问题。Advanced RAG 和 Modular RAG的发展的出现就是为了解决Naive RAG在使用上出现的缺点。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-survey/RAG_FrameCompre_eng.png" alt="Refer to caption"></p>
+<h3 id="Naive-RAG"><a href="#Naive-RAG" class="headerlink" title="Naive RAG"></a>Naive RAG</h3><p>朴素RAG（naive RAG）研究范式代表了最早的方法论，它在ChatGPT广泛采用后不久就获得了显著地位。朴素RAG遵循一个传统的过程，包括索引、检索和生成。它也被描述为一个“检索-阅读”框架。</p>
+<p><strong>索引</strong> 索引过程是数据准备中的一个关键初始步骤，它在离线状态下进行，并涉及多个阶段。它从数据索引开始，原始数据被清洗和提取，各种文件格式如PDF、HTML、Word和Markdown被转换成标准化的纯文本。为了适应语言模型的上下文限制，这些文本随后被分割成更小、更易于管理的块，这个过程被称为分块。<strong>这些块随后通过一个嵌入模型转换为向量表示，模型因其在推理效率和模型大小之间的平衡而被选择</strong>。这有助于在检索阶段进行相似性比较。最后，创建一个索引来存储这些文本块及其向量嵌入作为键值对，这允许高效和可扩展的搜索能力。</p>
+<p><strong>检索</strong> 在收到用户查询后，系统使用与索引阶段相同的编码模型将输入转换为向量表示。然后计算查询向量与索引语料库中向量化块之间的相似度分数。系统优先检索与查询最相似的前K个块。这些块随后被用作扩展的上下文基础，以解决用户的请求。</p>
+<p><strong>生成</strong> 提出的查询和选定的文档被渲染成一个提示（Prompt），大型语言模型生成回答。模型的回答方法可能因任务特定标准而异，允许它要么利用其内在的参数知识，要么将其回应限制在提供的文档内包含的信息。在持续对话的情况下，任何现有的对话历史可以被整合到提示中，使模型能够有效地参与多轮对话互动。</p>
+<p><strong>朴素RAG的缺陷</strong> 朴素RAG在三个关键领域面临重大挑战：“检索”、“生成”和“增强”。 <strong>检索质量提出了多种挑战，包括低精度，导致检索到的块与查询不一致，可能出现幻觉或空中掉物等问题</strong>。<strong>低召回率也会出现，导致无法检索到所有相关块，从而阻碍了LLMs构建全面回应的能力。过时的信息进一步加剧了问题，可能导致检索结果不准确。</strong></p>
+<p>回答生成质量呈现幻觉挑战，模型生成的答案没有基于提供的上下文，以及模型输出中可能出现的无关上下文和潜在的有害或偏见问题。</p>
+<p>增强过程在有效地将检索到的段落的上下文与当前生成任务整合方面也面临挑战，可能导致输出不连贯或不连贯。冗余和重复也是问题，特别是当多个检索到的段落包含相似信息时，会导致生成的回应内容重复。</p>
+<p>辨别多个检索到的段落对生成任务的重要性和相关性是另一个挑战，需要适当平衡每个段落的价值。此外，调和写作风格和语调的差异以确保输出的一致性至关重要。</p>
+<p>最后，生成模型过度依赖增强信息的风险，可能导致输出仅重复检索到的内容，而没有提供新的价值或综合信息。</p>
+<h3 id="Advanced-RAG"><a href="#Advanced-RAG" class="headerlink" title="Advanced RAG"></a>Advanced RAG</h3><p>Advanced RAG是为了解决Naive RAG的不足而开发的，它实现了预检索和后检索策略。为了解决Naive RAG在索引过程中遇到的挑战，Advanced RAG改进了其索引方法，使用了滑动窗口、细粒度分割和元数据等技术。它还引入了各种方法来优化检索过程。</p>
+<p><strong>预检索过程（Pre-Retrieval Process）</strong></p>
+<p><strong>优化数据索引（Optimizing Data Indexing）</strong>： 优化数据索引的目标是提高被索引内容的质量。这涉及五种主要策略：增强数据粒度、优化索引结构、添加元数据、对齐优化和混合检索。</p>
+<ul>
+<li>增强数据粒度旨在提高文本的标准化、一致性、事实准确性和丰富上下文，以改善RAG系统的性能。这包括移除无关信息、消除实体和术语的歧义、确认事实准确性、保持上下文和更新过时文档。</li>
+<li>优化索引结构涉及调整块的大小以捕获相关上下文，跨多个索引路径查询，并利用图结构中的节点关系来捕获相关上下文。</li>
+<li>添加元数据信息涉及将引用的元数据（如日期和目的）整合到块中以用于过滤，并整合章节和子部分的参考元数据以提高检索效率。</li>
+<li>对齐优化通过在文档中引入“假设性问题”来解决文档之间的对齐问题和差异。</li>
+<li>混合检索指通过多路召回的方式进行检索融合，例如BM25的sparse retrieval和深度学习模型的dense retrieval方式。</li>
+</ul>
+<p><strong>检索（Retrieval）</strong>： 在检索阶段，主要关注点是通过计算查询和块之间的相似度来识别适当的上下文。嵌入模型是这个过程的核心。在高级RAG中，嵌入模型有优化的潜力。</p>
+<ul>
+<li>微调嵌入模型。微调嵌入模型显著影响RAG系统中检索内容的相关性。<strong>这个过程涉及定制嵌入模型以增强特定领域背景下的检索相关性，特别是对于处理不断演变或罕见术语的专业领域。</strong>例如，BGE嵌入模型（BAAI，2023）是一个可以微调以优化检索相关性的高性能嵌入模型。微调训练数据可以使用像GPT-3.5-turbo这样的语言模型生成，以形成基于文档块的问题，然后用作微调对。</li>
+<li>动态嵌入适应于单词使用的上下文，与静态嵌入不同，后者为每个单词使用单一向量。例如，<strong>在BERT等Transformers模型中，同一个词可以根据周围的词有不同的嵌入。</strong>OpenAI的embeddings-ada-02模型是一个复杂的动态嵌入模型，能够捕捉上下文理解。</li>
+</ul>
+<p><strong>检索后处理（Post-Retrieval Process）</strong>： 从数据库检索到有价值的上下文后，关键是将其与查询合并作为LLMs的输入，同时解决上下文窗口限制带来的挑战。简单地一次性向LLM展示所有相关文档可能会超出上下文窗口限制，引入噪声，并妨碍对关键信息的关注。需要对检索到的内容进行额外处理以解决这些问题。</p>
+<ul>
+<li>Rerank。重新排名检索到的信息，将最相关内容重新定位到提示的边缘，是一个关键策略。这个概念已经在LlamaIndex、LangChain和<a target="_blank" rel="noopener" href="https://zhida.zhihu.com/search?content_id=240052797&content_type=Article&match_order=1&q=HayStack&zhida_source=entity">HayStack</a>等框架中实现。例如，多样性rerank<strong>优先考虑基于文档多样性的重新排序</strong>，而LostInTheMiddleRanker则<strong>交替将最佳文档放在上下文窗口的开头和结尾</strong>。此外，cohereAI rerank、bge-rerank和LongLLMLingua等方法<strong>重新计算相关文本和查询之间的语义相似度，解决了解释基于向量的模拟搜索的语义相似度的挑战</strong>。</li>
+<li>提示压缩。研究表明，检索文档中的噪声对RAG性能有不利影响。在后处理中，重点是压缩无关上下文，突出关键段落，并减少整体上下文长度。例如，Selective Context和LLMLingua等方法<strong>利用小型语言模型计算提示的互信息或困惑度，估计元素的重要性</strong>。Recomp通过在不同粒度上训练压缩器来解决这个问题，而Long Context和“Walking in the Memory Maze”<strong>设计了摘要技术，以增强LLM对关键信息的感知，特别是在处理广泛上下文时</strong>。</li>
+</ul>
+<h3 id="模块化RAG（Modular-RAG）"><a href="#模块化RAG（Modular-RAG）" class="headerlink" title="模块化RAG（Modular RAG）"></a>模块化RAG（Modular RAG）</h3><p>模块化RAG结构与传统的朴素RAG框架不同，提供了更大的灵活性和适应性。它整合了各种方法来增强功能模块，例如加入<strong>搜索模块进行相似性检索</strong>，并在检索器中应用微调方法。重构的RAG模块和迭代方法已被开发出来以解决特定问题。模块化RAG范式在RAG领域越来越成为常态，允许通过多个模块进行序列化流水线或端到端训练。然而，模块化RAG并非独立存在。高级RAG是模块化RAG的一种特殊形式，而朴素RAG本身是高级RAG的一个特例。这三种范式之间的关系是继承和发展。</p>
+<p><strong>新模块</strong></p>
+<ul>
+<li><strong>搜索模块</strong>：与朴素&#x2F;高级RAG中的相似性检索不同，搜索模块针对特定场景进行定制，并结合了对额外语料库的直接搜索。这种整合是通过LLM生成的代码、SQL或Cypher等查询语言以及其他自定义工具实现的。这些搜索的数据源可以包括搜索引擎、文本数据、表格数据和知识图谱。</li>
+<li><strong>记忆模块</strong>：该模块利用LLM的记忆能力来指导检索。方法涉及识别与当前输入最相似的记忆。Selfmem利用检索增强的生成器迭代地创建一个无界记忆池，结合“原始问题”和“双重问题”。通过使用一个利用自身输出来改进自身的检索增强生成模型，文本在推理过程中与数据分布更加对齐。因此，模型自己的输出被用来代替训练数据。</li>
+<li><strong>融合</strong>：<strong>RAG-Fusion通过使用大模型技术对用户的原始Query和历史对话信息进行扩写（改写），生成multi-queries，从而增强了传统搜索系统，解决了它们的局限性。</strong>这种方法不仅捕捉用户寻求的显式信息，还揭示了更深层次的、变革性的知识。融合过程涉及原始查询和扩展查询的并行向量搜索，智能重排以优化结果，并将最佳结果与新查询配对。这种复杂方法确保搜索结果与用户的显式和隐式意图紧密对齐，从而发现更有洞察力和相关性的信息。</li>
+<li><strong>路由</strong>：RAG系统的检索过程利用了不同领域、语言和格式的多样化来源，这些来源可以根据情况交替或合并。查询路由决定了用户查询的后续动作，选项包括摘要、搜索特定数据库或将不同路径合并为单一响应。查询路由器还为查询选择合适的数据存储，可能包括向量存储、图数据库或关系数据库，或层次化的索引——例如，用于多文档存储的摘要索引和文档块向量索引。查询路由器的决策是通过LLMs调用预定义并执行的，它将查询定向到所选的索引。</li>
+<li><strong>预测</strong>：它解决了检索内容中常见的冗余和噪声问题。该模块不直接从数据源检索，而是利用LLM生成必要的上下文。LLM生成的内容比通过直接检索获得的内容更可能包含相关信息。</li>
+<li><strong>任务适配器</strong>：该模块专注于将RAG适配到各种下游任务。UPRISE自动化了从预构建的数据池中检索零样本任务输入的提示，从而提高了跨任务和模型的通用性。同时，PROMPTAGATOR利用LLM作为少量样本查询生成器，并基于生成的数据创建特定任务的检索器。通过利用LLM的泛化能力，它使得能够用最少的示例开发特定任务的端到端检索器。</li>
+</ul>
+<p>模块化RAG通过引入新的模块和方法，提供了一种灵活的方式来增强和定制RAG系统。这些模块包括搜索模块、记忆模块、融合、路由和预测，它们共同工作以提高检索的效率和质量。此外，任务适配器模块使得RAG能够适应不同的下游任务，提高了系统的通用性和实用性。这种模块化的方法允许研究者和开发者根据特定需求定制RAG系统，从而在各种应用场景中实现更好的性能。</p>
+<p><strong>新模式（New Pattern）</strong></p>
+<p>模块化RAG的组织结构高度适应性强，允许在RAG过程中替换或重新排列模块，以适应特定的问题背景。朴素RAG和高级RAG都可以被视为由一些固定模块组成。如图所示，朴素RAG主要由“检索”和“阅读”模块组成。典型的高级RAG模式在朴素RAG的基础上增加了“重写”和“重排”模块。然而，总的来说，模块化RAG享有更大的多样性和灵活性。</p>
+<p>当前研究主要探索两种组织范式。第一种涉及添加或替换模块，而第二种专注于调整模块之间的组织流程。这种灵活性使得RAG过程能够有效地解决广泛的任务。</p>
+<p><strong>添加或替换模块</strong>。引入或替换模块的策略涉及在保持检索-阅读过程的核心结构的同时，整合额外的模块以增强特定功能。RRR模型引入了重写-检索-阅读过程，利用LLM的性能作为重写模块的强化学习激励。这使得重写器能够微调检索查询，从而提高阅读器的下游任务性能。</p>
+<p>同样，可以在Generate-Read等方法中选择性地交换模块，其中LLM的生成模块取代了检索模块。Recite-Read方法将外部检索转化为从模型权重中检索，要求LLM最初记忆特定任务的信息，然后产生能够处理知识密集型自然语言处理任务的输出。</p>
+<p><strong>调整模块之间的流程</strong>。在模块流程调整领域，重点是增强语言模型和检索模型之间的互动。DSP框架将上下文学习系统视为一个明确的程序，而不是最终的任务提示，从而更有效地处理知识密集型任务。ITER-RETGEN方法利用生成的内容指导检索，在检索-阅读-检索-阅读流程中迭代实施“检索增强生成”和“生成增强检索”。这种方法展示了一种创新的方式，即使用一个模块的输出来改善另一个模块的功能。</p>
+<p><strong>优化RAG流水线</strong></p>
+<p>检索过程的优化旨在提高RAG系统中信息的效率和质量。当前研究集中在整合多样化的搜索技术、精炼检索步骤、融入认知回溯、实施多功能查询策略和利用嵌入相似性。这些努力共同旨在在检索效率和RAG系统中上下文信息深度之间实现平衡。</p>
+<p><strong>混合搜索探索</strong>。RAG系统通过智能整合各种技术（包括基于关键词的搜索、语义搜索和向量搜索）来优化其性能。这种方法利用每种方法的独特优势，以适应多样化的查询类型和信息需求，确保持续检索到高度相关和内容丰富的信息。混合搜索的使用作为检索策略的有力补充，从而增强了RAG流水线的整体效能。</p>
+<p><strong>递归检索和查询引擎</strong>。递归检索涉及在初始检索阶段获取较小的块以捕获关键的语义含义。随后，在过程的后期阶段向LLM提供包含更多上下文信息的较大块。这种两步检索方法有助于在效率和提供丰富上下文的响应之间取得平衡。</p>
+<p><strong>子查询</strong>。根据场景，可以采用各种查询策略，例如使用LlamaIndex等框架提供的查询引擎，利用树查询，使用向量查询，或执行块的简单顺序查询。</p>
+<p><strong>假设文档嵌入</strong>。HyDE基于这样一个信念：生成的答案可能在嵌入空间中比直接查询更接近。使用LLM，HyDE为查询创建一个假设性文档（答案），嵌入这个文档，并使用结果嵌入来检索与假设文档相似的真实文档。这种方法不是基于查询寻求嵌入相似性，而是关注从一个答案到另一个答案的嵌入相似性。然而，它可能不会始终产生理想的结果，特别是当语言模型对主题不熟悉时，可能导致更多错误实例。</p>
+<h2 id="检索"><a href="#检索" class="headerlink" title="检索"></a>检索</h2><p>在RAG的背景下，从数据源高效地检索相关文档至关重要。然而，创建一个熟练的检索器面临着重大挑战。本节将探讨三个基本问题：1) 如何实现准确的语义表示？2) 什么方法可以对齐查询和文档的语义空间？3) 如何使检索器的输出与大型语言模型的偏好对齐？</p>
+<h3 id="增强语义表示"><a href="#增强语义表示" class="headerlink" title="增强语义表示"></a>增强语义表示</h3><p>在RAG中，语义空间至关重要，因为它涉及查询和文档的多维映射。在这个语义空间中的检索准确性显著影响RAG的结果。本节将介绍两种构建准确语义空间的方法。</p>
+<p><strong>块优化</strong> 管理外部文档的初始步骤涉及将它们分解成较小的块以提取细粒度特征，然后嵌入这些特征以表示它们的语义。然而，嵌入过大或过小的文本块可能导致次优结果。因此，确定语料库中文档的最优块大小对于确保检索结果的准确性和相关性至关重要。</p>
+<p>选择合适的分块策略需要仔细考虑几个关键因素，如索引内容的性质、嵌入模型及其最佳块大小、用户查询的预期长度和复杂性，以及特定应用对检索结果的利用。例如，分块模型的选择应基于内容的长度——无论它是长还是短。此外，不同的嵌入模型在不同块大小下表现出不同的性能特征。例如，sentence-transformer在处理单个句子时表现更好，而text-embedding-ada-002在处理包含256或512个标记的块时表现出色。</p>
+<p>此外，用户输入问题的长短和复杂性以及应用的具体需求（例如，语义搜索或问答）也会影响分块策略的选择。这个选择可以直接受到所选LLMs的标记限制的影响，需要调整块大小。实际上，获得精确的查询结果涉及灵活应用不同的分块策略。没有一种“通用最佳”策略，只有最适合特定上下文的策略。</p>
+<p>当前RAG领域的研究探索了各种块优化技术，旨在提高检索效率和准确性。其中一种方法涉及使用滑动窗口技术，通过在多个检索过程中合并全局相关信息来实现分层检索。另一种策略，称为“small2big”方法，在初始搜索阶段使用小文本块，随后为语言模型提供更大的相关文本块进行处理。</p>
+<p>抽象嵌入技术根据文档摘要（或摘要）优先进行前K检索，提供对整个文档上下文的全面理解。此外，元数据过滤技术利用文档元数据来增强过滤过程。一种创新的方法，图索引技术，将实体和关系转化为节点和连接，显著提高了相关性，特别是在多跳问题的背景下。</p>
+<p>这些多样化方法的结合带来了显著的进步，提高了检索结果并改善了RAG的性能。</p>
+<p><strong>微调嵌入模型</strong> 一旦确定了合适的块大小，下一步关键步骤是使用嵌入模型将这些块和查询嵌入到语义空间中。嵌入的有效性至关重要，因为它影响模型表示语料库的能力。最近的研究引入了诸如AngIE、Voyage、BGE等著名的嵌入模型。这些模型已经在广泛的语料库上进行了预训练。然而，当应用于专业领域时，它们准确捕获特定领域信息的能力可能受到限制。</p>
+<p>此外，针对下游任务的嵌入模型微调对于确保模型理解用户查询的内容相关性至关重要。没有微调的模型可能无法充分满足特定任务的要求。因此，微调嵌入模型对于下游应用至关重要。嵌入微调方法有两个主要范式。</p>
+<p><strong>领域知识微调</strong>。为了确保嵌入模型准确捕获特定领域的信息，利用特定领域的数据集进行微调至关重要。这个过程与标准的语言模型微调有所不同，主要在于涉及的数据集的性质。通常，嵌入模型微调的数据集包括三个主要元素：查询、语料库和相关文档。模型使用这些查询在语料库中识别相关文档。模型的有效性基于其对查询检索这些相关文档的能力来衡量。数据集构建、模型微调和评估阶段各自呈现不同的挑战。LlamaIndex引入了一系列关键的类和功能，旨在增强嵌入模型微调工作流程，从而简化这些复杂的过程。通过策划一个充满领域知识的语料库，并利用提供的方法，可以巧妙地微调嵌入模型，使其与目标领域的特定要求紧密对齐。</p>
+<p><strong>针对下游任务的微调</strong>。针对下游任务的嵌入模型微调是提高模型性能的关键步骤。在利用RAG进行这些任务的领域中，出现了创新的方法，通过利用LLMs的能力来微调嵌入模型。例如，PROMPTTAGATOR利用LLM作为少量样本查询生成器来创建特定任务的检索器，解决了在数据稀缺领域中的监督微调挑战。另一种方法，LLM-Embedder，利用LLMs为多个下游任务的数据生成奖励信号。检索器通过两种类型的监督信号进行微调：数据集的硬标签和LLMs的软奖励。这种双信号方法促进了更有效的微调过程，将嵌入模型定制到多样化的下游应用中。</p>
+<p>虽然这些方法通过结合领域知识和特定任务的微调提高了语义表示，但检索器可能并不总是与某些大型语言模型（LLMs）完全兼容。为了解决这个问题，一些研究人员探索了使用来自LLMs的反馈直接监督微调过程。这种直接监督旨在使检索器更紧密地与LLMs对齐，从而提高下游任务的性能。</p>
+<h3 id="对齐查询和文档"><a href="#对齐查询和文档" class="headerlink" title="对齐查询和文档"></a>对齐查询和文档</h3><p>在RAG检索式增强生成应用的背景下，检索器可能使用单一的嵌入模型来编码查询和文档，或者为每个任务分别使用不同的模型。此外，用户的原始查询可能存在表述不精确和缺乏语义信息的问题。因此，将用户查询的语义空间与文档的语义空间对齐至关重要。本节介绍了两种旨在实现这种对齐的基本技术。</p>
+<p><strong>查询重写</strong> <strong>查询重写是调整查询和文档语义的基本方法</strong>。Query2Doc和ITER-RETGEN等方法利用LLMs通过结合原始查询和额外的指导来创建一个伪文档[Wangetal.,2023c, Shao et al., 2023]。HyDE通过使用文本线索构建查询向量来生成一个“假设性”文档，捕捉关键模式[Gao et al., 2022]。RRR引入了一个框架，它颠倒了传统的检索和阅读顺序，专注于查询重写[Ma et al., 2023a]。STEP-BACKPROMPTING使LLMs能够基于高层次概念执行抽象推理和检索[Zheng et al., 2023]。此外，多查询检索方法利用LLMs同时生成和执行多个搜索查询，这对于解决具有多个子问题的复杂问题特别有利。</p>
+<p><strong>嵌入转换</strong> <strong>除了查询重写这样的广泛策略外，还存在更精细的技术，专门用于嵌入转换。</strong>LlamaIndex [Liu, 2023]通过引入一个适配器模块来实现这一点，该模块可以在查询编码器之后集成。这个适配器促进了微调，从而优化了查询嵌入的表示，将它们映射到更接近预期任务的潜在空间。</p>
+<p>SANTA [Li et al., 2023d]解决了将查询与结构化外部文档对齐的挑战，特别是处理结构化和非结构化数据之间的不一致性。它通过两种预训练策略增强了检索器对结构化信息的敏感性：首先，通过利用结构化和非结构化数据之间的内在对齐来指导结构感知预训练方案中的对比学习；其次，通过实施实体掩蔽预测。后者使用以实体为中心的掩蔽策略，鼓励语言模型预测并填充掩蔽实体，从而促进对结构化数据的更深入理解。</p>
+<h3 id="对齐检索器和LLM"><a href="#对齐检索器和LLM" class="headerlink" title="对齐检索器和LLM"></a>对齐检索器和LLM</h3><p>在RAG流程中，通过各种技术提高检索命中率并不一定能改善最终结果，因为检索到的文档可能不符合LLMs的具体要求。因此，本节介绍了两种旨在将检索器输出与LLMs偏好对齐的方法。</p>
+<p><strong>微调检索器</strong> 一些研究利用来自LLMs的反馈信号来完善检索模型。例如，AAR [Yu et al., 2023b]通过使用编码器-解码器架构为预训练的检索器引入了监督信号。这是通过识别LM的首选文档通过FiD交叉注意力分数实现的。随后，检索器通过硬负采样和标准交叉熵损失进行微调。最终，经过改进的检索器可以直接应用于增强未见目标LMs，从而在目标任务中提高性能。此外，建议LLMs可能更倾向于关注可读性而非信息丰富的文档。</p>
+<p>REPLUG [Shi et al., 2023]利用检索器和LLM计算检索文档的概率分布，然后通过计算KL散度进行监督训练。这种简单有效的训练方法通过使用LM作为监督信号，提高了检索模型的性能，消除了对特定交叉注意力机制的需求。</p>
+<p>UPRISE [Cheng et al., 2023a]也采用冻结的LLMs来微调提示检索器。LLM和检索器都接受提示输入对作为输入，并利用LLM提供的分数来监督检索器的训练，有效地将LLM视为数据集标签器。此外，Atlas [Izacard et al., 2022]提出了四种监督微调嵌入模型的方法：</p>
+<ul>
+<li>注意力蒸馏（<em>Attention Distillation</em>）这种方法利用LLM在输出期间生成的交叉注意力分数来提炼模型的知识。 </li>
+<li>EMDR2。通过使用期望最大化算法，这种方法将检索到的文档作为潜在变量来训练模型。 </li>
+<li>困惑度蒸馏（<em>Perplexity Distillation</em>）直接使用生成的标记的困惑度作为指标来训练模型。 </li>
+<li>LOOP。这种方法提出了一种基于文档删除对LLM预测影响的新损失函数，提供了一种有效的训练策略，使模型更好地适应特定任务。</li>
+</ul>
+<p>这些方法旨在改善检索器和LLM之间的协同作用，从而提高检索性能并更准确地响应用户查询。</p>
+<h3 id="Adapters（适配器）"><a href="#Adapters（适配器）" class="headerlink" title="Adapters（适配器）"></a>Adapters（适配器）</h3><p>适配器是一种在模型微调过程中帮助对齐的技术，它可以解决通过API集成功能或处理本地计算资源有限所带来的约束等挑战。一些方法选择加入外部适配器来协助这一过程。</p>
+<p>PRCA（一种适配器训练方法）通过上下文提取阶段和奖励驱动阶段来训练适配器。然后使用基于标记的自回归策略来优化检索器的输出[Yang et al., 2023b]。标记过滤方法利用交叉注意力分数高效地过滤标记，只选择得分最高的输入标记[Berchansky et al., 2023]。RECOMP引入了提取式和生成式压缩器用于摘要生成。这些压缩器要么选择相关的句子，要么合成文档信息，创建针对多文档查询的定制摘要[Xu et al., 2023a]。</p>
+<p>此外，PKG提出了一种创新的方法，通过指令性微调将知识整合到白盒模型中[Luo et al., 2023]。在这种方法中，检索器模块被直接替换，根据查询生成相关文档。这种方法有助于解决微调过程中遇到的困难，并提高模型性能。</p>
+<h2 id="生成（Generation）"><a href="#生成（Generation）" class="headerlink" title="生成（Generation）"></a>生成（Generation）</h2><p> 在RAG（检索式增强生成）中，生成器是一个关键组成部分，它负责将检索到的信息转换为连贯流畅的文本。与传统的语言模型不同，RAG的生成器通过整合检索到的数据来提高准确性和相关性。<strong>在RAG中，生成器的输入不仅包括典型的上下文信息，还包括通过检索器获取的相关文本片段。这种全面的输入使生成器能够深入理解问题的上下文，从而产生更具信息量和上下文相关性的回应。</strong></p>
+<p>此外，生成器受到检索到的文本的指导，以确保生成的内容与获取的信息之间保持一致性。多样化的输入数据导致了在生成阶段的针对性努力，所有这些努力都旨在改进大型模型对来自查询和文档的输入数据的适应性。在接下来的小节中，我们将通过深入探讨检索后处理和微调的方面来介绍生成器。</p>
+<h3 id="使用LLM进行检索后处理"><a href="#使用LLM进行检索后处理" class="headerlink" title="使用LLM进行检索后处理"></a>使用LLM进行检索后处理</h3><p>在不可调的LLM领域，许多研究依赖于像GPT-4 [OpenAI, 2023]这样的成熟模型，利用它们全面的内部知识系统地综合来自各种文档的检索信息。然而，这些大型模型仍然存在挑战，包括上下文长度的限制和对冗余信息的敏感性。为了解决这些问题，某些研究工作转向了检索后处理。</p>
+<p>检索后处理涉及对检索器从大型文档数据库中检索到的相关信息进行处理、过滤或优化。其主要目标是提高检索结果的质量，使其更紧密地与用户需求或后续任务对齐。它可以被视为对检索阶段获得的文档进行的再处理。检索后处理中的常见操作通常包括信息压缩和结果重排。</p>
+<p><strong>信息压缩</strong></p>
+<p>检索器擅长从庞大的知识库中检索相关信息，但在检索文档中管理大量信息是一个挑战。正在进行的研究旨在扩展大型语言模型的上下文长度以解决这个问题。然而，当前的大型模型仍然在上下文限制方面存在困难。因此，有时需要对信息进行压缩。信息压缩对于减少噪声、解决上下文长度限制和增强生成效果至关重要。</p>
+<p>PRCA通过训练一个信息提取器来解决这个问题[Yang et al., 2023b]。在上下文提取阶段，当提供输入文本Sinput时，它能够产生一个输出序列Cextracted，代表输入文档的压缩上下文。训练过程旨在最小化Cextracted和实际上下文Ctruth之间的差异。</p>
+<p>同样，RECOMP采用类似的方法，通过对比学习训练一个信息压缩器[Xu et al., 2023a]。每个训练数据点包括一个正面样本和五个负面样本，编码器在整个过程中使用对比损失进行训练[Karpukhin et al., 2020]。</p>
+<p>另一项研究采取了不同的方法，旨在通过减少文档数量来提高模型答案的准确性。在[Ma et al., 2023b]的研究中，他们提出了“Filter-Reranker”范式，结合了LLMs和小型语言模型（SLMs）的优势。在这个范式中，SLMs充当过滤器，而LLMs作为重新排序代理。研究表明，指导LLMs重新排列SLMs识别的具有挑战性的样本，可以在各种信息提取（IE）任务中显著提高性能。</p>
+<p><strong>重排</strong></p>
+<p>重排模型在优化检索器检索到的文档集方面起着关键作用。语言模型在引入额外上下文时经常面临性能下降，而重排有效地解决了这个问题。核心概念涉及重新排列文档记录，优先考虑最相关的项目，从而限制文档的总数。这不仅解决了检索过程中上下文窗口扩展的挑战，还提高了检索效率和响应速度。</p>
+<p>重排模型在整个信息检索过程中扮演双重角色，既作为优化器，也作为精炼器。它为后续的语言模型处理提供更有效和准确的输入[Zhuang et al., 2023]。</p>
+<p>上下文压缩被纳入重排过程中，以提供更精确的检索信息。这种方法涉及减少单个文档的内容，并过滤整个文档，最终目标是在搜索结果中呈现最相关的信息，以便更专注和准确地展示相关内容。</p>
+<h3 id="为RAG微调LLM"><a href="#为RAG微调LLM" class="headerlink" title="为RAG微调LLM"></a>为RAG微调LLM</h3><p>优化RAG模型中的生成器是其架构的关键方面。生成器的角色是接收检索到的信息并产生相关文本，形成模型的最终输出。生成器的优化旨在确保生成的文本既自然又有效地利用检索到的文档，以更好地满足用户的查询需求。</p>
+<p>在标准LLM生成任务中，输入通常包括一个查询。RAG通过将查询和检索器检索到的各种文档（结构化&#x2F;非结构化）纳入输入。这些额外的信息可以显著影响模型的理解，特别是对于较小的模型。在这种情况下，对模型进行微调以适应查询和检索文档的输入变得至关重要。在将输入呈现给微调模型之前，通常会对检索器检索到的文档进行检索后处理。需要注意的是，RAG中生成器的微调方法与LLMs的一般微调方法一致。接下来，我们将简要描述一些涉及数据（格式化&#x2F;非格式化）和优化函数的代表性工作。</p>
+<p><strong>一般优化过程</strong></p>
+<p>作为一般优化过程的一部分，训练数据通常由输入输出对组成，旨在训练模型在给定输入x的情况下产生输出y。在Self-Mem [Chengetal.,2023b]的工作中，采用了传统的训练过程，其中给定输入x，检索相关文档z（论文中选择Top-1），并在整合（x，z）后，模型生成输出y。该论文利用了两种常见的微调范式，即Joint-Encoder和Dual-Encoder [Arora et al., 2023, Wang et al., 2022b, Lewis et al., 2020, Xia et al., 2019, Cai et al., 2021, Cheng et al., 2022]。</p>
+<p>在Joint-Encoder范式中，使用基于编码器-解码器的标准模型。这里，编码器最初对输入进行编码，解码器通过注意力机制结合编码结果，以自回归方式生成标记。另一方面，在Dual-Encoder范式中，系统设置两个独立的编码器，每个编码器分别对输入（查询，上下文）和文档进行编码。产生的输出按顺序经过解码器的双向交叉注意力处理。这两种架构都使用Transformer [Vaswani et al., 2017]作为基础块，并使用负对数似然损失进行优化。</p>
+<p><strong>利用对比学习</strong></p>
+<p>在为语言模型准备训练数据的阶段，通常会创建输入和输出的交互对。这种传统方法可能导致“曝光偏差”，即模型只针对单个正确的输出示例进行训练，从而限制了其对可能输出范围的曝光。这种限制可能会通过使模型过度拟合训练集中的特定示例，从而降低其在各种上下文中泛化的能力，影响模型在现实世界中的性能。</p>
+<p>为了减轻曝光偏差，SURGE [Kang et al., 2023]提出了使用图-文本对比学习。这种方法包括一个对比学习目标，促使模型产生一系列合理且连贯的响应，超越了训练数据中遇到的实例。这种方法对于减少过拟合并加强模型的泛化能力至关重要。</p>
+<p>对于涉及结构化数据的检索任务，SANTA框架 [Li et al., 2023d]实施了三部分训练计划，有效地封装了结构和语义细节。初始阶段专注于检索器，利用对比学习来细化查询和文档嵌入。随后，生成器的初步训练阶段采用对比学习，将结构化数据与其非结构化文档描述对齐。在生成器训练的进一步阶段，模型认识到实体语义在文本数据表示学习中的关键作用，如[Sciavolino et al., 2021, Zhang et al., 2019]所强调。这个过程从识别结构化数据中的实体开始，然后在生成器的输入数据中对这些实体应用掩码，为模型预测和预测这些掩蔽元素做好准备。</p>
+<p>训练计划随着模型学习利用上下文信息重建掩蔽实体而进展。这种练习培养了模型对文本数据结构语义的理解，并促进了结构化数据中相关实体的对齐。总体优化目标是训练语言模型准确地恢复被遮蔽的跨度，从而丰富其对实体语义的理解[Ye et al., 2020]。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-survey/rag_core_components.jpg" alt="img"></p>
+<h2 id="RAG中的增强"><a href="#RAG中的增强" class="headerlink" title="RAG中的增强"></a>RAG中的增强</h2><p>本节围绕三个关键方面展开：增强阶段、增强数据来源和增强过程。这些方面阐明了对RAG发展至关重要的关键技术。RAG核心组件的分类如图4所示。</p>
+<h3 id="RAG增强阶段"><a href="#RAG增强阶段" class="headerlink" title="RAG增强阶段"></a>RAG增强阶段</h3><p> RAG是一个知识密集型的努力，涵盖了语言模型训练的预训练、微调和推理阶段的各种技术方法。 </p>
+<p><strong>预训练阶段</strong> 在预训练阶段，研究人员已经研究了通过基于检索的策略来增强开放领域问答（QA）的预训练转换模型（PTMs）的方法。REALM模型采用了一种结构化、可解释的知识嵌入方法，将预训练和微调框架为掩码语言模型（MLM）框架内的检索然后预测的工作流[Arora et al., 2023]。</p>
+<p>实证证据强调了文本生成质量、事实准确性、减少毒性和下游任务熟练度的显著提高，特别是在开放领域问答等知识密集型应用中。这些结果表明，将检索机制整合到自回归语言模型的预训练中是一个有前景的途径，将复杂的检索技术与广泛的语言模型相结合，以产生更精确和高效的语言生成。</p>
+<p>增强预训练的好处包括一个强大的基础模型，其在困惑度、文本生成质量和特定任务性能方面优于标准GPT模型，同时使用更少的参数。这种方法特别擅长处理知识密集型任务，并通过在专业语料库上进行训练来促进领域特定模型的发展。</p>
+<p>然而，这种方法面临着挑战，如需要大量的预训练数据集和资源，以及随着模型大小的增加，更新频率的降低。尽管存在这些障碍，这种方法在模型弹性方面提供了显著的优势。一旦训练完成，增强检索的模型可以独立于外部库运行，提高生成速度和操作效率。这些潜在的收益使这种方法成为人工智能和机器学习领域持续研究和创新的引人注目的主题。</p>
+<p><strong>微调阶段</strong> RAG和微调是增强LLMs的强大工具，两者结合可以满足更具体场景的需求。一方面，微调允许检索具有独特风格的文档，实现更好的语义表达，并调整查询和文档之间的差异。这确保了检索器的输出更适合当前场景。另一方面，微调可以实现风格化和针对性的调整需求。此外，微调还可以用于调整检索器和生成器，以提高模型协同作用。</p>
+<p><strong>推理阶段</strong> RAG模型中的推理阶段至关重要，因为它涉及与LLMs的广泛集成。传统的RAG方法，也称为Naive RAG，涉及在这个阶段加入检索内容以指导生成过程。</p>
+<p>本质上，这些推理阶段的增强提供了轻量级、成本效益高的替代方案，利用预训练模型的能力，而无需进一步训练。主要优势是在保持静态LLM参数的同时提供上下文相关信息以满足特定任务需求。然而，这种方法并非没有局限性，因为它需要精心的数据处理和优化，并受到基础模型固有能力的约束。为了有效地满足多样化的任务需求，这种方法通常与程序优化技术（如逐步推理、迭代检索和自适应检索策略）结合使用。</p>
+<h3 id="增强来源"><a href="#增强来源" class="headerlink" title="增强来源"></a>增强来源</h3><p>RAG模型的有效性在很大程度上受到增强数据来源选择的影响。不同层次的知识和维度需要不同的处理技术。它们被归类为非结构化数据、结构化数据和由LLMs生成的内容。图5展示了具有不同增强方面的代表性RAG研究的技术树。叶子以三种不同的阴影着色，代表使用各种类型数据的增强：非结构化数据、结构化数据和由LLMs生成的内容。图表清楚地表明，最初，增强主要是通过非结构化数据（如纯文本）实现的。这种方法后来扩展到包括使用结构化数据（例如知识图）以进一步改进。最近，研究中出现了一个趋势，利用LLMs自身生成的内容进行检索和增强。</p>
+<p><strong>使用非结构化数据增强</strong> 非结构化文本是从语料库中收集的，例如用于微调大型模型的提示数据[Cheng等人，2023a]和跨语言数据[Li等人，2023b]。检索单元从标记（例如，kNN-LM [Khandelwal等人，2019]）到短语（例如，NPM，COG [Lee等人，2020，Lan等人，2022]）和文档段落不等，更细的粒度提供了精确度，但代价是增加了检索复杂性。</p>
+<p>FLARE [Jiang等人，2023b]引入了一种由LM（语言模型）生成低概率词触发的主动检索方法。它创建一个临时句子用于文档检索，然后使用检索到的上下文重新生成句子以预测后续句子。RETRO使用前一块内容检索最近邻，结合前一块内容的上下文，指导下一块内容的生成。为了保持因果关系，下一块Ci的生成只利用前一块N(Ci−1)的最近邻，而不是N(Ci)。</p>
+<p><strong>使用结构化数据增强</strong> 结构化数据，如知识图谱（KGs），提供了高质量的上下文并减轻了模型幻觉。RET-LLMs [Modarressi等人，2023]从过去的对话中构建知识图谱记忆以供将来参考。SUGRE [Kang等人，2023]采用图神经网络（GNNs）编码相关的KG子图，通过多模态对比学习确保检索到的事实与生成文本之间的一致性。Knowl-edGPT [Wang等人，2023d]生成KB（知识库）搜索查询并在个性化基础上存储知识，增强了RAG模型的知识丰富性和上下文性。</p>
+<p><strong>LLM在RAG中生成的内容</strong> 为了解决RAG中外部辅助信息的局限性，一些研究专注于利用LLM的内部知识。SKR [Wang等人，2023e]将问题分类为已知或未知，有选择地应用检索增强。GenRead [Yu等人，2022]用LLM生成器替换检索器，发现LLM生成的上下文通常包含更准确的答案，因为它们更好地与因果语言建模的预训练目标对齐。Selfmem [Cheng等人，2023b]通过检索增强的生成器迭代创建一个无界的记忆池，使用记忆选择器选择作为原始问题的双重问题的输出，从而自我增强生成模型。</p>
+<p>这些方法论强调了在RAG中创新数据源利用的广度，努力提高模型性能和任务效果。</p>
+<h3 id="增强过程"><a href="#增强过程" class="headerlink" title="增强过程"></a>增强过程</h3><p><strong>在RAG领域，标准做法通常涉及单一的检索步骤，然后进行生成，这可能导致效率不高。</strong>一个值得注意的问题，被称为“中间迷失”现象，<strong>当单一检索产生冗余内容时会出现，这可能会稀释或与关键信息相矛盾，从而降低生成质量[Liu等人，2023a]</strong>。此外，这种单一检索通常不足以应对需要多步推理的复杂问题，因为它提供的信息范围有限[Yoran等人，2023]。</p>
+<p>正如图5所示，为了克服这些挑战，当代研究提出了完善检索过程的方法：<strong>迭代检索、递归检索和自适应检索。</strong>迭代检索允许模型进行多个检索周期，增强所获得信息的深度和相关性。递归检索过程中，一个检索操作的结果被用作随后检索的输入。它有助于深入挖掘相关信息，特别是处理复杂或多步查询时。递归检索通常用于需要逐步方法才能收敛到最终答案的场景，例如学术研究、法律案例分析或某些类型的数据挖掘任务。另一方面，自适应检索提供了动态调整机制，根据不同任务和上下文的具体需求定制检索过程。</p>
+<p><strong>迭代检索</strong> 在RAG模型中的迭代检索是一个过程，其中文档基于初始查询和迄今为止生成的文本被重复收集，为LLM提供了更全面的知识库[Borgeaud等人，2022, Arora等人，2023]。这种方法已被证明可以通过多次检索迭代提供额外的上下文参考，从而增强后续答案生成的<a target="_blank" rel="noopener" href="https://zhida.zhihu.com/search?content_id=240052797&content_type=Article&match_order=1&q=%E9%B2%81%E6%A3%92%E6%80%A7&zhida_source=entity">鲁棒性</a>。然而，它可能会受到语义不连续性和无关信息积累的影响，因为它通常依赖于一系列n个标记来界定生成文本和检索文档之间的边界。</p>
+<p>为了解决特定的数据场景，递归检索和多跳检索技术被利用。递归检索涉及一个结构化的索引，以层次化的方式处理和检索数据，这可能包括在基于此摘要执行检索之前总结文档的部分或长PDF。随后，在文档内进行的二次检索细化了搜索，体现了过程的递归性质。相比之下，多跳检索旨在深入挖掘图结构化数据源，提取相互关联的信息[Li等人，2023c]。</p>
+<p>此外，一些方法将检索和生成步骤整合在一起。ITER-RETGEN [Shao等人，2023]采用了一种协同方法，利用“检索增强生成”和“生成增强检索”来执行需要复制特定信息的任务。该模型利用所需的内容作为检索相关知识的上下文基础，这反过来又促进了后续迭代中改进响应的生成。</p>
+<p><strong>递归检索</strong> 递归检索通常用于信息检索和自然语言处理，以提高搜索结果的深度和相关性。 该过程涉及根据先前搜索结果迭代地完善搜索查询。<strong>递归检索旨在通过反馈循环逐步收敛到最相关的信息，从而增强搜索体验。</strong>IRCoT [Trivedi等人，2022]使用思维链来指导检索过程，并根据获得的检索结果细化思维链。ToC [Kim等人，2023]创建了一个澄清树，系统地优化查询中的模糊部分。它在复杂的搜索场景中特别有用，其中用户的需求从一开始就不完全清楚，或者所寻求的信息非常专业化或微妙。过程的递归性质允许持续学习和适应用户的需求，通常导致对搜索结果的满意度提高。</p>
+<p><strong>自适应检索</strong> 自适应检索方法，如Flare和Self-RAG [Jiang等人，2023b, Asai等人，2023]，<strong>通过使LLM能够主动确定检索的最佳时机和内容，从而提高RAG框架的效率和信息的相关性。</strong> 这些方法是一个更广泛趋势的一部分，其中LLM在其操作中采用主动判断，如AutoGPT、Toolformer和Graph-Toolformer等模型代理[Yang等人，2023c, Schick等人，2023, Zhang, 2023]。例如，Graph-Toolformer将其检索过程分为不同的步骤，其中LLM主动使用检索器，应用自我提问技术，并使用少量提示来启动搜索查询。这种主动立场允许LLM决定何时搜索所需信息，类似于代理如何使用工具。 WebGPT [Nakano等人，2021]集成了一个强化学习框架，在文本生成过程中自主地使用搜索引擎训练GPT-3模型。它使用特殊标记来导航这个过程，这些标记促进了如搜索引擎查询、浏览结果和引用参考等操作，从而通过使用外部搜索引擎扩展了GPT-3的能力。 Flare通过监控生成过程中的置信度（由生成术语的概率表示）来自动化定时检索[Jiang等人，2023b]。当概率低于某个阈值时，会激活检索系统以收集相关信息，从而优化检索周期。 Self-RAG [Asai等人，2023]引入了“反思标记”，允许模型反思其输出。这些标记有两种类型：“检索”和“批评”。模型自主决定何时激活检索，或者，预定义的阈值可能触发该过程。在检索期间，生成器在多个段落之间进行片段级别的束搜索，以得出最连贯的序列。批评分数用于更新细分分数，具有在推理期间调整这些权重的灵活性，以定制模型的行为。Self-RAG的设计消除了对额外分类器或依赖于自然语言推理（NLI）模型的需求，从而简化了何时参与检索机制的决策过程，并提高了模型在生成准确响应方面的自主判断能力。 由于LLM的日益普及，LLM优化受到了显著关注。提示工程、微调（FT）和RAG等技术各有特点，如图6所示。虽然提示工程利用了模型的固有能力，但优化LLM通常需要应用RAG和FT方法。RAG和FT之间的选择应基于场景的具体要求和每种方法的固有属性。RAG和FT的详细比较见表1。</p>
+<h3 id="RAG与微调"><a href="#RAG与微调" class="headerlink" title="RAG与微调"></a>RAG与微调</h3><p>RAG就像给模型一本针对特定查询定制的信息检索教科书。另一方面，FT就像学生随着时间的推移内化知识，更适合复制特定的结构、风格或格式。FT可以通过加强基础模型知识、调整输出和教授复杂指令来提高模型的性能和效率。然而，它在整合新知识或快速迭代新用例方面并不如RAG。 这两种方法，RAG和FT，并不是相互排斥的，而是可以互补的，在不同层面增强模型的能力。在某些情况下，它们的结合使用可能会产生最佳性能。涉及RAG和FT的优化过程可能需要多次迭代才能达到满意的结果。</p>
+<h2 id="未来展望"><a href="#未来展望" class="headerlink" title="未来展望"></a>未来展望</h2><p>本节探讨了RAG的三个未来前景：未来的挑战、模态扩展和RAG生态系统。</p>
+<h3 id="RAG的未来挑战"><a href="#RAG的未来挑战" class="headerlink" title="RAG的未来挑战"></a>RAG的未来挑战</h3><p>尽管RAG技术取得了显著进展，但仍存在一些挑战，需要深入研究：</p>
+<p>上下文长度。RAG的有效性受到大型语言模型（LLMs）上下文窗口大小的限制。平衡窗口过短可能导致信息不足，过长可能导致信息稀释的权衡至关重要。随着持续努力扩大LLM上下文窗口到几乎无限大，RAG适应这些变化的研究提出了重要的问题[Xu等人，2023c, Packer等人，2023, Xiao等人，2023]。</p>
+<p>鲁棒性。检索过程中噪声或矛盾信息的存在可能对RAG的输出质量产生不利影响。这种情况被形象地称为“错误信息可能比没有信息更糟糕”。提高RAG对这种对抗性或虚假输入的抵抗力正在获得研究动力，并已成为关键的性能指标[Yu等人，2023a, Glass等人，2021, Baek等人，2023]。</p>
+<p>混合方法（RAG+FT）。将RAG与微调结合正成为一种领先的策略。确定RAG和微调的最佳整合方式，无论是顺序、交替还是通过端到端的联合训练，以及如何利用参数化和非参数化的优势，都是值得探索的领域[Lin等人，2023]。</p>
+<p>扩展LLM角色。除了生成最终答案，LLMs还在RAG框架中用于检索和评估。寻找进一步解锁RAG系统中LLM潜力的方法是一个不断增长的研究方向。</p>
+<p><a target="_blank" rel="noopener" href="https://zhida.zhihu.com/search?content_id=240052797&content_type=Article&match_order=1&q=%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B&zhida_source=entity">缩放定律</a>。虽然LLMs已经建立了缩放定律[Kaplan等人，2020]，但它们对RAG的适用性仍然不确定。初步研究[Wang等人，2023b]已经开始解决这个问题，但RAG模型的参数数量仍然落后于LLMs。较小模型胜过较大模型的逆缩放定律的可能性特别引人入胜，值得进一步研究。</p>
+<p>RAG实际使用。RAG的实用性和与工程要求的一致性促进了它的采用。然而，提高检索效率、改善大型知识库中的文档召回率以及确保数据安全——例如防止LLMs无意中披露文档来源或元数据——是需要解决的关键工程挑战[Alon等人，2022]。</p>
+<h3 id="RAG的模态扩展"><a href="#RAG的模态扩展" class="headerlink" title="RAG的模态扩展"></a>RAG的模态扩展</h3><p> RAG（Retrieval-Augmented Generation）已经超越了最初的基于文本的问答限制，拥抱了各种模态数据的多样化。这种扩展催生了创新的多模态模型，这些模型在各个领域整合了RAG概念：</p>
+<p>图像。RA-CM3 [Yasunaga等人，2022] 是一个开创性的多模态模型，既能检索又能生成文本和图像。BLIP-2 [Li等人，2023a] 利用冻结的图像编码器与LLM（大型语言模型）结合，进行高效的视觉语言预训练，实现零样本图像到文本的转换。”Visualize Before You Write” 方法 [Zhu等人，2022] 通过图像生成来引导LM（语言模型）的文本生成，在开放式文本生成任务中显示出前景。</p>
+<p>音频和视频。GSS方法检索并拼接音频片段，将机器翻译数据转换为语音翻译数据 [Zhaoeetal.,2022]。UEOP在端到端自动语音识别方面取得了重大进展，通过整合外部、离线的语音转文本转换策略 [Chan等人，2023]。此外，基于KNN的注意力融合利用音频嵌入和语义相关的文本嵌入来细化ASR（自动语音识别），从而加速领域适应。Vid2Seq通过在语言模型中加入专门的时间标记，帮助预测事件边界和文本描述，统一输出序列 [Yang等人，2023a]。</p>
+<p>代码。RBPS [Nashid等人，2023] 在小规模学习任务中表现出色，通过编码和频率分析检索与开发者目标一致的代码示例。这种方法在测试断言生成和程序修复等任务中显示出有效性。对于结构化知识，CoK方法 [Li等人，2023c] 首先从知识图中提取与输入查询相关的事实，然后将这些事实作为提示集成到输入中，提高了知识图谱问答任务的性能。</p>
+<h3 id="RAG生态系统"><a href="#RAG生态系统" class="headerlink" title="RAG生态系统"></a>RAG生态系统</h3><p>下游任务和评估</p>
+<p>RAG在通过利用广泛的知识库处理复杂查询和生成详细回答方面显示出相当的潜力。实证证据表明，RAG在多种下游任务中表现出色，包括开放式问答和事实验证。RAG的整合不仅提高了回答的精确性和相关性，还提高了其多样性和深度。</p>
+<p>RAG在多个领域的可扩展性和多功能性需要进一步研究，特别是在医学、法律和教育等专业领域。在这些领域，RAG可能相比传统的微调方法在专业领域知识问答中降低训练成本并提高性能。</p>
+<p>同时，完善RAG的评估框架对于最大化其在不同任务中的有效性和实用性至关重要。这需要开发细致的指标和评估工具，以衡量上下文相关性、内容创造性和非恶意性等方面。</p>
+<p>此外，提高RAG驱动模型的可解释性仍然是一个关键目标。这样做可以让用户理解模型生成回答背后的推理过程，从而在使用RAG应用时促进信任和透明度。</p>
+<h3 id="技术栈"><a href="#技术栈" class="headerlink" title="技术栈"></a>技术栈</h3><p>RAG生态系统的发展受到其技术栈进展的极大影响。随着ChatGPT的出现，像LangChain和LLamaIndex这样的关键工具迅速流行起来，提供了广泛的RAG相关API，并在LLM领域变得必不可少。</p>
+<p>新兴的技术栈，虽然功能不如LangChain和LLamaIndex丰富，但以其专业服务而脱颖而出。例如，Flowise AI10优先考虑低代码方法，使用户能够通过用户友好的拖放界面部署包括RAG在内的AI应用。其他技术如HayStack、Meltano11和Co-here Coral12也因其对该领域的特殊贡献而受到关注。</p>
+<p>除了AI专业提供商外，传统的软件和云服务提供商也在扩展其产品，以包括以RAG为中心的服务。Weaviate的Verba13专为个人助理应用设计，而亚马逊的Kendra14提供了一个智能企业搜索服务，允许用户使用内置连接器浏览各种内容库。在RAG技术景观的演变过程中，出现了明显的分化，如：1) 定制化。根据特定要求定制RAG。2) 简化。使RAG更易于使用，从而降低初始学习曲线。3) 专业化。改进RAG以更有效地服务于生产环境。</p>
+<p>RAG模型与其技术栈的相互增长是显而易见的；技术进步不断为现有基础设施设定新标准。反过来，技术栈的增强推动了RAG能力的进化。RAG工具包正在汇聚成一个基础技术栈，为高级企业应用奠定基础。然而，一个完全集成、全面的平台的概念仍然在地平线上，有待进一步的创新和发展。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-survey/rag_summary.png" alt="Refer to caption"></p>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>本文的总结如图所示，突出了RAG在通过整合来自语言模型的参数化知识与来自外部知识库的广泛非参数化数据，显著提升了LLM（大型语言模型）能力的重要进步。我们的调查展示了RAG技术的演变及其对知识密集型任务的影响。我们的分析在RAG框架内划分了三个发展范式：初级、高级和模块化RAG，每个范式都标志着对其前身的逐步增强。<strong>高级RAG范式超越了初级方法，通过整合复杂的架构元素，包括查询重写、块重排和提示总结。这些创新导致了一种更细致和模块化的架构，既提高了LLM的性能，也提高了其可解释性。RAG与其他AI方法（如微调和强化学习）的技术整合进一步扩展了其能力。</strong>在内容检索方面，一种利用结构化和非结构化数据源的混合方法正在成为一种趋势，提供了更丰富的检索过程。RAG框架内的前沿研究正在探索新概念，如LLM的自我检索和信息检索的动态时机。</p>
+<p>尽管RAG技术取得了长足进步，但在提高其鲁棒性及其管理扩展上下文的能力方面仍有许多研究机会。RAG的应用范围也在扩展到多模态领域，适应其原则以解释和处理各种数据形式，如图像、视频和代码。这种扩展强调了RAG对AI部署的重要实际意义，吸引了学术界和工业界的关注。RAG生态系统的增长得益于RAG中心AI应用的增加和支持工具的持续开发。然而，随着RAG应用领域的扩大，迫切需要完善评估方法以跟上其发展的步伐。确保性能评估保持准确和代表性对于捕捉RAG对AI研究和开发社区的全部贡献至关重要。</p>
+</article><div class="post-copyright"><div class="copyright-cc-box"><i class="anzhiyufont anzhiyu-icon-copyright"></i></div><div class="post-copyright__author_box"><a class="post-copyright__author_img" href="/" title="头像"><img class="post-copyright__author_img_back" src="/img/icon_man.png" title="头像" alt="头像"><img class="post-copyright__author_img_front" src="/img/icon_man.png" title="头像" alt="头像"></a><div class="post-copyright__author_name">飞向月球的猫</div><div class="post-copyright__author_desc">个人博客</div></div><div class="post-copyright__post__info"><a class="post-copyright__original" title="该文章为原创文章，注意版权协议" href="https://kaiyiya.github.io/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/">原创</a><a class="post-copyright-title"><span onclick="rm.copyPageUrl('https://kaiyiya.github.io/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/')">Retrieval-Augmented Generation for Large Language Models: A Survey 导读</span></a></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"><div class="post-reward" onclick="anzhiyu.addRewardMask()"><div class="reward-button button--animated" title="赞赏作者"><i class="anzhiyufont anzhiyu-icon-hand-heart-fill"></i>打赏作者</div><div class="reward-main"><div class="reward-all"><span class="reward-title">感谢你赐予我前进的力量</span><ul class="reward-group"><li class="reward-item"><a href="/img/wx.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wx.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/zfb.jpg" target="_blank"><img class="post-qr-code-img" src="/img/zfb.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul><a class="reward-main-btn" href="/about/#about-reward" target="_blank"><div class="reward-text">赞赏者名单</div><div class="reward-dec">因为你们的支持让我意识到写文章的价值🙏</div></a></div></div></div><div id="quit-box" onclick="anzhiyu.removeRewardMask()" style="display: none"></div></div><div class="shareRight"><div class="share-link weibo"><a class="share-button" target="_blank" href="https://service.weibo.com/share/share.php?title=undefined&amp;url=https://kaiyiya.github.io/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/&amp;pic=undefined" rel="external nofollow noreferrer noopener"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a></div><script>function copyCurrentPageUrl() {
+  var currentPageUrl = window.location.href;
+  var input = document.createElement("input");
+  input.setAttribute("value", currentPageUrl);
+  document.body.appendChild(input);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  document.body.removeChild(input);
+}</script><div class="share-link copyurl"><div class="share-button" id="post-share-url" title="复制链接" onclick="copyCurrentPageUrl()"><i class="anzhiyufont anzhiyu-icon-link"></i></div></div></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://kaiyiya.github.io" target="_blank">飞向月球的猫</a>！</span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__box"><div class="post-meta__box__tag-list"><a class="post-meta__box__tags" href="/tags/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>论文札记<span class="tagsPageCount">4</span></a><a class="post-meta__box__tags" href="/tags/RAG/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>RAG<span class="tagsPageCount">4</span></a></div></div></div><div class="post_share"><div class="social-share" data-image="https://bu.dusays.com/2026/11/21/6b01b2fcbb8fa.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"/><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer="defer"></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey/"><img class="prev-cover" src="https://bu.dusays.com/2026/11/21/6b01b30f454e8.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">Retrieval-Augmented Generation for Large Language Models: A Survey</div></div></a></div><div class="next-post pull-right"><a href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation/"><img class="next-cover" src="https://bu.dusays.com/2026/11/21/6b01b30fa72aa.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">Searching for Best Practices in Retrieval-Augmented Generation</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="anzhiyufont anzhiyu-icon-thumbs-up fa-fw" style="font-size: 1.5rem; margin-right: 4px"></i><span>喜欢这篇文章的人也看了</span></div><div class="relatedPosts-list"><div><a href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation-%E5%AF%BC%E8%AF%BB/" title="Searching for Best Practices in Retrieval-Augmented Generation 导读"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b30feb533.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-30</div><div class="title">Searching for Best Practices in Retrieval-Augmented Generation 导读</div></div></a></div><div><a href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey/" title="Retrieval-Augmented Generation for Large Language Models: A Survey"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b30f454e8.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-29</div><div class="title">Retrieval-Augmented Generation for Large Language Models: A Survey</div></div></a></div><div><a href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation/" title="Searching for Best Practices in Retrieval-Augmented Generation"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b30fa72aa.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-30</div><div class="title">Searching for Best Practices in Retrieval-Augmented Generation</div></div></a></div></div></div><hr/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="anzhiyufont anzhiyu-icon-comments"></i><span> 评论</span></div><div class="comment-randomInfo"><a onclick="anzhiyu.addRandomCommentInfo()" href="javascript:void(0)" style="display: none">匿名评论</a><a href="/privacy" style="margin-left: 4px">隐私政策</a></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="author-info__sayhi" id="author-info__sayhi" onclick="anzhiyu.changeSayHelloText()"></div><div class="author-info-avatar"><img class="avatar-img" src="/img/icon_man.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/><div class="author-status"><img class="g-status" src="https://bu.dusays.com/2023/08/24/64e6ce9c507bb.png" alt="status"/></div></div><div class="author-info__description">Agent 开发 · 企业知识库 · 论文 · 读书与随笔</div><div class="author-info__bottom-group"><a class="author-info__bottom-group-left" href="/"><h1 class="author-info__name">飞向月球的猫</h1><div class="author-info__desc">个人博客</div></a><div class="card-info-social-icons is-center"><a class="social-icon faa-parent animated-hover" href="https://github.com/kaiyiya" target="_blank" title="Github"><i class="anzhiyufont anzhiyu-icon-github"></i></a></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bars"></i><span>文章目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#TLTR"><span class="toc-number">1.</span> <span class="toc-text">TLTR</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%91%98%E8%A6%81"><span class="toc-number">2.</span> <span class="toc-text">摘要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E8%A8%80"><span class="toc-number">3.</span> <span class="toc-text">引言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#RAG%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="toc-number">4.</span> <span class="toc-text">RAG的定义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#RAG-%E6%A1%86%E6%9E%B6"><span class="toc-number">5.</span> <span class="toc-text">RAG 框架</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Naive-RAG"><span class="toc-number">5.1.</span> <span class="toc-text">Naive RAG</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Advanced-RAG"><span class="toc-number">5.2.</span> <span class="toc-text">Advanced RAG</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A8%A1%E5%9D%97%E5%8C%96RAG%EF%BC%88Modular-RAG%EF%BC%89"><span class="toc-number">5.3.</span> <span class="toc-text">模块化RAG（Modular RAG）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A3%80%E7%B4%A2"><span class="toc-number">6.</span> <span class="toc-text">检索</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A2%9E%E5%BC%BA%E8%AF%AD%E4%B9%89%E8%A1%A8%E7%A4%BA"><span class="toc-number">6.1.</span> <span class="toc-text">增强语义表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%B9%E9%BD%90%E6%9F%A5%E8%AF%A2%E5%92%8C%E6%96%87%E6%A1%A3"><span class="toc-number">6.2.</span> <span class="toc-text">对齐查询和文档</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%B9%E9%BD%90%E6%A3%80%E7%B4%A2%E5%99%A8%E5%92%8CLLM"><span class="toc-number">6.3.</span> <span class="toc-text">对齐检索器和LLM</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Adapters%EF%BC%88%E9%80%82%E9%85%8D%E5%99%A8%EF%BC%89"><span class="toc-number">6.4.</span> <span class="toc-text">Adapters（适配器）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%9F%E6%88%90%EF%BC%88Generation%EF%BC%89"><span class="toc-number">7.</span> <span class="toc-text">生成（Generation）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8LLM%E8%BF%9B%E8%A1%8C%E6%A3%80%E7%B4%A2%E5%90%8E%E5%A4%84%E7%90%86"><span class="toc-number">7.1.</span> <span class="toc-text">使用LLM进行检索后处理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BARAG%E5%BE%AE%E8%B0%83LLM"><span class="toc-number">7.2.</span> <span class="toc-text">为RAG微调LLM</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#RAG%E4%B8%AD%E7%9A%84%E5%A2%9E%E5%BC%BA"><span class="toc-number">8.</span> <span class="toc-text">RAG中的增强</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#RAG%E5%A2%9E%E5%BC%BA%E9%98%B6%E6%AE%B5"><span class="toc-number">8.1.</span> <span class="toc-text">RAG增强阶段</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A2%9E%E5%BC%BA%E6%9D%A5%E6%BA%90"><span class="toc-number">8.2.</span> <span class="toc-text">增强来源</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A2%9E%E5%BC%BA%E8%BF%87%E7%A8%8B"><span class="toc-number">8.3.</span> <span class="toc-text">增强过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#RAG%E4%B8%8E%E5%BE%AE%E8%B0%83"><span class="toc-number">8.4.</span> <span class="toc-text">RAG与微调</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AA%E6%9D%A5%E5%B1%95%E6%9C%9B"><span class="toc-number">9.</span> <span class="toc-text">未来展望</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#RAG%E7%9A%84%E6%9C%AA%E6%9D%A5%E6%8C%91%E6%88%98"><span class="toc-number">9.1.</span> <span class="toc-text">RAG的未来挑战</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#RAG%E7%9A%84%E6%A8%A1%E6%80%81%E6%89%A9%E5%B1%95"><span class="toc-number">9.2.</span> <span class="toc-text">RAG的模态扩展</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#RAG%E7%94%9F%E6%80%81%E7%B3%BB%E7%BB%9F"><span class="toc-number">9.3.</span> <span class="toc-text">RAG生态系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF%E6%A0%88"><span class="toc-number">9.4.</span> <span class="toc-text">技术栈</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-number">10.</span> <span class="toc-text">结论</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-history"></i><span>最近发布</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation-%E5%AF%BC%E8%AF%BB/" title="Searching for Best Practices in Retrieval-Augmented Generation 导读"><img src="https://bu.dusays.com/2026/11/21/6b01b30feb533.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Searching for Best Practices in Retrieval-Augmented Generation 导读"/></a><div class="content"><a class="title" href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation-%E5%AF%BC%E8%AF%BB/" title="Searching for Best Practices in Retrieval-Augmented Generation 导读">Searching for Best Practices in Retrieval-Augmented Generation 导读</a><time datetime="2026-11-30T01:15:00.000Z" title="发表于 2026-11-30 09:15:00">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/" title="Retrieval-Augmented Generation for Large Language Models: A Survey 导读"><img src="https://bu.dusays.com/2026/11/21/6b01b30f69eb2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Retrieval-Augmented Generation for Large Language Models: A Survey 导读"/></a><div class="content"><a class="title" href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/" title="Retrieval-Augmented Generation for Large Language Models: A Survey 导读">Retrieval-Augmented Generation for Large Language Models: A Survey 导读</a><time datetime="2026-11-29T13:53:00.000Z" title="发表于 2026-11-29 21:53:00">2026-11-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/29/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/ASM-3D-%E6%84%8F%E5%9B%BE%E6%84%9F%E7%9F%A5%E7%9A%84%E4%B8%89%E7%BB%B4%E8%87%AA%E6%88%91%E4%B8%AD%E5%BF%83%E8%A7%86%E7%BA%BF%E9%A2%84%E6%B5%8B/" title="ASM-3D：面向意图感知的三维自我中心视线预测"><img src="https://bu.dusays.com/2026/11/21/6b01b30ebecc6.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ASM-3D：面向意图感知的三维自我中心视线预测"/></a><div class="content"><a class="title" href="/2026/11/29/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/ASM-3D-%E6%84%8F%E5%9B%BE%E6%84%9F%E7%9F%A5%E7%9A%84%E4%B8%89%E7%BB%B4%E8%87%AA%E6%88%91%E4%B8%AD%E5%BF%83%E8%A7%86%E7%BA%BF%E9%A2%84%E6%B5%8B/" title="ASM-3D：面向意图感知的三维自我中心视线预测">ASM-3D：面向意图感知的三维自我中心视线预测</a><time datetime="2026-11-29T03:12:00.000Z" title="发表于 2026-11-29 11:12:00">2026-11-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/10/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/AdaptiveGaze-%E5%85%A8%E5%90%91%E5%9B%BE%E5%83%8F%E6%89%AB%E6%8F%8F%E8%B7%AF%E5%BE%84%E9%A2%84%E6%B5%8B/" title="AdaptiveGaze：面向灵活扫描路径预测的自适应视觉"><img src="https://bu.dusays.com/2026/11/21/6b01b30de7579.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AdaptiveGaze：面向灵活扫描路径预测的自适应视觉"/></a><div class="content"><a class="title" href="/2026/11/10/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/AdaptiveGaze-%E5%85%A8%E5%90%91%E5%9B%BE%E5%83%8F%E6%89%AB%E6%8F%8F%E8%B7%AF%E5%BE%84%E9%A2%84%E6%B5%8B/" title="AdaptiveGaze：面向灵活扫描路径预测的自适应视觉">AdaptiveGaze：面向灵活扫描路径预测的自适应视觉</a><time datetime="2026-11-10T02:00:00.000Z" title="发表于 2026-11-10 10:00:00">2026-11-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/03/%E7%AE%97%E6%B3%95/%E9%9A%BE%E5%BA%A6I/%E7%BD%97%E9%A9%AC%E6%95%B0%E5%AD%97%E8%BD%AC%E6%95%B4%E6%95%B0/" title="13.罗马数字转整数"><img src="https://bu.dusays.com/2025/06/06/68426417c8811.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="13.罗马数字转整数"/></a><div class="content"><a class="title" href="/2026/09/03/%E7%AE%97%E6%B3%95/%E9%9A%BE%E5%BA%A6I/%E7%BD%97%E9%A9%AC%E6%95%B0%E5%AD%97%E8%BD%AC%E6%95%B4%E6%95%B0/" title="13.罗马数字转整数">13.罗马数字转整数</a><time datetime="2026-09-03T07:04:28.141Z" title="发表于 2026-09-03 15:04:28">2026-09-03</time></div></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2025 - 2026 By 飞向月球的猫</div><div id="workboard"><div id="runtimeTextTip"></div></div><p id="ghbdages"><a class="github-badge" target="_blank" href="https://hexo.io/" style="margin-inline:5px" data-title="博客框架为 Hexo" title="博客框架为 Hexo"><img src="https://cdn.jsdelivr.net/npm/anzhiyu-blog@2.1.5/img/badge/Frame-Hexo.svg" alt="博客框架为 Hexo"/></a><a class="github-badge" target="_blank" href="https://blog.anheyu.com/" style="margin-inline:5px" data-title="本站使用安知鱼主题" title="本站使用安知鱼主题"><img src="https://cdn.jsdelivr.net/npm/anzhiyu-theme-static@1.0.9/img/Theme-AnZhiYu-2E67D3.svg" alt="本站使用安知鱼主题"/></a><a class="github-badge" target="_blank" href="https://github.com/kaiyiya/kaiyiya.github.io" style="margin-inline:5px" data-title="站点由 GitHub Pages 托管" title="站点由 GitHub Pages 托管"><img src="https://cdn.jsdelivr.net/npm/anzhiyu-blog@2.1.5/img/badge/Source-Github.svg" alt="站点由 GitHub Pages 托管"/></a><a class="github-badge" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" data-title="本站采用 CC BY-NC-SA 4.0 许可协议" title="本站采用 CC BY-NC-SA 4.0 许可协议"><img src="https://cdn.jsdelivr.net/npm/anzhiyu-blog@2.2.0/img/badge/Copyright-BY-NC-SA.svg" alt="本站采用 CC BY-NC-SA 4.0 许可协议"/></a></p></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">文章</div><div class="length-num">230</div></a><a href="/tags/" title="tag"><div class="headline">标签</div><div class="length-num">39</div></a><a href="/categories/" title="category"><div class="headline">分类</div><div class="length-num">6</div></a></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="显示模式"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>显示模式</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://blog.anheyu.com/" title="博客"><img class="back-menu-item-icon" src="/img/favicon.ico" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://image.anheyu.com/" title="安知鱼图床"><img class="back-menu-item-icon" src="https://image.anheyu.com/favicon.ico" alt="安知鱼图床"/><span class="back-menu-item-text">安知鱼图床</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/ELK/" style="font-size: 0.88rem;">ELK<sup>1</sup></a><a href="/tags/LLM/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">LLM<sup>4</sup></a><a href="/tags/React/" style="font-size: 0.88rem;">React<sup>10</sup></a><a href="/tags/centos7/" style="font-size: 0.88rem;">centos7<sup>1</sup></a><a href="/tags/docker/" style="font-size: 0.88rem;">docker<sup>3</sup></a><a href="/tags/go/" style="font-size: 0.88rem;">go<sup>2</sup></a><a href="/tags/k8s/" style="font-size: 0.88rem;">k8s<sup>4</sup></a><a href="/tags/linux/" style="font-size: 0.88rem;">linux<sup>4</sup></a><a href="/tags/nodejs/" style="font-size: 0.88rem;">nodejs<sup>21</sup></a><a href="/tags/react%E6%BA%90%E7%A0%81/" style="font-size: 0.88rem;">react源码<sup>3</sup></a><a href="/tags/ts/" style="font-size: 0.88rem;">ts<sup>4</sup></a><a href="/tags/uniapp/" style="font-size: 0.88rem;">uniapp<sup>3</sup></a><a href="/tags/%E4%B9%A6%E5%8D%95/" style="font-size: 0.88rem;">书单<sup>1</sup></a><a href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">前端开发<sup>76</sup></a><a href="/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">后端开发<sup>36</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/" style="font-size: 0.88rem;">我的论文<sup>2</sup></a><a href="/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">推荐系统<sup>3</sup></a><a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">深度学习<sup>11</sup></a><a href="/tags/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">论文札记<sup>4</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">读书<sup>1</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="anzhiyufont anzhiyu-icon-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="anzhiyufont anzhiyu-icon-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="anzhiyufont anzhiyu-icon-comments"></i></a><button id="go-up" type="button" title="回到顶部"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="algolia-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><button class="search-close-button"><i class="anzhiyufont anzhiyu-icon-xmark"></i></button></nav><div class="search-wrap"><div id="algolia-search-input"></div><hr/><div id="algolia-search-results"><div id="algolia-hits"></div><div id="algolia-pagination"></div><div id="algolia-info"><div class="algolia-stats"></div><div class="algolia-poweredBy"></div></div></div></div></div><div id="search-mask"></div></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://y.qq.com/n/ryqq/playlist/8802438608&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.cbd.int/instant.page@5.2.0/instantpage.js" type="module"></script><script src="https://cdn.cbd.int/vanilla-lazyload@17.8.5/dist/lazyload.iife.min.js"></script><script src="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.js"></script><canvas id="universe"></canvas><script async src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/dark/dark.js"></script><script>// 消除控制台打印
+var HoldLog = console.log;
+console.log = function () {};
+let now1 = new Date();
+queueMicrotask(() => {
+  const Log = function () {
+    HoldLog.apply(console, arguments);
+  }; //在恢复前输出日志
+  const grt = new Date("06/01/2025 00:00:00"); //此处修改你的建站时间或者网站上线时间
+  now1.setTime(now1.getTime() + 250);
+  const days = (now1 - grt) / 1000 / 60 / 60 / 24;
+  const dnum = Math.floor(days);
+  const ascll = [
+    `生活明朗, 万物可爱`,
+    `
+
+       █████╗ ███╗   ██╗███████╗██╗  ██╗██╗██╗   ██╗██╗   ██╗
+      ██╔══██╗████╗  ██║╚══███╔╝██║  ██║██║╚██╗ ██╔╝██║   ██║
+      ███████║██╔██╗ ██║  ███╔╝ ███████║██║ ╚████╔╝ ██║   ██║
+      ██╔══██║██║╚██╗██║ ███╔╝  ██╔══██║██║  ╚██╔╝  ██║   ██║
+      ██║  ██║██║ ╚████║███████╗██║  ██║██║   ██║   ╚██████╔╝
+      ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝
+
+        `,
+    "已上线",
+    dnum,
+    "天",
+    "©2025 By 安知鱼 V1.6.14",
+  ];
+  const ascll2 = [`NCC2-036`, `调用前置摄像头拍照成功，识别为【小笨蛋】.`, `Photo captured: `, `🤪`];
+
+  setTimeout(
+    Log.bind(
+      console,
+      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      ""
+    )
+  );
+  setTimeout(
+    Log.bind(
+      console,
+      `%c ${ascll2[0]} %c ${ascll2[1]} %c \n${ascll2[2]} %c\n${ascll2[3]}\n`,
+      "color:white; background-color:#4fd953",
+      "",
+      "",
+      'background:url("https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/tinggge.gif") no-repeat;font-size:450%'
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c WELCOME %c 你好，小笨蛋.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(
+      console,
+      "%c ⚡ Powered by 安知鱼 %c 你正在访问 飞向月球的猫 的博客.",
+      "color:white; background-color:#f0ad4e",
+      ""
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c W23-12 %c 你已打开控制台.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(console, "%c S013-782 %c 你现在正处于监控中.", "color:white; background-color:#d9534f", "")
+  );
+});</script><script async src="/anzhiyu/random.js"></script><script async="async">(function () {
+  var grt = new Date("06/01/2025 00:00:00"); //设置网站上线时间
+  var now = new Date();
+  var dnum;
+  var hnum;
+  var mnum;
+  var snum;
+  var nowHour;
+
+  // 计算并更新天数、小时数、分钟数和秒数
+  function updateTime() {
+    now = new Date(); // 更新 now 的值
+    nowHour = now.getHours(); // 更新 nowHour 的值
+    var days = (now - grt) / 1000 / 60 / 60 / 24;
+    dnum = Math.floor(days);
+    var hours = (now - grt) / 1000 / 60 / 60 - 24 * dnum;
+    hnum = Math.floor(hours);
+    if (String(hnum).length == 1) {
+      hnum = "0" + hnum;
+    }
+    var minutes = (now - grt) / 1000 / 60 - 24 * 60 * dnum - 60 * hnum;
+    mnum = Math.floor(minutes);
+    if (String(mnum).length == 1) {
+      mnum = "0" + mnum;
+    }
+    var seconds = (now - grt) / 1000 - 24 * 60 * 60 * dnum - 60 * 60 * hnum - 60 * mnum;
+    snum = Math.round(seconds);
+    if (String(snum).length == 1) {
+      snum = "0" + snum;
+    }
+  }
+
+  // 更新网页中显示的网站运行时间
+  function updateHtml() {
+    const footer = document.getElementById("footer");
+    if (!footer) return
+    let currentTimeHtml = "";
+    if (nowHour < 18 && nowHour >= 9) {
+      // 如果是上班时间，默认就是"安知鱼-上班摸鱼中.svg"图片，不需要更改
+      currentTimeHtml = `本站居然运行了 ${dnum} 天<span id='runtime'> ${hnum} 小时 ${mnum} 分 ${snum} 秒 </span><i class='anzhiyufont anzhiyu-icon-heartbeat' style='color:red'></i>`;
+    } else {
+      // 如果是下班时间，插入"安知鱼-下班啦.svg"图片
+      let img = document.querySelector("#workboard .workSituationImg");
+      if (img != null) {
+        img.src = "";
+        img.title = "";
+        img.alt = "";
+      }
+
+      currentTimeHtml = `本站居然运行了 ${dnum} 天<span id='runtime'> ${hnum} 小时 ${mnum} 分 ${snum} 秒 </span><i class='anzhiyufont anzhiyu-icon-heartbeat' style='color:red'></i>`;
+    }
+
+    if (document.getElementById("runtimeTextTip")) {
+      document.getElementById("runtimeTextTip").innerHTML = currentTimeHtml;
+    }
+  }
+
+  setInterval(() => {
+    updateTime();
+    updateHtml();
+  }, 1000);
+})();</script><script src="https://cdn.cbd.int/algoliasearch@4.18.0/dist/algoliasearch-lite.umd.js"></script><script src="https://cdn.cbd.int/instantsearch.js@4.60.0/dist/instantsearch.production.min.js"></script><script src="/js/search/algolia.js"></script><div class="js-pjax"><script>(() => {
+  const initValine = () => {
+    const valine = new Valine(Object.assign({
+      el: '#vcomment',
+      appId: '9cdEFDShTeEeLXIzDivO7iel-gzGzoHsz',
+      appKey: 'MrAc9UGI8JwDxY4TJjkOqQ2w',
+      avatar: 'mp',
+      serverURLs: '',
+      emojiMaps: "",
+      path: window.location.pathname,
+      visitor: true
+    }, ))
+  }
+
+  const loadValine = async () => {
+    if (typeof Valine === 'function') initValine()
+    else {
+      await getScript('https://cdn.cbd.int/valine@1.5.1/dist/Valine.min.js')
+      initValine()
+    }
+  }
+
+  if ('Valine' === 'Valine' || !true) {
+    if (true) anzhiyu.loadComment(document.getElementById('vcomment'),loadValine)
+    else setTimeout(loadValine, 0)
+  } else {
+    window.loadOtherComment = loadValine
+  }
+})()</script><input type="hidden" name="page-type" id="page-type" value="post"></div><script async data-pjax src="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/waterfall/waterfall.js"></script><script src="/js/qrcode.min.js"></script><script src="/js/anzhiyu/right_click_menu.js"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css"><script async src="https://at.alicdn.com/t/c/font_4942227_qgbgf4yxr5m.js?spm=a313x.manage_type_myprojects.i1.10.3e7e3a81jTvspY&amp;file=font_4942227_qgbgf4yxr5m.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="true" data-click="true"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="true" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/canvas-nest.min.js"></script><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.cbd.int/anzhiyu-blog-static@1.0.1/js/APlayer.min.js"></script><script src="https://cdn.cbd.int/hexo-anzhiyu-music@1.0.1/assets/js/Meting2.min.js"></script><script src="https://cdn.cbd.int/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+var pjax = new Pjax({
+  elements: 'a:not([target="_blank"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+})
+
+document.addEventListener('pjax:send', function () {
+  // removeEventListener scroll 
+  anzhiyu.removeGlobalFnEvent('pjax')
+  anzhiyu.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+})
+
+document.addEventListener('pjax:complete', function () {
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+  }
+})</script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>
