@@ -23250,9 +23250,11 @@ a.categoryButton.green {
   background: linear-gradient(to right, #18e7ae, #1eebeb);
   background-size: 200%;
 }
+#home_top a.categoryButton.yellow,
 a.categoryButton.yellow {
-  background: linear-gradient(to right, #f2b90d, #ffdd55);
-  background-size: 200%;
+  background: linear-gradient(to right, #e39b00, #ffc93e) !important;
+  background-size: 200% !important;
+  color: #fff !important;
 }
 
 .categoryItem:hover {
@@ -23299,8 +23301,9 @@ a.categoryButton:after {
   background-size: 200%;
 }
 [data-theme="dark"] a.categoryButton.yellow {
-  background: linear-gradient(to right, #c49208, #d4b42a);
-  background-size: 200%;
+  background: linear-gradient(to right, #c49208, #d4b42a) !important;
+  background-size: 200% !important;
+  color: #fff !important;
 }
 
 #topPostGroup .top-group-list-item {
