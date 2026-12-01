@@ -1,0 +1,776 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读 | 飞向月球的猫</title><meta name="keywords" content="Agentic RAG 导读 北大 生命周期"><meta name="author" content="飞向月球的猫"><meta name="copyright" content="飞向月球的猫"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f9fe"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读"><meta name="application-name" content="Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7f9fe"><meta property="og:type" content="article"><meta property="og:title" content="Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读"><meta property="og:url" content="https://kaiyiya.github.io/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect-%E5%AF%BC%E8%AF%BB/index.html"><meta property="og:site_name" content="飞向月球的猫"><meta property="og:description" content="北大 Tang 等人智能体时代 RAG 综述导读，按生命周期写清索引、检索、编排和智能体控制流。"><meta property="og:locale" content="zh-CN"><meta property="og:image" content="https://bu.dusays.com/2026/11/21/6b01b310b61bb.jpg"><meta property="article:author" content="飞向月球的猫"><meta property="article:tag" content="技术笔记 论文札记 读书 随笔 Agent 企业知识库"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://bu.dusays.com/2026/11/21/6b01b310b61bb.jpg"><meta name="description" content="北大 Tang 等人智能体时代 RAG 综述导读，按生命周期写清索引、检索、编排和智能体控制流。"><link rel="shortcut icon" href="/img/icon_man.png"><link rel="canonical" href="https://kaiyiya.github.io/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect-%E5%AF%BC%E8%AF%BB/"><link rel="preconnect" href="//cdn.cbd.int"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.cbd.int/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/anzhiyu-theme-static@1.0.0/swiper/swiper.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  linkPageTop: undefined,
+  peoplecanvas: undefined,
+  postHeadAiDescription: undefined,
+  diytitle: {"enable":true,"leaveTitle":"w(ﾟДﾟ)w 不要走！再看看嘛！","backTitle":"♪(^∇^*)欢迎肥来！"},
+  LA51: undefined,
+  greetingBox: undefined,
+  twikooEnvId: '',
+  commentBarrageConfig:undefined,
+  music_page_default: "nav_music",
+  root: '/',
+  preloader: {"source":3},
+  friends_vue_info: undefined,
+  navMusic: false,
+  mainTone: undefined,
+  authorStatus: {"skills":["🤖 Agent 应用开发","📚 企业知识库与 RAG","📄 论文阅读与札记","🎓 在职读研慢慢啃","🧠 把模糊问题拆清楚","🏃 脚踏实地行动派","✍️ 读书与长期规划"]},
+  algolia: {"appId":"Z7A3XW4R2I","apiKey":"12db1ad54372045549ef465881c17e743","indexName":"my-hexo-blog","hits":{"per_page":6},"languages":{"input_placeholder":"输入关键词后按下回车查找","hits_empty":"找不到您查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
+  noticeOutdate: {"limitDay":800,"position":"top","messagePrev":"距离上次更新已过去","messageNext":"天，文中部分内容可能已过时。"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":330},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    simplehomepage: true,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"作者: 飞向月球的猫","link":"链接: ","source":"来源: 飞向月球的猫","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。","copySuccess":"复制成功，复制和转载请标注本文地址"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: true,
+  shortcutKey: undefined,
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  configTitle: '飞向月球的猫',
+  title: 'Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读',
+  postAI: '',
+  pageFillDescription: '摘要, 1 引言, 2 相关工作, 一般性综述, 图 RAG 综述, 智能体 RAG 综述, 针对特定问题的综述, 本文的差别, 3 离线索引, 3.1 切块, 延迟切块, 自适应切块, 3.2 文档增强, 3.3 高级结构, 树, 图, 超图, 由本体引导的结构, 3.4 讨论, 4 检索前处理, 4.1 路由, 是否检索, 检索多少, 使用哪个模型, 4.2 查询增强, 扩展, 改写, 拆分, 4.3 讨论, 5 检索, 5.1 稀疏检索, 5.2 稠密检索, 5.3 混合检索, 5.4 结构化检索, 5.5 讨论, 6 检索后处理, 6.1 重排序, 普通重排序, 动态重排序, 6.2 精炼, 抽取与删减, 查询时重建结构, 6.3 融合, 进入提示词, 进入编码器或 token, 进入解码分布, 进入参数, 6.4 讨论, 7 编排与工作流, 7.1 线性, 7.2 分支, 7.3 迭代, 7.4 递归, 7.5 讨论, 8 智能体 RAG, 8.1 带自我判断的检索, 8.2 控制检索过程, 8.3 多个智能体分工, 8.4 学习检索策略, 8.5 讨论, 9 评测, 9.1 评测需要确定的四个方面, 9.2 如何评测智能体检索, 9.3 讨论, 10 应用, 一般问答与个性化辅助, 领域问答, 摘要与资料综合, 内容生成与科研构思, 事实核查与文本修订, 仓库级代码补全, 11 尚未解决的问题, 成本按每次查询计算, 智能体不能修改索引, 检索决策的信用分配, 基准与实际任务不再相符, 12 结论, 关于使用 AI 的声明原文论文年月日作者是北京大学多媒体信息处理国家重点实验室吴云芳为通讯作者以及中国联通下面按原文脉络转写必要时对术语稍作说明摘要检索增强生成把参数冻结的语言模型和可以更新的外部知识连在一起使生成有检索到的证据可依而不只依赖参数中的记忆本文用一条生命周期来梳理智能体时代的依次为离线索引检索前处理检索检索后处理以及统摄这些阶段的编排索引和编排被当作独立组件智能体工作流被当作单独的范式并补入此前综述之后新出现的工作除此以外文章还讨论评测应用和尚未解决的问题引言语言模型的能力已经很强要让它跟上几乎没有边界的世界知识仍然很难训练结束以后模型所掌握的内容就固定在参数里这些内容可能不完整不正确也可能过时客户文件产品目录昨天的新闻都不在训练范围之内模型无从回答用微调补上这些知识常常做不到微调需要模型权重黑盒接口并不提供即便拿得到权重计算量也会随数据增长而且持续微调容易把模型原有的能力冲掉也就是灾难性遗忘失败的方式也不温和模型会编造答案答对了也指不出依据来自哪一段给到的上下文也不能用满长上下文里开头和结尾更容易被用到中间的证据往往被忽略即因此面对参数之外的知识成了最常用的办法把冻结的语言模型当作生成器把可以更新的外部语料交给检索器给定查询后先取出相关证据再依据查询和证据一起生成等人用稠密检索器和序列到序列生成器在知识密集型任务上提出了这个名称此后凡是要靠外部文本作答的场景几乎都会用到它这条链上的每一步都要做设计离线存放什么是索引查询如何准备是检索前处理证据如何匹配是检索哪些证据以何种形式进入模型是检索后处理各步以何种顺序执行是编排合起来就是本文所循的生命周期图给出各阶段的全过程图是后文的分类图的生命周期上方为离线过程由语料建立索引下方为在线过程每个查询复用该索引依次经过检索前检索和检索后直至生成编排决定在线阶段只执行一次还是分支迭代递归或交由智能体驱动图生命周期的五个组件图中节号对应后文讨论各阶段各类方法的位置贯穿这五步的问题是控制流由谁决定流水线里设计者事先规定顺序循环也包括在内智能体里模型在运行时自行决定是否检索检索什么检索几次阶段仍然是这五个但后一种情形下没有一步是事先排定的差别在于决策者不在于改动了哪一个阶段所以本文把智能体单独讨论已有综述大致分两类详见第节一类整理的是智能体出现之前的流水线另一类单独讨论智能体只把流水线当作背景两者之间缺少衔接读前一类看不清智能体时代改变了什么又保留了什么读后一类则不清楚智能体之下的各层原先如何工作本文把两边放在同一条生命周期上使年的检索器和年的智能体可以在同一序列的对应位置上对照表列出本文与既有综述的差别后文安排如下第节对照已有综述第至节依次讨论五个组件第节讨论智能体第节分别讨论评测应用和开放问题综述范围组织方式传统智能体等一般文本生成覆盖未涉及等一般流水线覆盖未涉及等一般范式朴素高级模块化覆盖未涉及一般架构侧重点覆盖未涉及等一般技术覆盖未涉及等一般流水线覆盖未涉及与一般流水线覆盖未涉及等图流水线部分未涉及等图知识操作部分未涉及等智能体智能体技术未涉及覆盖等智能体架构与模式未涉及覆盖等评测评测组件覆盖未涉及等可信可信维度覆盖部分等多模态流水线覆盖部分等多模态模态覆盖未涉及本文一般生命周期覆盖覆盖表若干有代表性的综述以及本文的位置相关工作的综述已经很多而且增长很快题目也很分散本节介绍其中较有代表性的几类一般性综述据作者所知等是最早的一篇整理的是大语言模型出现之前的检索增强文本生成重点在知识来源指标模型和任务大模型兴起之后综述的焦点转到与语言模型的接口等回顾检索增强语言模型侧重检索生成和训练等按发展过程分出三种范式朴素高级和模块化按架构侧重点来分包括以检索器为中心以生成器为中心混合以及面向鲁棒性等把基础技术和后续方法按一条线索写下来等从流水线出发重点是检索结果如何融合包括基于查询基于潜变量和写入参数与用检索前检索检索后生成四个阶段来组织本文的框架受其启发但把范围扩到整个生命周期将索引和编排单列并补上这些综述之后出现的智能体工作图综述显式图结构的研究增长很快使用也很广等对做了较完整的概述涵盖索引检索生成和训练等讨论图中知识的组织检索与整合在本文中图方法只是索引阶段的一种选择见第节不另立为独立范式智能体综述随着智能体的发展出现了专门的综述等侧重规划记忆反思等智能体技术等整理架构组件和工作流模式它们对自主性讨论较深但大多把传统流水线当作已知背景此后又出现了一批新的做法尚未被综述智能体可以看作编排的一种见第节但范式差别明显本文仍在第节单独讨论针对特定问题的综述另有一些工作只讨论某一个侧面等回顾评测关注评测对象数据集和指标等从多个可信维度讨论可信等讨论多模态等讨论面向生成内容跨模态的本文主要处理一般情形下的方法评测和应用本文的差别已有工作通常只覆盖智能体出现之前的或只深入智能体两边在综述里很少被放在一起本文同时写传统流水线和智能体工作流并用同一条端到端生命周期来组织作者所说的生命周期包括索引检索前检索检索后其中包含生成以及控制这些阶段的编排索引和编排单独成节综述发表之后的智能体文献也收入其中写法求紧凑同时尽量覆盖全过程并把经典流水线放到智能体时代的约束下重新看待表即按这些方面与相近综述比较评述对象限于文本表格数据库图像音频视频等模态的检索以及生产系统的工程设计不在范围内离线索引索引在任何查询到来之前完成负责把文档切开补充并组织起来使检索器日后能够找到合适的证据相关技术分三类切块文档增强和高级结构见图图离线索引切块并建索引是必做步骤实线中间两步视语料而定可以省略虚线增强改变被索引的内容树图和超图改变内容的组织方式切块语料通常由长文档组成检索却需要大小合适的单位因此要先切块最简单的办法是固定窗口每个为一块相邻块有少量重叠这样做速度快结果也好预料但往往会把一段完整的意思从中切断块向量表示的只是碎片延迟切块让向量带上文档上下文自适应切块则尽量让每一块在语义上完整延迟切块常规流程先切块再单独编码每一块块向量看不到所在文档的其余部分延迟切块把顺序倒过来先用长上下文编码器编码整篇文档再把向量汇聚成块向量每一块因此都带有文档上下文代价是每篇文档要做一次长上下文前向计算自适应切块另一些方法不规定固定长度而由内容决定切分位置把连续窗口交给语言模型让它指出下一处语义边界得到长度不等的片段用更省的信号在模型不确定或困惑度超过阈值的地方切开不必每次都调用语言模型困惑度升高通常意味着后文已经不像同一段话的自然延续先判断适合的切块粒度再选用对应的切分规则自适应的代价一般是对语料多做一遍模型计算文档增强原文直接当作检索对象效果常常不好文档在陈述事实查询在询问这些事实两者的用词分布并不一致文档增强在原文之外补上更接近查询的文本以缩小这种差别为每篇文档生成若干假设查询在建索引前附在文后使真实查询更容易命中后来一项面向企业文档的工作把文档拆成更小的单元为每个单元生成多个问题检索时匹配这些问题命中后再映回原单元一篇文档若包含多个主题这种做法更合适但生成问题的过程仍可能丢失信息高级结构文本本身没有显式结构其中的知识却有章节有层级论证有前提和结论实体之间有关系一大类方法因此加上树图或超图让检索沿层级和关系进行而不只依赖向量相似度树树用来表示层级建立摘要树由语言模型按需要展开子树是其中较典型的做法先对文本块聚类并写出簇摘要再对摘要反复聚类摘要形成一棵自上而下检索的树在此之上加入由注意力引导的树搜索并逐步更新向量直接利用文档原有的章节层级和则依据修辞结构建树把解释对比举例等话语关系当作检索路径图图可以表示树难以表达的横向关系已是一类被广泛研究的方法较早的用图网络编码知识图谱微软的抽取实体和关系建成知识图谱再检测社区并生成社区摘要回答时同时使用社区摘要和实体之间的路径受海马体记忆机制的启发先抽取三元组把查询连到对应节点再以个性化检索从查询命中的节点出发沿边把权重扩散到相邻节点被激活的子图即作为证据的建图更简单并同时使用细粒度和粗粒度的索引键以下游回答的准确率为奖励用强化学习训练建图过程在文本图之上再建立层级可以看作图上的树也有工作致力于降低成本认为用语言模型做较简单的子图检索已经足以竞争把流程尽量简化不标注关系类型只凭共现的实体把段落和句子连成层级图则依据词共现建图构造成本很低超图普通的边只连接两个节点许多事实却同时涉及多个对象用超边表示这类事实例如一条临床定义同时约束三个实体再把超边存成节点以便接入常见的图数据库在抽取得到的命题上建立超图并沿命题路径做束搜索由本体引导的结构企业应用近来更常采用本体引导的因为它的类型约束更明确也更贴近领域本体是事先写好的概念体系规定有哪些类型类型之间允许何种关系把文档填入领域本体使类型和字段成为带类型的边把实体映射到由若干类型维度构成的本体立方体这样做的好处是建图受类型和规则约束不必任由抽取模型猜测代价是本体要人工编写领域一变还要维护讨论切块增强和建结构都把计算花在离线阶段用来改变在线阶段能得到的结果前两者比建结构便宜得多建索引可以理解为一次取舍用构建时间换取相同在线成本下更好的质量或相同质量下更低的在线成本这些决定都发生在查询出现之前建索引时也无法验证对错切块决定证据可能落在何处增强决定检索时会遇到的措辞结构决定检索可以走的路径切块无法省略增强和建结构则需要说明其收益语料稳定查询形式也可以预料时增强更值得做只有当推理确实沿着该结构进行而且结构能提供相似度给不出的信息时建结构才值得做新的向量模型越强后一个条件就越难满足本体把这一点推得更远边上携带的是预先规定的类型而不是抽取器的猜测但本体必须手写并随领域改写于是可以问这些本该在建索引时做出的判断有多少能留到检索时再做就本节所回顾的方法而言很少它们都在建索引时做出决定语料也在第一个查询到来之前就已经固定检索前处理查询到达之后真正检索之前还可以先决定检索器要完成什么任务这一步分两类路由为每个查询选择策略查询增强则改写查询本身见图图检索前处理两类操作都可以省略顺序也可以互换虚线路由为每个查询选择检索策略也可以不检索直接作答查询增强在检索前改写查询路由查询差别很大有的不必检索有的需要更多检索预算有的适合不同的模型路由要决定三件事是否检索检索预算多大以及使用哪个模型是否检索自知识路由先问模型是否已经知道答案只有自认不知道时才检索计算开销小但模型往往判断不好自己的知识边界改用一致性作为信号先给出一个答案再改写查询换成其他语言或其他模型看多次回答是否一致一致性高说明模型很可能知道一致性低才去检索统一主动检索则训练若干分类器从不同角度判断是否需要检索检索多少训练分类器把查询分成三类可以直接回答的检索一次即可的以及需要多轮检索的多跳问题把准确率和成本的权衡交给用户调节使用哪个模型根据各模型的下游表现把查询分到不同的检索增强模型系统中若同时有成本不同能力也不同的模型这种路由就有用处查询增强用户查询往往短而含糊措辞也和能够回答它的文档不一样查询增强在检索之前对查询做扩展改写或拆分扩展扩展通过补充词语提高召回最简单的做法是让语言模型先写一个假想答案生成这样的答案再用它去检索依据是文档在表述上更接近答案而不是问题与方向相反由查询生成一篇伪文档再用查询和伪文档一起检索两者合在一起说明查询和文档可以从任何一侧被拉近改写有些查询不适合直接检索需要先换一种说法在冻结的检索器和阅读器之前训练改写模型并发现复杂问题常常是很差的搜索词查询与证据差别越大改写的收益越明显让改写和检索交替进行若干轮最后再重排序把提高召回和提高精度分成先后两段把不改写复述扩展和抽象收进同一个查询理解模块由一个特殊选择具体操作拆分复杂查询有时要拆成子问题才能回答借助上下文中的示例提示模型完成拆分则通过训练使模型学会为多跳问题拆分并细化查询讨论路由和增强都作用在查询一侧而且都发生在看到证据之前路由选择后续使用的模块增强改写进入这些模块的文本两者都不能直接发现自己的错误检索太少或改写过了头最后都会给出一个答案只是答案变差了看不出损失发生在哪里决策依据的是对模型知道什么的估计而不是事后核对估计中的偏差会留在决策里两类方法的倾向不同路由假定少做一些不会损失效果增强假定多做一些会有回报增强还有一层风险补上的文本是生成的检索器会去匹配它无论语料里是否真有相应内容若要判断某次决策是否错误就得把没有走的那条路径也运行一遍目前还缺少一种不必额外运行就能完成的核对检索检索在语料中查找第节建立的单位并返回生成答案所需要的内容稀疏稠密和混合检索主要来自信息检索本文采用这些已有方法结构化检索查找的则是第节中的结构而不是扁平的文本块见图图检索稀疏和稠密检索直接用查询对索引打分混合检索融合两者结构化检索沿显式结构进行结构化检索用虚线表示因为它要求索引阶段已经建好相应结构稀疏检索是稀疏检索的代表按词项精确匹配至今仍是便宜而强的基线一项面向语言建模的检索研究中未经专门调整的超过了三种常用的稠密检索器它的弱点是无法处理同义改写意思相同而用词不同时就匹配不上实际系统里它通常作为稠密检索的补充对标识符专名和代码片段这类稀有词稀疏匹配往往更稳妥稠密检索现代以稠密检索为主确立了双编码器的基本做法查询和段落分别编码训练时把同一批次中的其他样本当作负例使正例分数高于难负例检索时计算内积语料只需编码一次所以速度快查询和文档没有逐词交互精度因此受限用延迟交互补上这一步每个保留一个向量查询与段落的分数等于每个查询与段落中最相似的相似度之和它比单个向量的点积更有表达能力又比交叉编码器便宜得多交叉编码器要把查询和段落拼在一起计算精度较高但每一对都要重新计算语料无法预先编码改用各个注意力头的表示每个头分别取前个结果适合一个查询包含多个不同方面的情况则让检索器适应特定生成器使两者可以配套使用混合检索混合检索同时运行稀疏和稠密检索器再合并排序常见做法是分数加权或倒数排名融合把名次换成名次后相加名次越靠前贡献越大因而不必先把两种分数调整到同一尺度稠密检索负责同义表达稀疏检索负责精确匹配二者出错的情形不同所以混合检索是比较稳妥的默认选择它本来就是为了保留稀疏检索的精度而设计的在大规模检索评测中经常处于前列一项系统比较设计选择的研究也把与稠密检索的组合当作默认方案延迟相对较低效果也较好代价是维护两套索引并增加一次融合两种分数如何加权通常在验证集上确定结构化检索若索引中已经有树图或超图检索就可以沿结构进行这是第节那些结构在查询阶段的用法遍历树时通常自上而下逐层下降由语言模型决定走向和分别沿文档层级话语层级或由图得到的层级收集证据图上的检索有两种从查询涉及的实体出发做个性化返回被激活的子图对三元组打分对命题路径做束搜索从而切出子图先为社区生成摘要再用汇总后作答同时检索具体的实体关系和更宽的主题超图则直接用实体与超边的向量匹配若结构是一套分类体系就通过这套分类连接查询和文档把问题拆成子问题再为每个子问题生成可执行代码把检索作答和后处理写成一小段程序讨论前三小节问的是同一件事哪些单位与当前查询的匹配分数最高结果都是同一索引的子集形式相同可以并列比较结构化检索问的是应为这个查询组织出什么结果不一定是原索引的子集可以是某一区域的摘要一组命题构成的路径或一段先检索再作答的程序这里的取舍在于调用语言模型的检索更能适应当前查询但会增加延迟和成本不调用语言模型的方法开销更小适应性也更弱检索后处理检索得到的是候选不是答案候选里有噪声也有重复而且常常长到模型难以好好使用塞进的上下文越多就越明显位于中间的证据越容易被忽略检索后处理负责重排序精炼再把证据融入生成见图本文把融合放在检索后是因为证据从何处进入模型决定了生成如何进行证据一旦进入后面就是普通的语言建模不必再单列一节图检索后处理候选可以直接进入下一步实线也可以先重排序再精炼虚线融合是证据进入模型的接口每个系统只选择一种提示词默认编码器解码端的或模型权重重排序第一阶段检索主要追求召回重排序则按精度重新排列结果普通重排序使用固定的候选数量动态重排序按查询决定保留多少篇以便更灵活普通重排序等早期工作只是在检索和生成之间插入重排序器语言模型出现之后重排序可以借助提示完成让模型对滑动窗口中的候选做列表排序再移动窗口成对排序提示则每次比较两个候选把重排序和生成放进同一个模型和先从候选中提取较紧凑的特征再用语言模型排序以降低计算量动态重排序在文本块一级过滤并行判断每个候选是保留还是丢弃生成时复用键值缓存同时决定保留多少篇以及如何排序用生成结果作为反馈训练能够按查询调整证据数量的重排序器结合向量和上下文逐一判断候选这些工作的共同目标是让重排序适应具体查询并允许输出数量不固定精炼重排序之后文本仍可能又长又杂其中许多内容与当前查询无关精炼在把上下文交给模型之前通过抽取删减或重组改善其内容抽取与删减学习保留真正有助于生成的句子把生成器视为黑盒训练一个由奖励驱动的适配器来提取有用上下文在解码器各层之间删去阅读器不需要的把检索结果压缩成摘要从而节省上下文长度用语言模型标注的数据训练一个同时完成重排序和删减的序列到序列模型先评估证据尚可使用的做精炼质量很差的则改为网页检索训练一个代理模型估计每条证据对上下文的影响再据此删减这些方法都是直接去掉噪声留下关键内容查询时重建结构索引阶段建好的结构未必适合每一个查询因此较新的工作把建结构推迟到推理时按问题选择图文本块目录算法或表格再把检索结果组织进去为长输入建立树并递归生成摘要依据文档的层级树做精炼边检索边把相关文本写入一张针对该问题不断扩展的知识图谱根据检索到的上下文建图用来辅助推理把相关长文档整理成关系数据库以支持较复杂的推理这些方法用更高的推理成本换取随查询调整结构的能力融合融合决定证据以何种方式进入模型浅层做法是把证据拼进提示词模型本身不变更深入的做法会改到编码器输出分布直至把证据写入权重进入提示词把查询和段落拼进提示词是目前的默认做法对此做了系统研究用指令数据同时调整检索器和生成器使二者在这种用法下相互配合它不改模型结构因此适用于任何能够接受更长提示的模型进入编码器或把查询与每个段落分别编码再让解码器同时关注全部编码从而能够使用很多段落和用更紧凑的上下文向量降低开销通过学习到的投影把一个段落压成一个按学习到的策略决定是否展开块向量使用分块交叉注意力使查询与文档向量发生交互进入解码分布把语言模型预测的下一个的分布与检索邻居中统计得到的分布做插值某个词在邻居中出现越多其概率就越高高效通过按需检索更紧凑的存储和更低的维度使这种方法能够实际使用把检索到的后续文本当作草稿供推测解码使用先由较轻量的草稿预测后面若干再由大模型一次验证正确则不必逐步生成让每篇文档分别通过黑盒模型再合并各次的输出分布这些方法都在输出分布上融合因此需要读取进入参数更深的做法是把证据写入权重为文档学习一组参数增量推理时把命中文档对应的增量合并进模型增量是相对于原模型的一小部分权重差不是把文档放进上下文这样可以避开上下文长度限制也使知识进入得更深但需要白盒模型存储开销也很大讨论三步的成本和付费时机不同重排序和精炼发生在回答问题的时候开销随检索结果的规模增长一次用于排序一次用于整理融合则在系统设计时就已经决定架构或权重在查询到来之前固定下来前两者可以加到现有系统上后者决定系统本身能够采取什么形式检索后的额外计算只有在最终效果确实提高时才值得付出编排与工作流前面各节说明每一步做什么编排说明这些步骤如何衔接按自由度由低到高本文分为五类见图线性流程只按固定顺序走一遍分支流程并行执行多条路径再合并结果迭代流程让检索和生成交替进行递归流程先拆分查询再分别处理智能体流程由模型自行选择后续步骤前四类的控制流都事先确定放在本节讨论智能体的路径在运行时才形成已经构成独立的一类放到第节图编排方式的谱系橙色表示模型本身虚线箭头表示运行时的自适应控制递归一列中的虚线框表示同一过程再次拆分其中一部分线性线性流程中每个阶段只执行一次顺序固定也就是先检索再阅读最初的即是如此稠密检索器把段落交给序列到序列生成器在两者之间加入重排序流程也可以更长的医学问答分三步先从多份医学语料检索再生成文档以补上检索没有覆盖的知识最后从检索结果和生成文档中选出最终证据早期方法大多是线性的查询简单索引质量也较好时它仍然合适它的限制是一次检索无法弥补一开始就写错的查询一次生成也不能再要求补充证据分支分支把任务拆到并行路径上再合并结果采用生成检索生成生成器同时看到模型自己写出的文档和按查询检索到的文档分别利用外部知识和模型内部知识改写查询再把两路检索结果混合让每篇文档单独通过模型再合并输出分布用更多计算换取准确率一个问题若可以从多个角度同时处理分支就比较合适每个查询的计算量也会相应增加迭代迭代让检索和生成交替进行先检索再生成思维链并把思维链中的内容作为下一次检索的查询用原查询加上已经生成的答案作为下一轮检索的键依据生成时的不确定程度决定是否继续逐句生成若模型对下一句没有把握就发起检索检索模型自己以往的输出用来改进当前生成把检索规划和对问题专用知识图谱的增量构建交替进行每一轮增长的是证据结构用一个较小的模型判断证据是否已经足够不足则改写查询后再检索多步问题用迭代来处理最为直接主要代价是延迟因为每一轮都包含完整的检索和生成用经过调整的向量模型做多轮检索中间不再生成文本从而降低这一代价递归递归先拆分查询再对部分重复同一过程把含糊的问题不断拆成可以回答的几种理解最后汇总只在模型自身知识和已检索文档都无法回答时才继续拆分为查询建立句法树用子树作为检索键真正由多个部分组成的问题适合这种做法讨论从线性到递归适应性增强延迟和消耗也增加线性最省结果也最好预料各类之间还有一个差别是否有机制决定要不要再执行一步线性流程在查询到来前就定好顺序分支流程会把给定的路径都跑完二者都没有这种机制迭代和递归必须有停止或继续的规则规则可能出错而且错法与固定流程不同它可能在还需要继续时提前停止这样的规则只决定是否继续智能体把下一步做什么也交给模型第节讨论这一变化智能体在智能体中语言模型在推理时决定检索的控制流见图它根据当前推理状态和已有证据决定是否检索如何写查询使用哪个信息源以及何时停止关键在于这些决定由谁做出多轮检索多个模块或外部工具本身并不足以称为智能体近期工作把这种控制扩展到了几个方向图典型的智能体检索循环智能体根据当前推理状态选择动作调用外部工具或信息源再根据返回的观察更新状态带自我判断的检索较早的一步是让检索变成有条件的模型自己判断是否需要外部证据并评估返回的内容而不是流程走到固定位置就一律检索用反思实现这一点这些插在生成过程中用来表示应当检索某段无关或某句缺少依据从而同时支持选择性检索和对段落回答的评估检索控制因此有一部分从固定流程移到了模型内部对后续工作更重要的是它带来的两种能力选择是否检索以及评估检索和生成的结果后来的系统进一步让模型决定检索应当如何继续控制检索过程模型除了决定要不要检索还可以决定检索如何展开变化在于不再执行事先写好的步骤而根据中间推理和新证据调整搜索路径在推理过程中按需要发起搜索和根据已有结果或当前推理状态决定下一步和把检索组织在层级结构文档结构或树结构上和让检索沿图结构或子问题之间的依赖进行仅有迭代或拆分还不能算智能体检索因为固定流程同样可以迭代和拆分差别在于模型能否在推理过程中根据已经获得的信息改换路径多个智能体分工检索控制也可以分给多个语言模型各自承担不同角色差别主要在分工方式把规划步骤定义证据抽取和答案生成分开由中心规划器协调多个专门角色把带搜索的推理分成执行者和修正者分工带来额外的通信也可能重复处理同一批证据是否采用多个智能体取决于分工带来的收益能否超过这些成本学习检索策略近期工作除了扩大模型能够控制的范围也开始研究这种控制如何获得原先靠提示或手写规则规定的行为改为从交互中学习用强化学习训练模型交替进行推理和搜索学习何时应当检索何时依靠模型自身推理学习如何使用基于图的检索同时优化负责改写检索筛选和生成的多个智能体控制方式从人工规定转向从交互中学习之后信用分配和检索成本就成为核心问题信用分配要回答最终答对时奖励应当归于哪一次检索哪一步推理若奖励只看最终答案就看不出中间哪些搜索真正有用因此需要更细的监督使用分层的过程奖励按每一轮的信息增益给奖励的奖励则同时考虑效果和效率有效的策略不只是学会搜索还要区分哪些调用提供了有用信息哪些是多余的并在继续检索已经得不偿失时停下来讨论智能体的界定标准是检索控制流由谁决定模型掌握的控制越多从单次是否检索直到整条搜索路径智能体的程度就越高这种由模型主导的控制与递归式自我改进有相似之处二者都用先前动作的反馈指导后续决定在智能体中检索到的证据更新推理状态状态再决定是否继续何时停止控制更多并不总是更好路径无法事先写明时动态检索有意义查询较简单时固定流程可能更便宜也更可靠因此评测不能只看最终答案还要看检索成本延迟停止是否合适以及证据质量困难在于既要让模型有足够的余地把搜索做好又要避免为无助于回答的搜索付出代价评测评测需要确定四件事任务判断依据评测流程和报告指标同时评检索和生成前者看系统是否取得了证据后者看答案是否正确是否有依据智能体还要统计搜索次数和相应成本评测需要确定的四个方面这四项决定评测能够说明什么第一问题和证据的来源不同开放域问答多跳问答和长文档问答也就不同第二标注决定哪些错误能够被发现只有答案标签时只能判断对错若标注了证据或具体主张才能检查答案是否得到支持的支持事实和的引用属于后者第三检索和生成可以分开评测也可以对整个系统做端到端评分第四短答案常用精确匹配和长答案常用检索常用即归一化折损累计增益排在前面的相关文档权重更大忠实程度和引用质量通常需要模型判断或人工核对表按这些方面比较常用资源实际使用最多的是以维基百科为语料的短答案开放域问答和多跳问答字符串匹配固定语料和公开基线使结果便于比较若只看最终答案是否正确就无法区分两种情况证据已经检索到但没有被使用以及证据从未被检索到上下文长度领域和信息新旧也大多留在这些标准设定之外其他资源针对这些不足长文档和领域基准改变证据的分布方式受控数据改变提供给模型的证据用来观察系统对噪声是否敏感该拒绝回答时是否拒绝以及能否跨文档推理校准和诊断框架把评分拆得更细以便把错误定位到检索或生成工具包则统一实验实现便于复现这些资源在常规报告中仍不多见诊断方法评的是主张文本片段或引用自动指标可能依赖模型充当裁判经过校准的判断还可以加入人工标签由此得到的分数难以与原有基线直接对齐所以常规基准报告和诊断性评测目前仍然并存表评测使用的数据和测量方式答案出处以及主张或文本片段上的标注使检索和生成过程中的不同环节可以被观察到资源数据标注与参考过程指标带维基百科的搜索查询常识问答以实体为中心的长尾问题事实题带答案片段的维基段落人工短答案证据文档因数据集而异由模板生成问题标注答案片段先检索再作答开放域或开卷准确率由链接或组合得到的多跳问题人工编写的两跳问题需要隐含推理的是非题有人工标注的支持事实其余由结构化构造或人工拆分得到评最终答案有标注时同时评支持证据答案证据分数与联合分数书籍和剧本论文长文中英文长上下文任务生成的金融法律医学场景人工问题与开放答案证据片段选项及校验任务标签大模型生成后再人工检查比较摘要与阅读全文论文问答长文选择题和任务表现答案与证据准确率完整性与幻觉来源不同的查询和语料真实查询与网页段落各数据集的相关性标注查询日志和人工判断文档排序和大规模段落检索召回率对齐到同一份维基百科快照的知识密集型任务任务答案以及映射到共享语料的出处同时评任务表现和证据出处任务分数出处检索分数上下文受控的中英文问答带网页和结构化资源的事实题大模型生成并经人工核对的问答证据按控制条件改写专家审阅固定问题改变证据限制可用资源并允许拒绝回答分条件的准确率与拒绝率计入拒绝回答的分数由维基百科句子改写的主张人工真实性标签和支持证据对照维基百科核查主张标签准确率证据检索用户提供的问题检索上下文和答案基础指标不需要标准答案由大模型或向量模型评分忠实度答案相关性正确性目标领域段落和合成样本改写后的公开问答或轨迹合成标签经人工校准参考答案主张及蕴含关系训练裁判并校正总体估计拆分答案诊断检索和生成错误相关性忠实度置信区间主张的精确率召回率和以及上下文利用率配合及相应检索语料参考答案和生成的引用元评测含人工检查评答案质量并检查被引段落是否支持主张正确性覆盖率引用精确率与召回率可配置的语料任务数据和系统组件沿用所选任务的标签运行可复现的基线和组件组合由实验配置指定的任务指标如何评测智能体检索智能体目前仍主要使用为非智能体系统设计的基准开放域问答和多跳问答仍是中心评测以端到端指标为主部分工作同时报告消耗和延迟只看最终答案时搜索过程是看不见的搜了多少次何时停止哪些步骤是必要的都没有进入分数消融实验可以间接说明搜索路径的作用有三种设计试图补上这一缺口为问题标注每一跳和逻辑拆分可以检查单个步骤并允许多种动作序列都算正确固定语料和支持文档从而把检索器的能力和智能体的策略分开比较使用专家编写的任务并用和评估最终报告三者分别规定问题结构可用证据和输出的评判标准但尚未被广泛采用目前主要出现在评测研究中讨论同一个分数可以有两种解释模型本来就知道或者答案确实依赖所给证据公开测试集可能与训练数据重叠的分析表明滤除重叠材料之后对分数的解释会发生变化比较三种条件不提供外部知识提供检索到的上下文提供标准证据用来区分上述两种解释即使在有标准证据时答对模型仍可能使用原先就有的知识引用也可能只是为已知答案补一个出处引用准确并不能说明那段文字导致了回答固定系统配置去掉检索证据或换上与之矛盾的证据直接观察答案是否改变要把正确率的提高归于检索需要同时说明两点没有这些证据时模型答不对而且给出证据后答案发生了变化缺任何一点同一分数都可以另作解释即便数据集相同任务子集语料段落切分和评分流程不同结果也会不同智能体评测中允许的搜索路径和资源预算也不一致因此比较外部知识带来的收益时应当记录系统当时能使用哪些证据答案是否依赖这些证据以及取得证据的成本应用已经用于多种任务和领域本节介绍问答与辅助领域问答摘要与资料综合内容生成与科研构思事实核查与文本修订以及代码补全中的代表性工作一般问答与个性化辅助一般问答中检索为答案提供证据把面向对话的稠密检索器与经过指令微调的生成器配合使用个性化辅助则利用与特定用户有关的上下文来理解请求或为回答提供依据的检索基线根据用户过去的问题及其说明推断其对长答案的偏好利用用户与物品图中的路径和文本属性解释推荐结果领域问答领域问答失败常常是因为相关知识不在生成器的训练数据中在医学问答上比较不同语料检索器和生成器借助金融术语和披露文件的层级定位段落段落进入上下文之后问题就变成如何使用证据上的流程根据裁判模型的反馈用同一批检索到的法律条文修订回答在训练阶段处理这一问题让生成器从干扰段落中识别真正提供支持的段落摘要与资料综合长文综合要为输出的多个部分准备证据需要决定证据如何组织何时收集为摘要建立图把文档块与模型先前的回答连接起来在拟定大纲之前从多个角度收集资料以扩大覆盖范围写作过程中的检索可以针对具体缺口根据对带引用草稿的反馈决定修改草稿还是继续寻找证据把网页搜索和起草交替进行内容生成与科研构思检索可以为开放式生成提供起点借助常识文本把给定的一组概念连成合理的句子科研构思中已有文献也可以用来筛选想法根据文献提出研究方向并修改与已有工作过于接近的方案事实核查与文本修订核查和修订都要为已有文本中的主张寻找证据判断现有证据是否足以作出结论不足则继续搜索把段落转成搜索问题再根据结果修改缺少依据的说法证据既为核查提供停止条件也使修订能够保留已有依据的内容仓库级代码补全代码前缀未必包含指向仓库中其他相关文件的标识符先做一次初步补全再用它扩展查询进行下一轮检索标识符重叠很少时仓库结构仍有助于找到相关代码在切块时保留代码结构检索时再按查询为文本依赖关系和结构信息分配权重尚未解决的问题生命周期的每个阶段都已经有一批方法智能体又把工作流的选择从设计者转移到运行中的模型仍有四个问题没有解决一次查询可以花费多少资源由谁决定智能体可以改变什么流程中哪一步应当获得信用现有基准究竟在测量什么成本按每次查询计算每个阶段都发展出自己的一套方法实际系统常常把检索器重排序器精炼模块和控制器串在一起无论查询是否需要这么多步骤都要为此付出和延迟要使成本可以接受就要按查询决定运行多少流程运行到何时决策有三种来源第一种读取模型已经产生的信号例如在生成不确定性升高时触发检索第二种使用单独训练的模型和属于这一类第三种再让语言模型自己做一次判断三者的代价不同模型自身的信号只是是否知道的间接指标第节已经说明模型并不善于判断这一点单独训练的决策器需要标注数据和训练计算而且针对特定模型和语料任何一方改变效果都会下降让语言模型自行决定至少要多一次前向计算若它跳过的只是一次词项查找这次计算可能比查找更贵不同档位的差距很大的三类查询平均耗时秒秒和秒其路由器分别把和的查询分到这三类分错的代价也大对只需一步的查询强制使用多步流程成本约为九倍还下降目前缺少的是一种比被跳过的步骤更便宜又比固定策略更经常判断正确的决策方法智能体不能修改索引智能体可以选择是否检索检索什么但不能决定有哪些内容可供检索本文考察的系统中语料都在推理前准备好智能体不能修改在年的维基百科快照上使用单一检索器训练策略离线建立较轻量的层级并特意避免建图的强化学习使用训练开始前就已经建好的超图也有工作从另一端优化用下游的效果作为奖励来训练建图模块检索服务和答案生成器保持不变两篇工作分别优化轨迹和索引构建都没有把二者连成一个闭环标题中的端到端或者只覆盖一次推理轨迹或者只覆盖索引构建结果是索引始终不是可学习的变量策略只对训练时给定的索引是合适的索引与策略的整体最优并没有被寻找下一步是让索引也处于可调整的范围内检索决策的信用分配强化学习使检索策略可以训练奖励如何设计就成了主要限制只对最终答案给出简单奖励指出了这种做法的问题整条轨迹只有一个稀疏信号无法区分合理推理和碰巧答对也容易把检索步骤和推理步骤的贡献归错步骤级监督有两种做法得到的信号都不容易验证在表示检索决策的二叉树上离线搜索标签只覆盖被访问过的分支未被访问的决策没有监督在线重新生成每一步的答案再请外部模型判断这次搜索是否必要并用一个不进行复杂推理因而更便宜的模型控制成本此时标签只是另一个模型的判断更便宜的模型也更不可靠需要的是同时可靠便宜并且可以核验的步骤级信号检索结果本身就包含可用信息例如这一步究竟带来了多少新内容基准与实际任务不再相符第节中的智能体系统几乎都在或上评测六个数据集有三个共同点每个问题的证据通常只有一两句奖励的是找到并组合少数段落而不是获得模型原先没有的知识这些证据也放得进当前模型的上下文窗口已有比较中直接使用长上下文的模型平均高出到个百分点但成本高得多语料是比被测模型更早的公开快照分数中有一部分只是模型回忆训练内容而不是检索的结果语料固定不变也无法检验必须持续更新索引的系统这三条都不是第节所说的要解决的情形即客户文件或昨天的新闻这类模型未曾训练过的知识真正提供这类语料的基准规模还很小仍缺少这样的基准语料是非公开的或持续增长的证据不能靠一次检索取完数据泄漏也在构建时得到控制建立一个这样的基准本身就是有价值的工作结论本文按五个组件回顾离线索引检索前处理检索检索后处理和编排每个组件都有一批相应方法智能体系统改变的是控制流由谁决定对每个组件文章都从问题出发介绍主要方法再说明仍存在的成本和限制评测和应用用来把这些讨论落到具体任务上仍待解决的是四件事一次查询可以花费多少由谁决定智能体能够控制什么哪一步应当获得信用基准实际测量的是什么关于使用的声明准备本稿时作者使用基于生成式语言模型的辅助工具把人工笔记和收集到的材料整理成初稿并用于文字修改参考文献与术语的一致性检查以及图表和参考文献的整理文献检索筛选阅读和分析以及综述的主要观点与结构均由作者完成辅助工具的输出经过作者核对和修改文责由作者承担本文没有把任何工具列为作者',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-11-30 14:20:00',
+  postMainColor: '',
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fe')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.3.0"></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><div id="loading-box" onclick="document.getElementById(&quot;loading-box&quot;).classList.add(&quot;loaded&quot;)"><div class="loading-bg"><img class="loading-img nolazyload" alt="加载头像" src="/img/icon_man.png"/><div class="loading-image-dot"></div></div></div><script>const preloader = {
+  endLoading: () => {
+    document.getElementById('loading-box').classList.add("loaded");
+  },
+  initLoading: () => {
+    document.getElementById('loading-box').classList.remove("loaded")
+  }
+}
+window.addEventListener('load',()=> { preloader.endLoading() })
+setTimeout(function(){preloader.endLoading();},10000)
+
+if (true) {
+  document.addEventListener('pjax:send', () => { preloader.initLoading() })
+  document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+}</script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.10/progress_bar/progress_bar.css"/><script async="async" src="https://cdn.cbd.int/pace-js@1.2.4/pace.min.js" data-pace-options="{ &quot;restartOnRequestAfter&quot;:false,&quot;eventLag&quot;:false}"></script><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><a id="site-name" href="/" accesskey="h"><div class="title">飞向月球的猫</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button only-home" id="travellings_button" title="随机前往一个开往项目网站"><a class="site-page" onclick="anzhiyu.totraveling()" title="随机前往一个开往项目网站" href="javascript:void(0);" rel="external nofollow" data-pjax-state="external"><i class="anzhiyufont anzhiyu-icon-train"></i></a></div><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索🔍" accesskey="s"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span> 搜索</span></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="/img/wx.jpg" target="_blank"><img class="post-qr-code-img" alt="微信" src="/img/wx.jpg"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/zfb.jpg" target="_blank"><img class="post-qr-code-img" alt="支付宝" src="/img/zfb.jpg"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/BOM/" style="font-size: 1.05rem;">BOM<sup>1</sup></a><a href="/tags/DOM/" style="font-size: 1.05rem;">DOM<sup>1</sup></a><a href="/tags/ELK/" style="font-size: 1.05rem;">ELK<sup>1</sup></a><a href="/tags/JS/" style="font-size: 1.05rem;">JS<sup>33</sup></a><a href="/tags/JavaScript/" style="font-size: 1.05rem;">JavaScript<sup>4</sup></a><a href="/tags/LLM/" style="font-size: 1.05rem;">LLM<sup>4</sup></a><a href="/tags/LoRA/" style="font-size: 1.05rem;">LoRA<sup>2</sup></a><a href="/tags/RAG/" style="font-size: 1.05rem;">RAG<sup>7</sup></a><a href="/tags/React/" style="font-size: 1.05rem;">React<sup>10</sup></a><a href="/tags/TTA/" style="font-size: 1.05rem;">TTA<sup>1</sup></a><a href="/tags/centos7/" style="font-size: 1.05rem;">centos7<sup>1</sup></a><a href="/tags/css/" style="font-size: 1.05rem;">css<sup>9</sup></a><a href="/tags/docker/" style="font-size: 1.05rem;">docker<sup>3</sup></a><a href="/tags/go/" style="font-size: 1.05rem;">go<sup>2</sup></a><a href="/tags/k8s/" style="font-size: 1.05rem;">k8s<sup>4</sup></a><a href="/tags/linux/" style="font-size: 1.05rem;">linux<sup>4</sup></a><a href="/tags/nodejs/" style="font-size: 1.05rem;">nodejs<sup>21</sup></a><a href="/tags/react%E6%BA%90%E7%A0%81/" style="font-size: 1.05rem;">react源码<sup>3</sup></a><a href="/tags/ts/" style="font-size: 1.05rem;">ts<sup>4</sup></a><a href="/tags/uniapp/" style="font-size: 1.05rem;">uniapp<sup>3</sup></a><a href="/tags/vue/" style="font-size: 1.05rem;">vue<sup>9</sup></a><a href="/tags/%E4%B9%A6%E5%8D%95/" style="font-size: 1.05rem;">书单<sup>1</sup></a><a href="/tags/%E5%85%A5%E9%97%A8/" style="font-size: 1.05rem;">入门<sup>4</sup></a><a href="/tags/%E5%89%8D%E7%AB%AF/" style="font-size: 1.05rem;">前端<sup>5</sup></a><a href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">前端开发<sup>76</sup></a><a href="/tags/%E5%8E%9F%E5%9E%8B%E9%93%BE/" style="font-size: 1.05rem;">原型链<sup>1</sup></a><a href="/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">后端开发<sup>36</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/" style="font-size: 1.05rem;">我的论文<sup>2</sup></a><a href="/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" style="font-size: 1.05rem;">推荐系统<sup>3</sup></a><a href="/tags/%E6%AF%8F%E6%97%A5%E4%B8%80%E9%A2%98/" style="font-size: 1.05rem;">每日一题<sup>22</sup></a><a href="/tags/%E6%B5%8B%E8%AF%95%E6%97%B6%E9%80%82%E9%85%8D/" style="font-size: 1.05rem;">测试时适配<sup>1</sup></a><a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" style="font-size: 1.05rem;">深度学习<sup>11</sup></a><a href="/tags/%E7%86%B5/" style="font-size: 1.05rem;">熵<sup>1</sup></a><a href="/tags/%E7%AE%97%E6%B3%95/" style="font-size: 1.05rem;">算法<sup>79</sup></a><a href="/tags/%E8%A7%86%E7%BA%BF%E9%A2%84%E6%B5%8B/" style="font-size: 1.05rem;">视线预测<sup>2</sup></a><a href="/tags/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/" style="font-size: 1.05rem;">论文札记<sup>7</sup></a><a href="/tags/%E8%AE%BA%E6%96%87%E7%B2%BE%E8%AF%BB/" style="font-size: 1.05rem;">论文精读<sup>1</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 1.05rem;">读书<sup>1</sup></a><a href="/tags/%E9%9D%A2%E7%BB%8F/" style="font-size: 1.05rem;">面经<sup>5</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>归档</span><a class="card-more-btn" href="/archives/" title="查看更多">
+    <i class="anzhiyufont anzhiyu-icon-angle-right"></i></a></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/12/"><span class="card-archive-list-date">十二月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">十一月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">8</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/09/"><span class="card-archive-list-date">九月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/08/"><span class="card-archive-list-date">八月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/06/"><span class="card-archive-list-date">六月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">15</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">五月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">19</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/04/"><span class="card-archive-list-date">四月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">24</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/03/"><span class="card-archive-list-date">三月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">20</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav></header><main id="blog-container"><div class="layout" id="content-inner"><div id="post"><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original">原创</a><span class="post-meta-categories"><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/" itemprop="url">论文札记</a><i class="anzhiyufont anzhiyu-icon-angle-right post-meta-separator"></i><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/" itemprop="url">RAG专题</a></span></div></div><h1 class="post-title" itemprop="name headline">Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" itemprop="dateCreated datePublished" datetime="2026-11-30T06:20:00.000Z" title="发表于 2026-11-30 14:20:00">2026-11-30</time><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-history post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" itemprop="dateCreated datePublished" datetime="2026-11-30T06:20:00.000Z" title="更新于 2026-11-30 14:20:00">2026-11-30</time></span></div><div class="meta-secondline"><span class="post-meta-separator">       </span><span class="post-meta-position" title="作者IP属地为中国"><i class="anzhiyufont anzhiyu-icon-location-dot"></i>中国</span></div></div></div><article class="post-content" id="article-container" itemscope itemtype="https://kaiyiya.github.io/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect-%E5%AF%BC%E8%AF%BB/"><header><a class="post-meta-categories" href="/categories/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/" itemprop="url">论文札记</a><a class="post-meta-categories" href="/categories/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/" itemprop="url">RAG专题</a><h1 id="CrawlerTitle" itemprop="name headline">Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读</h1><span itemprop="author" itemscope itemtype="http://schema.org/Person">飞向月球的猫</span><time itemprop="dateCreated datePublished" datetime="2026-11-30T06:20:00.000Z" title="发表于 2026-11-30 14:20:00">2026-11-30</time><time itemprop="dateCreated datePublished" datetime="2026-11-30T06:20:00.000Z" title="更新于 2026-11-30 14:20:00">2026-11-30</time></header><p>原文：<a href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect/">Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect</a></p>
+<p>论文：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.30181">arXiv:2611.30181</a>，2026 年 11 月 23 日。作者是 Chenming Tang、Haolin Li、Yiran Li、Zixian Yang、Yunfang Wu（北京大学多媒体信息处理国家重点实验室，吴云芳为通讯作者），以及 Lizhu Zhai、Rui Sun、Qizhou Huang（中国联通）。下面按原文脉络转写，必要时对术语稍作说明。</p>
+<h2 id="摘要"><a href="#摘要" class="headerlink" title="摘要"></a>摘要</h2><p>检索增强生成把参数冻结的语言模型和可以更新的外部知识连在一起，使生成有检索到的证据可依，而不只依赖参数中的记忆。本文用一条生命周期来梳理智能体时代的 RAG，依次为离线索引、检索前处理、检索、检索后处理，以及统摄这些阶段的编排。索引和编排被当作独立组件，智能体工作流被当作单独的范式，并补入此前综述之后新出现的工作。除此以外，文章还讨论评测、应用和尚未解决的问题。</p>
+<h2 id="1-引言"><a href="#1-引言" class="headerlink" title="1 引言"></a>1 引言</h2><p>语言模型的能力已经很强，要让它跟上几乎没有边界的世界知识，仍然很难。训练结束以后，模型所掌握的内容就固定在参数里，这些内容可能不完整、不正确，也可能过时。客户文件、产品目录、昨天的新闻，都不在训练范围之内，模型无从回答。用微调补上这些知识，常常做不到：微调需要模型权重，黑盒接口并不提供。即便拿得到权重，计算量也会随数据增长，而且持续微调容易把模型原有的能力冲掉，也就是灾难性遗忘。失败的方式也不温和。模型会编造答案；答对了，也指不出依据来自哪一段；给到的上下文也不能用满。长上下文里，开头和结尾更容易被用到，中间的证据往往被忽略，即 lost in the middle。因此，面对参数之外的知识，RAG 成了最常用的办法。</p>
+<p>RAG 把冻结的语言模型当作生成器，把可以更新的外部语料交给检索器。给定查询后，先取出相关证据，再依据查询和证据一起生成。Lewis 等人用稠密检索器和序列到序列生成器，在知识密集型任务上提出了这个名称。此后，凡是要靠外部文本作答的场景，几乎都会用到它。</p>
+<p>这条链上的每一步都要做设计：离线存放什么，是索引；查询如何准备，是检索前处理；证据如何匹配，是检索；哪些证据、以何种形式进入模型，是检索后处理；各步以何种顺序执行，是编排。合起来，就是本文所循的生命周期。图 1 给出各阶段的全过程，图 2 是后文的分类。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-agentic/fig1.png" alt="RAG 生命周期：离线建索引，在线走检索前、检索、检索后，编排决定跑一次、分支、迭代、递归还是交给智能体"></p>
+<p>图 1：RAG 的生命周期。上方为离线过程，由语料建立索引；下方为在线过程，每个查询复用该索引，依次经过检索前、检索和检索后，直至生成。编排决定在线阶段只执行一次，还是分支、迭代、递归，或交由智能体驱动。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-agentic/fig2.png" alt="五组件分类：索引、检索前、检索、检索后、编排，以及智能体作为单独一节"></p>
+<p>图 2：RAG 生命周期的五个组件。图中节号对应后文讨论各阶段、各类方法的位置。</p>
+<p>贯穿这五步的问题是：控制流由谁决定。流水线里，设计者事先规定顺序，循环也包括在内。智能体里，模型在运行时自行决定是否检索、检索什么、检索几次。阶段仍然是这五个，但后一种情形下，没有一步是事先排定的。差别在于决策者，不在于改动了哪一个阶段，所以本文把智能体 RAG 单独讨论。</p>
+<p>已有综述大致分两类，详见第 2 节。一类整理的是智能体出现之前的流水线，另一类单独讨论智能体 RAG，只把流水线当作背景，两者之间缺少衔接。读前一类，看不清智能体时代改变了什么、又保留了什么；读后一类，则不清楚智能体之下的各层原先如何工作。本文把两边放在同一条生命周期上，使 2020 年的检索器和 2026 年的智能体可以在同一序列的对应位置上对照。表 1 列出本文与既有综述的差别。</p>
+<p>后文安排如下。第 2 节对照已有综述；第 3 至 7 节依次讨论五个组件；第 8 节讨论智能体 RAG；第 9、10、11 节分别讨论评测、应用和开放问题。</p>
+<table>
+<thead>
+<tr>
+<th>综述</th>
+<th>范围</th>
+<th>组织方式</th>
+<th>传统 RAG</th>
+<th>智能体 RAG</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Li 等</td>
+<td>一般</td>
+<td>文本生成</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Fan 等</td>
+<td>一般</td>
+<td>流水线</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Gao 等</td>
+<td>一般</td>
+<td>范式（朴素 &#x2F; 高级 &#x2F; 模块化）</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Sharma</td>
+<td>一般</td>
+<td>架构侧重点</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Cheng 等</td>
+<td>一般</td>
+<td>技术</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Wu 等</td>
+<td>一般</td>
+<td>流水线</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Huang 与 Huang</td>
+<td>一般</td>
+<td>流水线</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Peng 等</td>
+<td>图 RAG</td>
+<td>流水线</td>
+<td>部分</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Zhang 等</td>
+<td>图 RAG</td>
+<td>知识操作</td>
+<td>部分</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Singh 等</td>
+<td>智能体 RAG</td>
+<td>智能体技术</td>
+<td>未涉及</td>
+<td>覆盖</td>
+</tr>
+<tr>
+<td>Mishra 等</td>
+<td>智能体 RAG</td>
+<td>架构与模式</td>
+<td>未涉及</td>
+<td>覆盖</td>
+</tr>
+<tr>
+<td>Yu 等</td>
+<td>评测</td>
+<td>评测组件</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>Ni 等</td>
+<td>可信</td>
+<td>可信维度</td>
+<td>覆盖</td>
+<td>部分</td>
+</tr>
+<tr>
+<td>Mei 等</td>
+<td>多模态</td>
+<td>流水线</td>
+<td>覆盖</td>
+<td>部分</td>
+</tr>
+<tr>
+<td>Zhao 等</td>
+<td>多模态</td>
+<td>模态</td>
+<td>覆盖</td>
+<td>未涉及</td>
+</tr>
+<tr>
+<td>本文</td>
+<td>一般</td>
+<td>RAG 生命周期</td>
+<td>覆盖</td>
+<td>覆盖</td>
+</tr>
+</tbody></table>
+<p>表 1：若干有代表性的 RAG 综述，以及本文的位置。</p>
+<h2 id="2-相关工作"><a href="#2-相关工作" class="headerlink" title="2 相关工作"></a>2 相关工作</h2><p>RAG 的综述已经很多，而且增长很快，题目也很分散。本节介绍其中较有代表性的几类。</p>
+<h3 id="一般性综述"><a href="#一般性综述" class="headerlink" title="一般性综述"></a>一般性综述</h3><p>据作者所知，Li 等是最早的一篇，整理的是大语言模型出现之前的检索增强文本生成，重点在知识来源、指标、模型和任务。大模型兴起之后，综述的焦点转到 RAG 与语言模型的接口。Fan 等回顾检索增强语言模型，侧重检索、生成和训练。Gao 等按发展过程分出三种范式：朴素 RAG、高级 RAG 和模块化 RAG。Sharma 按架构侧重点来分，包括以检索器为中心、以生成器为中心、混合，以及面向鲁棒性。Cheng 等把基础技术和后续方法按一条线索写下来。Wu 等从流水线出发，重点是检索结果如何融合，包括基于查询、基于 logits、潜变量和写入参数。Huang 与 Huang 用检索前、检索、检索后、生成四个阶段来组织。本文的框架受其启发，但把范围扩到整个生命周期，将索引和编排单列，并补上这些综述之后出现的智能体工作。</p>
+<h3 id="图-RAG-综述"><a href="#图-RAG-综述" class="headerlink" title="图 RAG 综述"></a>图 RAG 综述</h3><p>显式图结构的研究增长很快，使用也很广。Peng 等对 Graph RAG 做了较完整的概述，涵盖索引、检索、生成和训练。Zhang 等讨论图 RAG 中知识的组织、检索与整合。在本文中，图方法只是索引阶段的一种选择，见第 3 节，不另立为独立范式。</p>
+<h3 id="智能体-RAG-综述"><a href="#智能体-RAG-综述" class="headerlink" title="智能体 RAG 综述"></a>智能体 RAG 综述</h3><p>随着智能体的发展，出现了专门的综述。Singh 等侧重规划、记忆、反思等智能体技术。Mishra 等整理架构组件和工作流模式。它们对自主性讨论较深，但大多把传统流水线当作已知背景。此后又出现了一批新的做法，尚未被综述。智能体 RAG 可以看作编排的一种，见第 7 节，但范式差别明显，本文仍在第 8 节单独讨论。</p>
+<h3 id="针对特定问题的综述"><a href="#针对特定问题的综述" class="headerlink" title="针对特定问题的综述"></a>针对特定问题的综述</h3><p>另有一些工作只讨论某一个侧面。Yu 等回顾评测，关注评测对象、数据集和指标。Ni 等从多个可信维度讨论可信 RAG。Mei 等讨论多模态 RAG，Zhao 等讨论面向 AI 生成内容、跨模态的 RAG。本文主要处理一般情形下的方法、评测和应用。</p>
+<h3 id="本文的差别"><a href="#本文的差别" class="headerlink" title="本文的差别"></a>本文的差别</h3><p>已有工作通常只覆盖智能体出现之前的 RAG，或只深入智能体 RAG，两边在综述里很少被放在一起。本文同时写传统流水线和智能体工作流，并用同一条端到端生命周期来组织。作者所说的生命周期，包括索引、检索前、检索、检索后（其中包含生成），以及控制这些阶段的编排。索引和编排单独成节，综述发表之后的智能体文献也收入其中。写法求紧凑，同时尽量覆盖全过程，并把经典流水线放到智能体时代的约束下重新看待。表 1 即按这些方面与相近综述比较。评述对象限于文本 RAG。表格、数据库、图像、音频、视频等模态的检索，以及生产系统的工程设计，不在范围内。</p>
+<h2 id="3-离线索引"><a href="#3-离线索引" class="headerlink" title="3 离线索引"></a>3 离线索引</h2><p>索引在任何查询到来之前完成，负责把文档切开、补充并组织起来，使检索器日后能够找到合适的证据。相关技术分三类：切块、文档增强和高级结构，见图 3。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-agentic/fig3.png" alt="离线索引：切块后建索引是实线，增强以及树、图、超图是可选的虚线"></p>
+<p>图 3：离线索引。切块并建索引是必做步骤（实线）；中间两步视语料而定，可以省略（虚线）。增强改变被索引的内容，树、图和超图改变内容的组织方式。</p>
+<h3 id="3-1-切块"><a href="#3-1-切块" class="headerlink" title="3.1 切块"></a>3.1 切块</h3><p>语料通常由长文档组成，检索却需要大小合适的单位，因此要先切块。最简单的办法是固定窗口：每 $ n $ 个 token 为一块，相邻块有少量重叠。这样做速度快、结果也好预料，但往往会把一段完整的意思从中切断，块向量表示的只是碎片。延迟切块让向量带上文档上下文，自适应切块则尽量让每一块在语义上完整。</p>
+<h4 id="延迟切块"><a href="#延迟切块" class="headerlink" title="延迟切块"></a>延迟切块</h4><p>常规流程先切块，再单独编码每一块，块向量看不到所在文档的其余部分。延迟切块把顺序倒过来：先用长上下文编码器编码整篇文档，再把 token 向量汇聚成块向量。每一块因此都带有文档上下文，代价是每篇文档要做一次长上下文前向计算。</p>
+<h4 id="自适应切块"><a href="#自适应切块" class="headerlink" title="自适应切块"></a>自适应切块</h4><p>另一些方法不规定固定长度，而由内容决定切分位置。LumberChunker 把连续窗口交给语言模型，让它指出下一处语义边界，得到长度不等的片段。Meta-Chunking 用更省的信号：在模型不确定、或困惑度超过阈值的地方切开，不必每次都调用语言模型。困惑度升高，通常意味着后文已经不像同一段话的自然延续。MoC 先判断适合的切块粒度，再选用对应的切分规则。自适应的代价，一般是对语料多做一遍模型计算。</p>
+<h3 id="3-2-文档增强"><a href="#3-2-文档增强" class="headerlink" title="3.2 文档增强"></a>3.2 文档增强</h3><p>原文直接当作检索对象，效果常常不好。文档在陈述事实，查询在询问这些事实，两者的用词分布并不一致。文档增强在原文之外补上更接近查询的文本，以缩小这种差别。Doc2query 为每篇文档生成若干假设查询，在建索引前附在文后，使真实查询更容易命中。后来一项面向企业文档的工作把文档拆成更小的单元，为每个单元生成多个问题，检索时匹配这些问题，命中后再映回原单元。一篇文档若包含多个主题，这种做法更合适，但生成问题的过程仍可能丢失信息。</p>
+<h3 id="3-3-高级结构"><a href="#3-3-高级结构" class="headerlink" title="3.3 高级结构"></a>3.3 高级结构</h3><p>文本本身没有显式结构，其中的知识却有：章节有层级，论证有前提和结论，实体之间有关系。一大类方法因此加上树、图或超图，让检索沿层级和关系进行，而不只依赖向量相似度。</p>
+<h4 id="树"><a href="#树" class="headerlink" title="树"></a>树</h4><p>树用来表示层级。MemWalker 建立摘要树，由语言模型按需要展开子树。RAPTOR 是其中较典型的做法：先对文本块聚类并写出簇摘要，再对摘要反复聚类、摘要，形成一棵自上而下检索的树。SproutRAG 在此之上加入由注意力引导的树搜索，并逐步更新向量。TreeRAG 直接利用文档原有的章节层级。DiscoRAG 和 DISRetrieval 则依据修辞结构建树，把解释、对比、举例等话语关系当作检索路径。</p>
+<h4 id="图"><a href="#图" class="headerlink" title="图"></a>图</h4><p>图可以表示树难以表达的横向关系，Graph RAG 已是一类被广泛研究的方法。较早的 SURGE 用图网络编码知识图谱。微软的 GraphRAG 抽取实体和关系，建成知识图谱，再检测社区并生成社区摘要；回答时同时使用社区摘要和实体之间的路径。HippoRAG 受海马体记忆机制的启发，先抽取三元组，把查询连到对应节点，再以个性化 PageRank 检索：从查询命中的节点出发，沿边把权重扩散到相邻节点，被激活的子图即作为证据。LightRAG 的建图更简单，并同时使用细粒度和粗粒度的索引键。AutoGraph-R1 以下游回答的准确率为奖励，用强化学习训练建图过程。T-Retriever 在文本图之上再建立层级，可以看作图上的树。也有工作致力于降低成本：SubgraphRAG 认为，用语言模型做较简单的子图检索已经足以竞争；MiniRAG 把流程尽量简化；LinearRAG 不标注关系类型，只凭共现的实体把段落和句子连成层级图；TIGRAG 则依据词共现建图，构造成本很低。</p>
+<h4 id="超图"><a href="#超图" class="headerlink" title="超图"></a>超图</h4><p>普通的边只连接两个节点，许多事实却同时涉及多个对象。HyperGraphRAG 用超边表示这类事实，例如一条临床定义同时约束三个实体，再把超边存成节点，以便接入常见的图数据库。PropRAG 在抽取得到的命题上建立超图，并沿命题路径做束搜索。</p>
+<h4 id="由本体引导的结构"><a href="#由本体引导的结构" class="headerlink" title="由本体引导的结构"></a>由本体引导的结构</h4><p>企业应用近来更常采用本体引导的 RAG，因为它的类型约束更明确，也更贴近领域。本体是事先写好的概念体系，规定有哪些类型、类型之间允许何种关系。OG-RAG 把文档填入领域本体，使类型和字段成为带类型的边。MultiCube-RAG 把实体映射到由若干类型维度构成的本体立方体。这样做的好处是建图受类型和规则约束，不必任由抽取模型猜测；代价是本体要人工编写，领域一变还要维护。</p>
+<h3 id="3-4-讨论"><a href="#3-4-讨论" class="headerlink" title="3.4 讨论"></a>3.4 讨论</h3><p>切块、增强和建结构都把计算花在离线阶段，用来改变在线阶段能得到的结果。前两者比建结构便宜得多。建索引可以理解为一次取舍：用构建时间换取相同在线成本下更好的质量，或相同质量下更低的在线成本。这些决定都发生在查询出现之前，建索引时也无法验证对错。切块决定证据可能落在何处，增强决定检索时会遇到的措辞，结构决定检索可以走的路径。切块无法省略，增强和建结构则需要说明其收益。语料稳定、查询形式也可以预料时，增强更值得做；只有当推理确实沿着该结构进行，而且结构能提供相似度给不出的信息时，建结构才值得做。新的向量模型越强，后一个条件就越难满足。本体把这一点推得更远：边上携带的是预先规定的类型，而不是抽取器的猜测，但本体必须手写，并随领域改写。于是可以问，这些本该在建索引时做出的判断，有多少能留到检索时再做。就本节所回顾的方法而言，很少。它们都在建索引时做出决定，语料也在第一个查询到来之前就已经固定。</p>
+<h2 id="4-检索前处理"><a href="#4-检索前处理" class="headerlink" title="4 检索前处理"></a>4 检索前处理</h2><p>查询到达之后、真正检索之前，还可以先决定检索器要完成什么任务。这一步分两类：路由为每个查询选择策略，查询增强则改写查询本身，见图 4。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-agentic/fig4.png" alt="检索前：路由选择策略，查询增强改写查询，两者都可选"></p>
+<p>图 4：检索前处理。两类操作都可以省略，顺序也可以互换（虚线）。路由为每个查询选择检索策略，也可以不检索、直接作答；查询增强在检索前改写查询。</p>
+<h3 id="4-1-路由"><a href="#4-1-路由" class="headerlink" title="4.1 路由"></a>4.1 路由</h3><p>查询差别很大。有的不必检索，有的需要更多检索预算，有的适合不同的模型。路由要决定三件事：是否检索，检索预算多大，以及使用哪个模型。</p>
+<h4 id="是否检索"><a href="#是否检索" class="headerlink" title="是否检索"></a>是否检索</h4><p>自知识路由先问模型是否已经知道答案，只有自认不知道时才检索。计算开销小，但模型往往判断不好自己的知识边界。Rowen 改用一致性作为信号：先给出一个答案，再改写查询、换成其他语言或其他模型，看多次回答是否一致。一致性高，说明模型很可能知道；一致性低，才去检索。统一主动检索则训练若干分类器，从不同角度判断是否需要检索。</p>
+<h4 id="检索多少"><a href="#检索多少" class="headerlink" title="检索多少"></a>检索多少</h4><p>Adaptive-RAG 训练分类器，把查询分成三类：可以直接回答的、检索一次即可的，以及需要多轮检索的多跳问题。Flare-Aug 把准确率和成本的权衡交给用户调节。</p>
+<h4 id="使用哪个模型"><a href="#使用哪个模型" class="headerlink" title="使用哪个模型"></a>使用哪个模型</h4><p>RAGRouter 根据各模型的下游表现，把查询分到不同的检索增强模型。系统中若同时有成本不同、能力也不同的模型，这种路由就有用处。</p>
+<h3 id="4-2-查询增强"><a href="#4-2-查询增强" class="headerlink" title="4.2 查询增强"></a>4.2 查询增强</h3><p>用户查询往往短而含糊，措辞也和能够回答它的文档不一样。查询增强在检索之前对查询做扩展、改写或拆分。</p>
+<h4 id="扩展"><a href="#扩展" class="headerlink" title="扩展"></a>扩展</h4><p>扩展通过补充词语提高召回。最简单的做法是让语言模型先写一个假想答案。HyDE 生成这样的答案，再用它去检索，依据是文档在表述上更接近答案，而不是问题。Query2Doc 与 Doc2Query 方向相反：由查询生成一篇伪文档，再用查询和伪文档一起检索。两者合在一起说明，查询和文档可以从任何一侧被拉近。</p>
+<h4 id="改写"><a href="#改写" class="headerlink" title="改写"></a>改写</h4><p>有些查询不适合直接检索，需要先换一种说法。Query Rewriting 在冻结的检索器和阅读器之前训练改写模型，并发现复杂问题常常是很差的搜索词，查询与证据差别越大，改写的收益越明显。GAR-meets-RAG 让改写和检索交替进行若干轮，最后再重排序，把提高召回和提高精度分成先后两段。UniRAG 把不改写、复述、扩展和抽象收进同一个查询理解模块，由一个特殊 token 选择具体操作。</p>
+<h4 id="拆分"><a href="#拆分" class="headerlink" title="拆分"></a>拆分</h4><p>复杂查询有时要拆成子问题才能回答。DSP 借助上下文中的示例，提示模型完成拆分。RQ-RAG 则通过训练，使模型学会为多跳问题拆分并细化查询。</p>
+<h3 id="4-3-讨论"><a href="#4-3-讨论" class="headerlink" title="4.3 讨论"></a>4.3 讨论</h3><p>路由和增强都作用在查询一侧，而且都发生在看到证据之前。路由选择后续使用的模块，增强改写进入这些模块的文本。两者都不能直接发现自己的错误：检索太少，或改写过了头，最后都会给出一个答案，只是答案变差了，看不出损失发生在哪里。决策依据的是对「模型知道什么」的估计，而不是事后核对，估计中的偏差会留在决策里。两类方法的倾向不同。路由假定少做一些不会损失效果，增强假定多做一些会有回报。增强还有一层风险：补上的文本是生成的，检索器会去匹配它，无论语料里是否真有相应内容。若要判断某次决策是否错误，就得把没有走的那条路径也运行一遍。目前还缺少一种不必额外运行就能完成的核对。</p>
+<h2 id="5-检索"><a href="#5-检索" class="headerlink" title="5 检索"></a>5 检索</h2><p>检索在语料中查找第 3 节建立的单位，并返回生成答案所需要的内容。稀疏、稠密和混合检索主要来自信息检索，本文采用这些已有方法；结构化检索查找的则是第 3.3 节中的结构，而不是扁平的文本块，见图 5。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-agentic/fig5.png" alt="检索：稀疏、稠密、混合直接对索引打分，结构化检索沿显式结构走"></p>
+<p>图 5：检索。稀疏和稠密检索直接用查询对索引打分，混合检索融合两者，结构化检索沿显式结构进行。结构化检索用虚线表示，因为它要求索引阶段已经建好相应结构。</p>
+<h3 id="5-1-稀疏检索"><a href="#5-1-稀疏检索" class="headerlink" title="5.1 稀疏检索"></a>5.1 稀疏检索</h3><p>BM25 是稀疏检索的代表，按词项精确匹配，至今仍是便宜而强的基线。一项面向语言建模的检索研究中，未经专门调整的 BM25 超过了三种常用的稠密检索器。它的弱点是无法处理同义改写：意思相同而用词不同时，就匹配不上。实际系统里，它通常作为稠密检索的补充。对标识符、专名和代码片段这类稀有词，稀疏匹配往往更稳妥。</p>
+<h3 id="5-2-稠密检索"><a href="#5-2-稠密检索" class="headerlink" title="5.2 稠密检索"></a>5.2 稠密检索</h3><p>现代 RAG 以稠密检索为主。DPR 确立了双编码器的基本做法：查询和段落分别编码，训练时把同一批次中的其他样本当作负例，使正例分数高于难负例，检索时计算内积。语料只需编码一次，所以速度快；查询和文档没有逐词交互，精度因此受限。ColBERT 用延迟交互补上这一步：每个 token 保留一个向量，查询与段落的分数等于每个查询 token 与段落中最相似 token 的相似度之和。它比单个向量的点积更有表达能力，又比交叉编码器便宜得多。交叉编码器要把查询和段落拼在一起计算，精度较高，但每一对都要重新计算，语料无法预先编码。Multi-head RAG 改用各个注意力头的表示，每个头分别取前 $ k $ 个结果，适合一个查询包含多个不同方面的情况。Augmentation-Adapted Retriever 则让检索器适应特定生成器，使两者可以配套使用。</p>
+<h3 id="5-3-混合检索"><a href="#5-3-混合检索" class="headerlink" title="5.3 混合检索"></a>5.3 混合检索</h3><p>混合检索同时运行稀疏和稠密检索器，再合并排序。常见做法是分数加权，或倒数排名融合：把名次换成 $ 1&#x2F;(k+\text{名次}) $ 后相加，名次越靠前，贡献越大，因而不必先把两种分数调整到同一尺度。稠密检索负责同义表达，稀疏检索负责精确匹配，二者出错的情形不同，所以混合检索是比较稳妥的默认选择。它本来就是为了保留稀疏检索的精度而设计的，在大规模检索评测中经常处于前列。一项系统比较 RAG 设计选择的研究也把 BM25 与稠密检索的组合当作默认方案，延迟相对较低，效果也较好。代价是维护两套索引，并增加一次融合。两种分数如何加权，通常在验证集上确定。</p>
+<h3 id="5-4-结构化检索"><a href="#5-4-结构化检索" class="headerlink" title="5.4 结构化检索"></a>5.4 结构化检索</h3><p>若索引中已经有树、图或超图，检索就可以沿结构进行，这是第 3.3 节那些结构在查询阶段的用法。遍历树时通常自上而下。RAPTOR 逐层下降，MemWalker 由语言模型决定走向；TreeRAG、DISRetrieval 和 T-Retriever 分别沿文档层级、话语层级或由图得到的层级收集证据。图上的检索有两种。HippoRAG 从查询涉及的实体出发做个性化 PageRank，返回被激活的子图。SubgraphRAG 对三元组打分，PropRAG 对命题路径做束搜索，从而切出子图。GraphRAG 先为社区生成摘要，再用 map-reduce 汇总后作答。LightRAG 同时检索具体的实体、关系和更宽的主题。超图则直接用实体与超边的向量匹配。若结构是一套分类体系，TaSR-RAG 就通过这套分类连接查询和文档。PyRAG 把问题拆成子问题，再为每个子问题生成可执行代码，把检索、作答和后处理写成一小段程序。</p>
+<h3 id="5-5-讨论"><a href="#5-5-讨论" class="headerlink" title="5.5 讨论"></a>5.5 讨论</h3><p>前三小节问的是同一件事：哪些单位与当前查询的匹配分数最高。结果都是同一索引的子集，形式相同，可以并列比较。结构化检索问的是应为这个查询组织出什么，结果不一定是原索引的子集，可以是某一区域的摘要、一组命题构成的路径，或一段先检索再作答的程序。这里的取舍在于：调用语言模型的检索更能适应当前查询，但会增加延迟和成本；不调用语言模型的方法开销更小，适应性也更弱。</p>
+<h2 id="6-检索后处理"><a href="#6-检索后处理" class="headerlink" title="6 检索后处理"></a>6 检索后处理</h2><p>检索得到的是候选，不是答案。候选里有噪声，也有重复，而且常常长到模型难以好好使用。塞进的上下文越多，lost in the middle 就越明显，位于中间的证据越容易被忽略。检索后处理负责重排序、精炼，再把证据融入生成，见图 6。本文把融合放在检索后，是因为证据从何处进入模型，决定了生成如何进行；证据一旦进入，后面就是普通的语言建模，不必再单列一节。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-agentic/fig6.png" alt="检索后：候选可以直接走，也可以先重排和精炼；融合时证据从提示、编码器、解码 logits 或权重进入"></p>
+<p>图 6：检索后处理。候选可以直接进入下一步（实线），也可以先重排序、再精炼（虚线）。融合是证据进入模型的接口，每个系统只选择一种：提示词（默认）、编码器、解码端的 logits，或模型权重。</p>
+<h3 id="6-1-重排序"><a href="#6-1-重排序" class="headerlink" title="6.1 重排序"></a>6.1 重排序</h3><p>第一阶段检索主要追求召回，重排序则按精度重新排列结果。普通重排序使用固定的候选数量；动态重排序按查询决定保留多少篇，以便更灵活。</p>
+<h4 id="普通重排序"><a href="#普通重排序" class="headerlink" title="普通重排序"></a>普通重排序</h4><p>Re2G 等早期工作只是在检索和生成之间插入重排序器。语言模型出现之后，重排序可以借助提示完成。RankGPT 让模型对滑动窗口中的候选做列表排序，再移动窗口。成对排序提示则每次比较两个候选。RankRAG 把重排序和生成放进同一个模型。CoRank 和 SANE 先从候选中提取较紧凑的特征，再用语言模型排序，以降低计算量。</p>
+<h4 id="动态重排序"><a href="#动态重排序" class="headerlink" title="动态重排序"></a>动态重排序</h4><p>ChunkRAG 在文本块一级过滤。Sparse RAG 并行判断每个候选是保留还是丢弃，生成时复用键值缓存。GenRT 同时决定保留多少篇以及如何排序。DynamicRAG 用生成结果作为反馈，训练能够按查询调整证据数量的重排序器。EBCAR 结合向量和上下文，逐一判断候选。这些工作的共同目标，是让重排序适应具体查询，并允许输出数量不固定。</p>
+<h3 id="6-2-精炼"><a href="#6-2-精炼" class="headerlink" title="6.2 精炼"></a>6.2 精炼</h3><p>重排序之后，文本仍可能又长又杂，其中许多内容与当前查询无关。精炼在把上下文交给模型之前，通过抽取、删减或重组改善其内容。</p>
+<h4 id="抽取与删减"><a href="#抽取与删减" class="headerlink" title="抽取与删减"></a>抽取与删减</h4><p>FilCo 学习保留真正有助于生成的句子。PRCA 把生成器视为黑盒，训练一个由奖励驱动的适配器来提取有用上下文。Token Elimination 在解码器各层之间删去阅读器不需要的 token。RECOMP 把检索结果压缩成摘要，从而节省上下文长度。Provence 用语言模型标注的数据，训练一个同时完成重排序和删减的序列到序列模型。Corrective RAG 先评估证据：尚可使用的做精炼，质量很差的则改为网页检索。RAG-CSM 训练一个代理模型，估计每条证据对上下文的影响，再据此删减。这些方法都是直接去掉噪声、留下关键内容。</p>
+<h4 id="查询时重建结构"><a href="#查询时重建结构" class="headerlink" title="查询时重建结构"></a>查询时重建结构</h4><p>索引阶段建好的结构未必适合每一个查询，因此较新的工作把建结构推迟到推理时。StructRAG 按问题选择图、文本块、目录、算法或表格，再把检索结果组织进去。DTCRS 为长输入建立树，并递归生成摘要。LongRefiner 依据文档的层级树做精炼。RAS 边检索，边把相关文本写入一张针对该问题不断扩展的知识图谱。SARG 根据检索到的上下文建图，用来辅助推理。SLIDERS 把相关长文档整理成关系数据库，以支持较复杂的推理。这些方法用更高的推理成本，换取随查询调整结构的能力。</p>
+<h3 id="6-3-融合"><a href="#6-3-融合" class="headerlink" title="6.3 融合"></a>6.3 融合</h3><p>融合决定证据以何种方式进入模型。浅层做法是把证据拼进提示词，模型本身不变；更深入的做法会改到编码器、输出分布，直至把证据写入权重。</p>
+<h4 id="进入提示词"><a href="#进入提示词" class="headerlink" title="进入提示词"></a>进入提示词</h4><p>把查询和段落拼进提示词是目前的默认做法，In-Context RALM 对此做了系统研究。RA-DIT 用指令数据同时调整检索器和生成器，使二者在这种用法下相互配合。它不改模型结构，因此适用于任何能够接受更长提示的模型。</p>
+<h4 id="进入编码器或-token"><a href="#进入编码器或-token" class="headerlink" title="进入编码器或 token"></a>进入编码器或 token</h4><p>Fusion-in-Decoder 把查询与每个段落分别编码，再让解码器同时关注全部编码，从而能够使用很多段落。FiD-Light 和 COCOM 用更紧凑的上下文向量降低开销。xRAG 通过学习到的投影，把一个段落压成一个 token。REFRAG 按学习到的策略决定是否展开块向量。Retro 使用分块交叉注意力，使查询与文档向量发生交互。</p>
+<h4 id="进入解码分布"><a href="#进入解码分布" class="headerlink" title="进入解码分布"></a>进入解码分布</h4><p>kNN-LM 把语言模型预测的下一个 token 的分布，与检索邻居中统计得到的分布做插值：某个词在邻居中出现越多，其概率就越高。高效 kNN-LM 通过按需检索、更紧凑的存储和更低的维度，使这种方法能够实际使用。REST 把检索到的后续文本当作草稿 token，供推测解码使用：先由较轻量的草稿预测后面若干 token，再由大模型一次验证，正确则不必逐步生成。RePlug 让每篇文档分别通过黑盒模型，再合并各次的输出分布。这些方法都在输出分布上融合，因此需要读取 logits。</p>
+<h4 id="进入参数"><a href="#进入参数" class="headerlink" title="进入参数"></a>进入参数</h4><p>更深的做法是把证据写入权重。P-RAG 为文档学习一组参数增量，推理时把命中文档对应的增量合并进模型。增量是相对于原模型的一小部分权重差，不是把文档放进上下文。这样可以避开上下文长度限制，也使知识进入得更深，但需要白盒模型，存储开销也很大。</p>
+<h3 id="6-4-讨论"><a href="#6-4-讨论" class="headerlink" title="6.4 讨论"></a>6.4 讨论</h3><p>三步的成本和付费时机不同。重排序和精炼发生在回答问题的时候，开销随检索结果的规模增长：一次用于排序，一次用于整理。融合则在系统设计时就已经决定，架构或权重在查询到来之前固定下来。前两者可以加到现有系统上，后者决定系统本身能够采取什么形式。检索后的额外计算只有在最终效果确实提高时才值得付出。</p>
+<h2 id="7-编排与工作流"><a href="#7-编排与工作流" class="headerlink" title="7 编排与工作流"></a>7 编排与工作流</h2><p>前面各节说明每一步做什么，编排说明这些步骤如何衔接。按自由度由低到高，本文分为五类，见图 7。线性流程只按固定顺序走一遍；分支流程并行执行多条路径，再合并结果；迭代流程让检索和生成交替进行；递归流程先拆分查询，再分别处理；智能体流程由模型自行选择后续步骤。前四类的控制流都事先确定，放在本节讨论。智能体 RAG 的路径在运行时才形成，已经构成独立的一类，放到第 8 节。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-agentic/fig7.png" alt="编排光谱：线性、分支、迭代、递归；橙色是模型本身，虚线是运行时的自适应控制"></p>
+<p>图 7：编排方式的谱系。橙色表示模型本身，虚线箭头表示运行时的自适应控制。递归一列中的虚线框表示同一过程再次拆分其中一部分。</p>
+<h3 id="7-1-线性"><a href="#7-1-线性" class="headerlink" title="7.1 线性"></a>7.1 线性</h3><p>线性流程中每个阶段只执行一次，顺序固定，也就是先检索、再阅读。最初的 RAG 即是如此：稠密检索器把段落交给序列到序列生成器。Re2G 在两者之间加入重排序。流程也可以更长。MedRGAG 的医学问答分三步：先从多份医学语料检索，再生成文档以补上检索没有覆盖的知识，最后从检索结果和生成文档中选出最终证据。早期方法大多是线性的。查询简单、索引质量也较好时，它仍然合适。它的限制是，一次检索无法弥补一开始就写错的查询，一次生成也不能再要求补充证据。</p>
+<h3 id="7-2-分支"><a href="#7-2-分支" class="headerlink" title="7.2 分支"></a>7.2 分支</h3><p>分支把任务拆到并行路径上，再合并结果。GRG 采用「生成—检索—生成」：生成器同时看到模型自己写出的文档和按查询检索到的文档。BlendFilter 分别利用外部知识和模型内部知识改写查询，再把两路检索结果混合。RePlug 让每篇文档单独通过模型，再合并输出分布，用更多计算换取准确率。一个问题若可以从多个角度同时处理，分支就比较合适，每个查询的计算量也会相应增加。</p>
+<h3 id="7-3-迭代"><a href="#7-3-迭代" class="headerlink" title="7.3 迭代"></a>7.3 迭代</h3><p>迭代让检索和生成交替进行。IRCoT 先检索，再生成思维链，并把思维链中的内容作为下一次检索的查询。Iter-RetGen 用原查询加上已经生成的答案，作为下一轮检索的键。FLARE 依据生成时的不确定程度决定是否继续：逐句生成，若模型对下一句没有把握，就发起检索。Self-Memory 检索模型自己以往的输出，用来改进当前生成。RAS 把检索规划和对问题专用知识图谱的增量构建交替进行，每一轮增长的是证据结构。ReflectiveRAG 用一个较小的模型判断证据是否已经足够，不足则改写查询后再检索。多步问题用迭代来处理最为直接，主要代价是延迟，因为每一轮都包含完整的检索和生成。Q-RAG 用经过调整的向量模型做多轮检索，中间不再生成文本，从而降低这一代价。</p>
+<h3 id="7-4-递归"><a href="#7-4-递归" class="headerlink" title="7.4 递归"></a>7.4 递归</h3><p>递归先拆分查询，再对部分重复同一过程。Tree of Clarifications 把含糊的问题不断拆成可以回答的几种理解，最后汇总。RA-ISF 只在模型自身知识和已检索文档都无法回答时才继续拆分。TreeRare 为查询建立句法树，用子树作为检索键。真正由多个部分组成的问题，适合这种做法。</p>
+<h3 id="7-5-讨论"><a href="#7-5-讨论" class="headerlink" title="7.5 讨论"></a>7.5 讨论</h3><p>从线性到递归，适应性增强，延迟和 token 消耗也增加。线性最省，结果也最好预料。各类之间还有一个差别：是否有机制决定要不要再执行一步。线性流程在查询到来前就定好顺序，分支流程会把给定的路径都跑完，二者都没有这种机制。迭代和递归必须有停止或继续的规则。规则可能出错，而且错法与固定流程不同：它可能在还需要继续时提前停止。这样的规则只决定是否继续。智能体 RAG 把下一步做什么也交给模型，第 8 节讨论这一变化。</p>
+<h2 id="8-智能体-RAG"><a href="#8-智能体-RAG" class="headerlink" title="8 智能体 RAG"></a>8 智能体 RAG</h2><p>在智能体 RAG 中，语言模型在推理时决定检索的控制流，见图 8。它根据当前推理状态和已有证据，决定是否检索、如何写查询、使用哪个信息源，以及何时停止。关键在于这些决定由谁做出。多轮检索、多个模块或外部工具本身，并不足以称为智能体。近期工作把这种控制扩展到了几个方向。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/rag-agentic/fig8.png" alt="典型的智能体检索环：智能体从当前推理状态选动作，调用外部工具或信息源，再用观察更新状态"></p>
+<p>图 8：典型的智能体检索循环。智能体根据当前推理状态选择动作，调用外部工具或信息源，再根据返回的观察更新状态。</p>
+<h3 id="8-1-带自我判断的检索"><a href="#8-1-带自我判断的检索" class="headerlink" title="8.1 带自我判断的检索"></a>8.1 带自我判断的检索</h3><p>较早的一步，是让检索变成有条件的。模型自己判断是否需要外部证据，并评估返回的内容，而不是流程走到固定位置就一律检索。Self-RAG 用反思 token 实现这一点。这些 token 插在生成过程中，用来表示应当检索、某段无关，或某句缺少依据，从而同时支持选择性检索和对段落、回答的评估。检索控制因此有一部分从固定流程移到了模型内部。对后续工作更重要的，是它带来的两种能力：选择是否检索，以及评估检索和生成的结果。后来的系统进一步让模型决定检索应当如何继续。</p>
+<h3 id="8-2-控制检索过程"><a href="#8-2-控制检索过程" class="headerlink" title="8.2 控制检索过程"></a>8.2 控制检索过程</h3><p>模型除了决定要不要检索，还可以决定检索如何展开。变化在于，不再执行事先写好的步骤，而根据中间推理和新证据调整搜索路径。Search-o1 在推理过程中按需要发起搜索。CoRAG 和 DeepRAG 根据已有结果或当前推理状态决定下一步。A-RAG、DocNavRAG 和 VecTree-RAG 把检索组织在层级结构、文档结构或树结构上。Graph-R1 和 LogicRAG 让检索沿图结构或子问题之间的依赖进行。仅有迭代或拆分，还不能算智能体检索，因为固定流程同样可以迭代和拆分。差别在于，模型能否在推理过程中根据已经获得的信息改换路径。</p>
+<h3 id="8-3-多个智能体分工"><a href="#8-3-多个智能体分工" class="headerlink" title="8.3 多个智能体分工"></a>8.3 多个智能体分工</h3><p>检索控制也可以分给多个语言模型，各自承担不同角色。差别主要在分工方式。MA-RAG 把规划、步骤定义、证据抽取和答案生成分开。JADE 由中心规划器协调多个专门角色。Search-R2 把带搜索的推理分成执行者和修正者。分工带来额外的通信，也可能重复处理同一批证据。是否采用多个智能体，取决于分工带来的收益能否超过这些成本。</p>
+<h3 id="8-4-学习检索策略"><a href="#8-4-学习检索策略" class="headerlink" title="8.4 学习检索策略"></a>8.4 学习检索策略</h3><p>近期工作除了扩大模型能够控制的范围，也开始研究这种控制如何获得。原先靠提示或手写规则规定的行为，改为从交互中学习。Search-R1 用强化学习训练模型交替进行推理和搜索。DeepRAG 学习何时应当检索、何时依靠模型自身推理。Graph-R1 学习如何使用基于图的检索。MMOA-RAG 同时优化负责改写、检索、筛选和生成的多个智能体。控制方式从人工规定转向从交互中学习之后，信用分配和检索成本就成为核心问题。信用分配要回答：最终答对时，奖励应当归于哪一次检索、哪一步推理。若奖励只看最终答案，就看不出中间哪些搜索真正有用，因此需要更细的监督。HiPRAG 使用分层的过程奖励，IGPO 按每一轮的信息增益给奖励，TeaRAG 的奖励则同时考虑效果和效率。有效的策略不只是学会搜索，还要区分哪些调用提供了有用信息、哪些是多余的，并在继续检索已经得不偿失时停下来。</p>
+<h3 id="8-5-讨论"><a href="#8-5-讨论" class="headerlink" title="8.5 讨论"></a>8.5 讨论</h3><p>智能体 RAG 的界定标准，是检索控制流由谁决定。模型掌握的控制越多，从单次是否检索直到整条搜索路径，智能体的程度就越高。这种由模型主导的控制，与递归式自我改进有相似之处：二者都用先前动作的反馈指导后续决定。在智能体 RAG 中，检索到的证据更新推理状态，状态再决定是否继续、何时停止。控制更多并不总是更好。路径无法事先写明时，动态检索有意义；查询较简单时，固定流程可能更便宜，也更可靠。因此评测不能只看最终答案，还要看检索成本、延迟、停止是否合适，以及证据质量。困难在于，既要让模型有足够的余地把搜索做好，又要避免为无助于回答的搜索付出代价。</p>
+<h2 id="9-评测"><a href="#9-评测" class="headerlink" title="9 评测"></a>9 评测</h2><p>评测需要确定四件事：任务、判断依据、评测流程和报告指标。RAG 同时评检索和生成。前者看系统是否取得了证据，后者看答案是否正确、是否有依据。智能体 RAG 还要统计搜索次数和相应成本。</p>
+<h3 id="9-1-评测需要确定的四个方面"><a href="#9-1-评测需要确定的四个方面" class="headerlink" title="9.1 评测需要确定的四个方面"></a>9.1 评测需要确定的四个方面</h3><p>这四项决定评测能够说明什么。第一，问题和证据的来源不同，开放域问答、多跳问答和长文档问答也就不同。第二，标注决定哪些错误能够被发现。只有答案标签时，只能判断对错；若标注了证据或具体主张，才能检查答案是否得到支持。HotpotQA 的支持事实和 ALCE 的引用属于后者。第三，检索和生成可以分开评测，也可以对整个系统做端到端评分。第四，短答案常用精确匹配（EM）和 F1，长答案常用 ROUGE，检索常用 nDCG，即归一化折损累计增益，排在前面的相关文档权重更大。忠实程度和引用质量通常需要模型判断或人工核对。表 2 按这些方面比较常用资源。</p>
+<p>实际使用最多的，是以维基百科为语料的短答案开放域问答和多跳问答。字符串匹配、固定语料和公开基线使结果便于比较。若只看最终答案是否正确，就无法区分两种情况：证据已经检索到、但没有被使用，以及证据从未被检索到。上下文长度、领域和信息新旧，也大多留在这些标准设定之外。</p>
+<p>其他资源针对这些不足。长文档和领域基准改变证据的分布方式。受控数据改变提供给模型的证据，用来观察系统对噪声是否敏感、该拒绝回答时是否拒绝，以及能否跨文档推理。校准和诊断框架把评分拆得更细，以便把错误定位到检索或生成。工具包则统一实验实现，便于复现。这些资源在常规报告中仍不多见。诊断方法评的是主张、文本片段或引用，自动指标可能依赖模型充当裁判，经过校准的判断还可以加入人工标签。由此得到的分数难以与原有基线直接对齐，所以常规基准报告和诊断性评测目前仍然并存。</p>
+<p>表 2：RAG 评测使用的数据和测量方式。答案、出处，以及主张或文本片段上的标注，使检索和生成过程中的不同环节可以被观察到。</p>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>数据</th>
+<th>标注与参考</th>
+<th>过程</th>
+<th>指标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Natural Questions、TriviaQA、PopQA、WebQuestions、SQuAD</td>
+<td>带维基百科的搜索查询；常识问答；以实体为中心的长尾问题；Freebase 事实题；带答案片段的维基段落</td>
+<td>人工短答案；证据文档因数据集而异；PopQA 由模板生成问题；SQuAD 标注答案片段</td>
+<td>先检索再作答，开放域或开卷</td>
+<td>EM、F1、准确率</td>
+</tr>
+<tr>
+<td>HotpotQA、2WikiMultiHopQA、MuSiQue、Bamboogle、StrategyQA</td>
+<td>由链接或组合得到的多跳问题；人工编写的两跳问题；需要隐含推理的是非题</td>
+<td>HotpotQA 有人工标注的支持事实；其余由结构化构造或人工拆分得到</td>
+<td>评最终答案；有标注时同时评支持证据</td>
+<td>答案 EM&#x2F;F1；证据分数与联合分数</td>
+</tr>
+<tr>
+<td>NarrativeQA、QASPER、QuALITY、LongBench、RAGEval</td>
+<td>书籍和剧本；论文；长文；中英文长上下文任务；生成的金融、法律、医学场景</td>
+<td>人工问题与开放答案；证据片段；选项及校验；任务标签；大模型生成后再人工检查</td>
+<td>比较摘要与阅读全文、论文问答、长文选择题和任务表现</td>
+<td>BLEU&#x2F;ROUGE-L；答案与证据 F1；准确率；完整性与幻觉</td>
+</tr>
+<tr>
+<td>BEIR、MS MARCO</td>
+<td>来源不同的查询和语料；真实查询与网页段落</td>
+<td>各数据集的相关性标注；查询日志和人工判断</td>
+<td>文档排序和大规模段落检索</td>
+<td>nDCG@10、MRR@10、召回率</td>
+</tr>
+<tr>
+<td>KILT</td>
+<td>对齐到同一份维基百科快照的知识密集型任务</td>
+<td>任务答案，以及映射到共享语料的出处</td>
+<td>同时评任务表现和证据出处</td>
+<td>任务分数、出处检索、KILT 分数</td>
+</tr>
+<tr>
+<td>RGB、CRAG</td>
+<td>上下文受控的中英文问答；带网页和结构化资源的事实题</td>
+<td>大模型生成并经人工核对的问答，证据按控制条件改写；专家审阅</td>
+<td>固定问题、改变证据；限制可用资源，并允许拒绝回答</td>
+<td>分条件的准确率与拒绝率；计入拒绝回答的分数</td>
+</tr>
+<tr>
+<td>FEVER</td>
+<td>由维基百科句子改写的主张</td>
+<td>人工真实性标签和支持证据</td>
+<td>对照维基百科核查主张</td>
+<td>标签准确率、证据检索</td>
+</tr>
+<tr>
+<td>RAGAs</td>
+<td>用户提供的问题、检索上下文和答案</td>
+<td>基础指标不需要标准答案</td>
+<td>由大模型或向量模型评分</td>
+<td>忠实度、答案相关性、正确性</td>
+</tr>
+<tr>
+<td>ARES、RAGChecker</td>
+<td>目标领域段落和合成样本；改写后的公开问答或 RAG 轨迹</td>
+<td>合成标签经人工校准；参考答案、主张及蕴含关系</td>
+<td>训练裁判并校正总体估计；拆分答案，诊断检索和生成错误</td>
+<td>相关性、忠实度、置信区间；主张的精确率、召回率和 F1，以及上下文利用率</td>
+</tr>
+<tr>
+<td>ALCE（配合 ASQA）</td>
+<td>ASQA、QAMPARI、ELI5 及相应检索语料</td>
+<td>参考答案和生成的引用，元评测含人工检查</td>
+<td>评答案质量，并检查被引段落是否支持主张</td>
+<td>正确性、覆盖率、引用精确率与召回率</td>
+</tr>
+<tr>
+<td>BERGEN、FlashRAG</td>
+<td>可配置的语料、任务数据和系统组件</td>
+<td>沿用所选任务的标签</td>
+<td>运行可复现的基线和组件组合</td>
+<td>由实验配置指定的任务指标</td>
+</tr>
+</tbody></table>
+<h3 id="9-2-如何评测智能体检索"><a href="#9-2-如何评测智能体检索" class="headerlink" title="9.2 如何评测智能体检索"></a>9.2 如何评测智能体检索</h3><p>智能体 RAG 目前仍主要使用为非智能体系统设计的基准，开放域问答和多跳问答仍是中心。评测以端到端指标为主，部分工作同时报告 token 消耗和延迟。只看最终答案时，搜索过程是看不见的：搜了多少次、何时停止、哪些步骤是必要的，都没有进入分数。消融实验可以间接说明搜索路径的作用。</p>
+<p>有三种设计试图补上这一缺口。AgenticRAGTracer 为问题标注每一跳和逻辑拆分，可以检查单个步骤，并允许多种动作序列都算正确。BrowseComp-Plus 固定语料和支持文档，从而把检索器的能力和智能体的策略分开比较。DeepResearch Bench 使用专家编写的任务，并用 RACE 和 FACT 评估最终报告。三者分别规定问题结构、可用证据和输出的评判标准，但尚未被广泛采用，目前主要出现在评测研究中。</p>
+<h3 id="9-3-讨论"><a href="#9-3-讨论" class="headerlink" title="9.3 讨论"></a>9.3 讨论</h3><p>同一个 RAG 分数可以有两种解释：模型本来就知道，或者答案确实依赖所给证据。公开测试集可能与训练数据重叠。RETRO 的分析表明，滤除重叠材料之后，对分数的解释会发生变化。FRAMES 比较三种条件：不提供外部知识、提供检索到的上下文、提供标准证据，用来区分上述两种解释。即使在有标准证据时答对，模型仍可能使用原先就有的知识。引用也可能只是为已知答案补一个出处，引用准确并不能说明那段文字导致了回答。CounterMem 固定系统配置，去掉检索证据或换上与之矛盾的证据，直接观察答案是否改变。要把正确率的提高归于检索，需要同时说明两点：没有这些证据时模型答不对，而且给出证据后答案发生了变化。缺任何一点，同一分数都可以另作解释。即便数据集相同，任务子集、语料、段落切分和评分流程不同，结果也会不同。智能体评测中，允许的搜索路径和资源预算也不一致。因此，比较外部知识带来的收益时，应当记录系统当时能使用哪些证据、答案是否依赖这些证据，以及取得证据的成本。</p>
+<h2 id="10-应用"><a href="#10-应用" class="headerlink" title="10 应用"></a>10 应用</h2><p>RAG 已经用于多种任务和领域。本节介绍问答与辅助、领域问答、摘要与资料综合、内容生成与科研构思、事实核查与文本修订，以及代码补全中的代表性工作。</p>
+<h3 id="一般问答与个性化辅助"><a href="#一般问答与个性化辅助" class="headerlink" title="一般问答与个性化辅助"></a>一般问答与个性化辅助</h3><p>一般问答中，检索为答案提供证据。ChatQA 把面向对话的稠密检索器与经过指令微调的生成器配合使用。个性化辅助则利用与特定用户有关的上下文来理解请求，或为回答提供依据。LaMP-QA 的检索基线根据用户过去的问题及其说明，推断其对长答案的偏好。G-Refer 利用用户与物品图中的路径和文本属性解释推荐结果。</p>
+<h3 id="领域问答"><a href="#领域问答" class="headerlink" title="领域问答"></a>领域问答</h3><p>领域问答失败，常常是因为相关知识不在生成器的训练数据中。MedRAG 在医学问答上比较不同语料、检索器和生成器。FinGEAR 借助金融术语和披露文件的层级定位段落。段落进入上下文之后，问题就变成如何使用证据。JustifIT-QA 上的流程根据裁判模型的反馈，用同一批检索到的法律条文修订回答。RAFT 在训练阶段处理这一问题，让生成器从干扰段落中识别真正提供支持的段落。</p>
+<h3 id="摘要与资料综合"><a href="#摘要与资料综合" class="headerlink" title="摘要与资料综合"></a>摘要与资料综合</h3><p>长文综合要为输出的多个部分准备证据，需要决定证据如何组织、何时收集。GoR 为摘要建立图，把文档块与模型先前的回答连接起来。STORM 在拟定大纲之前，从多个角度收集资料，以扩大覆盖范围。写作过程中的检索可以针对具体缺口。OpenScholar 根据对带引用草稿的反馈，决定修改草稿还是继续寻找证据。WebThinker 把网页搜索和起草交替进行。</p>
+<h3 id="内容生成与科研构思"><a href="#内容生成与科研构思" class="headerlink" title="内容生成与科研构思"></a>内容生成与科研构思</h3><p>检索可以为开放式生成提供起点。RACo 借助常识文本，把给定的一组概念连成合理的句子。科研构思中，已有文献也可以用来筛选想法。SciMON 根据文献提出研究方向，并修改与已有工作过于接近的方案。</p>
+<h3 id="事实核查与文本修订"><a href="#事实核查与文本修订" class="headerlink" title="事实核查与文本修订"></a>事实核查与文本修订</h3><p>核查和修订都要为已有文本中的主张寻找证据。FIRE 判断现有证据是否足以作出结论，不足则继续搜索。RARR 把段落转成搜索问题，再根据结果修改缺少依据的说法。证据既为核查提供停止条件，也使修订能够保留已有依据的内容。</p>
+<h3 id="仓库级代码补全"><a href="#仓库级代码补全" class="headerlink" title="仓库级代码补全"></a>仓库级代码补全</h3><p>代码前缀未必包含指向仓库中其他相关文件的标识符。RepoCoder 先做一次初步补全，再用它扩展查询，进行下一轮检索。标识符重叠很少时，仓库结构仍有助于找到相关代码。AIRCoder 在切块时保留代码结构，检索时再按查询为文本、依赖关系和结构信息分配权重。</p>
+<h2 id="11-尚未解决的问题"><a href="#11-尚未解决的问题" class="headerlink" title="11 尚未解决的问题"></a>11 尚未解决的问题</h2><p>生命周期的每个阶段都已经有一批方法，智能体又把工作流的选择从设计者转移到运行中的模型。仍有四个问题没有解决：一次查询可以花费多少资源、由谁决定；智能体可以改变什么；流程中哪一步应当获得信用；现有基准究竟在测量什么。</p>
+<h3 id="成本按每次查询计算"><a href="#成本按每次查询计算" class="headerlink" title="成本按每次查询计算"></a>成本按每次查询计算</h3><p>每个阶段都发展出自己的一套方法。实际系统常常把检索器、重排序器、精炼模块和控制器串在一起。无论查询是否需要这么多步骤，都要为此付出 token 和延迟。要使成本可以接受，就要按查询决定运行多少流程、运行到何时。决策有三种来源。第一种读取模型已经产生的信号，例如 FLARE 在生成不确定性升高时触发检索。第二种使用单独训练的模型，Adaptive-RAG 和 RAGRouter 属于这一类。第三种再让语言模型自己做一次判断。三者的代价不同。模型自身的信号只是「是否知道」的间接指标，第 4.1 节已经说明，模型并不善于判断这一点。单独训练的决策器需要标注数据和训练计算，而且针对特定模型和语料，任何一方改变，效果都会下降。让语言模型自行决定至少要多一次前向计算；若它跳过的只是一次词项查找，这次计算可能比查找更贵。不同档位的差距很大。Adaptive-RAG 的三类查询平均耗时 0.35 秒、3.08 秒和 27.18 秒，其路由器分别把 9%、53% 和 38% 的查询分到这三类。分错的代价也大：对只需一步的查询强制使用多步流程，成本约为九倍，F1 还下降 3.7。目前缺少的，是一种比被跳过的步骤更便宜、又比固定策略更经常判断正确的决策方法。</p>
+<h3 id="智能体不能修改索引"><a href="#智能体不能修改索引" class="headerlink" title="智能体不能修改索引"></a>智能体不能修改索引</h3><p>智能体可以选择是否检索、检索什么，但不能决定有哪些内容可供检索。本文考察的系统中，语料都在推理前准备好，智能体不能修改。Search-R1 在 2018 年的维基百科快照上、使用单一检索器训练策略。A-RAG 离线建立较轻量的层级，并特意避免建图。Graph-R1 的强化学习使用训练开始前就已经建好的超图。也有工作从另一端优化：AutoGraph-R1 用下游 RAG 的效果作为奖励来训练建图模块，检索服务和答案生成器保持不变。两篇工作分别优化轨迹和索引构建，都没有把二者连成一个闭环。标题中的「端到端」，或者只覆盖一次推理轨迹，或者只覆盖索引构建。结果是索引始终不是可学习的变量：策略只对训练时给定的索引是合适的，索引与策略的整体最优并没有被寻找。下一步是让索引也处于可调整的范围内。</p>
+<h3 id="检索决策的信用分配"><a href="#检索决策的信用分配" class="headerlink" title="检索决策的信用分配"></a>检索决策的信用分配</h3><p>强化学习使检索策略可以训练，奖励如何设计就成了主要限制。Search-R1 只对最终答案给出简单奖励。Search-R2 指出了这种做法的问题：整条轨迹只有一个稀疏信号，无法区分合理推理和碰巧答对，也容易把检索步骤和推理步骤的贡献归错。步骤级监督有两种做法，得到的信号都不容易验证。DeepRAG 在表示检索决策的二叉树上离线搜索，标签只覆盖被访问过的分支，未被访问的决策没有监督。HiPRAG 在线重新生成每一步的答案，再请外部模型判断这次搜索是否必要，并用一个不进行复杂推理、因而更便宜的模型控制成本。此时标签只是另一个模型的判断，更便宜的模型也更不可靠。需要的是同时可靠、便宜、并且可以核验的步骤级信号。检索结果本身就包含可用信息，例如这一步究竟带来了多少新内容。</p>
+<h3 id="基准与实际任务不再相符"><a href="#基准与实际任务不再相符" class="headerlink" title="基准与实际任务不再相符"></a>基准与实际任务不再相符</h3><p>第 8 节中的智能体系统，几乎都在 HotpotQA、MuSiQue、2WikiMultihopQA、Natural Questions、TriviaQA 或 PopQA 上评测。六个数据集有三个共同点。每个问题的证据通常只有一两句，奖励的是找到并组合少数段落，而不是获得模型原先没有的知识；这些证据也放得进当前模型的上下文窗口。已有比较中，直接使用长上下文的模型平均高出 3.6 到 13.1 个百分点，但成本高得多。语料是比被测模型更早的公开快照，分数中有一部分只是模型回忆训练内容，而不是检索的结果。语料固定不变，也无法检验必须持续更新索引的系统。这三条都不是第 1 节所说的、RAG 要解决的情形，即客户文件或昨天的新闻这类模型未曾训练过的知识。真正提供这类语料的基准规模还很小。仍缺少这样的基准：语料是非公开的或持续增长的，证据不能靠一次检索取完，数据泄漏也在构建时得到控制。建立一个这样的基准，本身就是有价值的工作。</p>
+<h2 id="12-结论"><a href="#12-结论" class="headerlink" title="12 结论"></a>12 结论</h2><p>本文按五个组件回顾 RAG：离线索引、检索前处理、检索、检索后处理和编排。每个组件都有一批相应方法。智能体系统改变的是控制流由谁决定。对每个组件，文章都从问题出发，介绍主要方法，再说明仍存在的成本和限制。评测和应用用来把这些讨论落到具体任务上。仍待解决的是四件事：一次查询可以花费多少、由谁决定；智能体能够控制什么；哪一步应当获得信用；基准实际测量的是什么。</p>
+<h2 id="关于使用-AI-的声明"><a href="#关于使用-AI-的声明" class="headerlink" title="关于使用 AI 的声明"></a>关于使用 AI 的声明</h2><p>准备本稿时，作者使用基于生成式语言模型的辅助工具，把人工笔记和收集到的材料整理成初稿，并用于文字修改、参考文献与术语的一致性检查，以及图表和参考文献的整理。文献检索、筛选、阅读和分析，以及综述的主要观点与结构，均由作者完成。辅助工具的输出经过作者核对和修改，文责由作者承担。本文没有把任何 AI 工具列为作者。</p>
+</article><div class="post-copyright"><div class="copyright-cc-box"><i class="anzhiyufont anzhiyu-icon-copyright"></i></div><div class="post-copyright__author_box"><a class="post-copyright__author_img" href="/" title="头像"><img class="post-copyright__author_img_back" src="/img/icon_man.png" title="头像" alt="头像"><img class="post-copyright__author_img_front" src="/img/icon_man.png" title="头像" alt="头像"></a><div class="post-copyright__author_name">飞向月球的猫</div><div class="post-copyright__author_desc">个人博客</div></div><div class="post-copyright__post__info"><a class="post-copyright__original" title="该文章为原创文章，注意版权协议" href="https://kaiyiya.github.io/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect-%E5%AF%BC%E8%AF%BB/">原创</a><a class="post-copyright-title"><span onclick="rm.copyPageUrl('https://kaiyiya.github.io/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect-%E5%AF%BC%E8%AF%BB/')">Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读</span></a></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"><div class="post-reward" onclick="anzhiyu.addRewardMask()"><div class="reward-button button--animated" title="赞赏作者"><i class="anzhiyufont anzhiyu-icon-hand-heart-fill"></i>打赏作者</div><div class="reward-main"><div class="reward-all"><span class="reward-title">感谢你赐予我前进的力量</span><ul class="reward-group"><li class="reward-item"><a href="/img/wx.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wx.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="/img/zfb.jpg" target="_blank"><img class="post-qr-code-img" src="/img/zfb.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul><a class="reward-main-btn" href="/about/#about-reward" target="_blank"><div class="reward-text">赞赏者名单</div><div class="reward-dec">因为你们的支持让我意识到写文章的价值🙏</div></a></div></div></div><div id="quit-box" onclick="anzhiyu.removeRewardMask()" style="display: none"></div></div><div class="shareRight"><div class="share-link weibo"><a class="share-button" target="_blank" href="https://service.weibo.com/share/share.php?title=undefined&amp;url=https://kaiyiya.github.io/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect-%E5%AF%BC%E8%AF%BB/&amp;pic=undefined" rel="external nofollow noreferrer noopener"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a></div><script>function copyCurrentPageUrl() {
+  var currentPageUrl = window.location.href;
+  var input = document.createElement("input");
+  input.setAttribute("value", currentPageUrl);
+  document.body.appendChild(input);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  document.body.removeChild(input);
+}</script><div class="share-link copyurl"><div class="share-button" id="post-share-url" title="复制链接" onclick="copyCurrentPageUrl()"><i class="anzhiyufont anzhiyu-icon-link"></i></div></div></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://kaiyiya.github.io" target="_blank">飞向月球的猫</a>！</span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__box"><div class="post-meta__box__tag-list"><a class="post-meta__box__tags" href="/tags/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>论文札记<span class="tagsPageCount">7</span></a><a class="post-meta__box__tags" href="/tags/RAG/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>RAG<span class="tagsPageCount">7</span></a></div></div></div><div class="post_share"><div class="social-share" data-image="https://bu.dusays.com/2026/11/21/6b01b2fcbb8fa.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"/><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer="defer"></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect/"><img class="prev-cover" src="https://bu.dusays.com/2026/11/21/6b01b31030e1b.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect</div></div></a></div><div class="next-post pull-right"><a href="/2026/12/01/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/RAG%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%8A%80%E6%9C%AF%E8%A1%A8/"><img class="next-cover" src="https://bu.dusays.com/2026/11/21/6b01b3111155f.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">RAG 生命周期技术表</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="anzhiyufont anzhiyu-icon-thumbs-up fa-fw" style="font-size: 1.5rem; margin-right: 4px"></i><span>喜欢这篇文章的人也看了</span></div><div class="relatedPosts-list"><div><a href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/" title="Retrieval-Augmented Generation for Large Language Models: A Survey 导读"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b30f69eb2.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-29</div><div class="title">Retrieval-Augmented Generation for Large Language Models: A Survey 导读</div></div></a></div><div><a href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation-%E5%AF%BC%E8%AF%BB/" title="Searching for Best Practices in Retrieval-Augmented Generation 导读"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b30feb533.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-30</div><div class="title">Searching for Best Practices in Retrieval-Augmented Generation 导读</div></div></a></div><div><a href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey/" title="Retrieval-Augmented Generation for Large Language Models: A Survey"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b30f454e8.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-29</div><div class="title">Retrieval-Augmented Generation for Large Language Models: A Survey</div></div></a></div><div><a href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation/" title="Searching for Best Practices in Retrieval-Augmented Generation"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b30fa72aa.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-30</div><div class="title">Searching for Best Practices in Retrieval-Augmented Generation</div></div></a></div><div><a href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect/" title="Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b31030e1b.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-30</div><div class="title">Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect</div></div></a></div><div><a href="/2026/12/01/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/RAG%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%8A%80%E6%9C%AF%E8%A1%A8/" title="RAG 生命周期技术表"><img class="cover" src="https://bu.dusays.com/2026/11/21/6b01b3111155f.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-12-01</div><div class="title">RAG 生命周期技术表</div></div></a></div></div></div><hr/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="anzhiyufont anzhiyu-icon-comments"></i><span> 评论</span></div><div class="comment-randomInfo"><a onclick="anzhiyu.addRandomCommentInfo()" href="javascript:void(0)" style="display: none">匿名评论</a><a href="/privacy" style="margin-left: 4px">隐私政策</a></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="author-info__sayhi" id="author-info__sayhi" onclick="anzhiyu.changeSayHelloText()"></div><div class="author-info-avatar"><img class="avatar-img" src="/img/icon_man.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/><div class="author-status"><img class="g-status" src="https://bu.dusays.com/2023/08/24/64e6ce9c507bb.png" alt="status"/></div></div><div class="author-info__description">Agent 开发 · 企业知识库 · 论文 · 读书与随笔</div><div class="author-info__bottom-group"><a class="author-info__bottom-group-left" href="/"><h1 class="author-info__name">飞向月球的猫</h1><div class="author-info__desc">个人博客</div></a><div class="card-info-social-icons is-center"><a class="social-icon faa-parent animated-hover" href="https://github.com/kaiyiya" target="_blank" title="Github"><i class="anzhiyufont anzhiyu-icon-github"></i></a></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bars"></i><span>文章目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%91%98%E8%A6%81"><span class="toc-number">1.</span> <span class="toc-text">摘要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%BC%95%E8%A8%80"><span class="toc-number">2.</span> <span class="toc-text">1 引言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E7%9B%B8%E5%85%B3%E5%B7%A5%E4%BD%9C"><span class="toc-number">3.</span> <span class="toc-text">2 相关工作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E8%88%AC%E6%80%A7%E7%BB%BC%E8%BF%B0"><span class="toc-number">3.1.</span> <span class="toc-text">一般性综述</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%BE-RAG-%E7%BB%BC%E8%BF%B0"><span class="toc-number">3.2.</span> <span class="toc-text">图 RAG 综述</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93-RAG-%E7%BB%BC%E8%BF%B0"><span class="toc-number">3.3.</span> <span class="toc-text">智能体 RAG 综述</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%92%88%E5%AF%B9%E7%89%B9%E5%AE%9A%E9%97%AE%E9%A2%98%E7%9A%84%E7%BB%BC%E8%BF%B0"><span class="toc-number">3.4.</span> <span class="toc-text">针对特定问题的综述</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%AC%E6%96%87%E7%9A%84%E5%B7%AE%E5%88%AB"><span class="toc-number">3.5.</span> <span class="toc-text">本文的差别</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E7%A6%BB%E7%BA%BF%E7%B4%A2%E5%BC%95"><span class="toc-number">4.</span> <span class="toc-text">3 离线索引</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E5%88%87%E5%9D%97"><span class="toc-number">4.1.</span> <span class="toc-text">3.1 切块</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%BB%B6%E8%BF%9F%E5%88%87%E5%9D%97"><span class="toc-number">4.1.1.</span> <span class="toc-text">延迟切块</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E9%80%82%E5%BA%94%E5%88%87%E5%9D%97"><span class="toc-number">4.1.2.</span> <span class="toc-text">自适应切块</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E6%96%87%E6%A1%A3%E5%A2%9E%E5%BC%BA"><span class="toc-number">4.2.</span> <span class="toc-text">3.2 文档增强</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E9%AB%98%E7%BA%A7%E7%BB%93%E6%9E%84"><span class="toc-number">4.3.</span> <span class="toc-text">3.3 高级结构</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A0%91"><span class="toc-number">4.3.1.</span> <span class="toc-text">树</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9B%BE"><span class="toc-number">4.3.2.</span> <span class="toc-text">图</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%B6%85%E5%9B%BE"><span class="toc-number">4.3.3.</span> <span class="toc-text">超图</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%94%B1%E6%9C%AC%E4%BD%93%E5%BC%95%E5%AF%BC%E7%9A%84%E7%BB%93%E6%9E%84"><span class="toc-number">4.3.4.</span> <span class="toc-text">由本体引导的结构</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E8%AE%A8%E8%AE%BA"><span class="toc-number">4.4.</span> <span class="toc-text">3.4 讨论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E6%A3%80%E7%B4%A2%E5%89%8D%E5%A4%84%E7%90%86"><span class="toc-number">5.</span> <span class="toc-text">4 检索前处理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E8%B7%AF%E7%94%B1"><span class="toc-number">5.1.</span> <span class="toc-text">4.1 路由</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%98%AF%E5%90%A6%E6%A3%80%E7%B4%A2"><span class="toc-number">5.1.1.</span> <span class="toc-text">是否检索</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A3%80%E7%B4%A2%E5%A4%9A%E5%B0%91"><span class="toc-number">5.1.2.</span> <span class="toc-text">检索多少</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E5%93%AA%E4%B8%AA%E6%A8%A1%E5%9E%8B"><span class="toc-number">5.1.3.</span> <span class="toc-text">使用哪个模型</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E6%9F%A5%E8%AF%A2%E5%A2%9E%E5%BC%BA"><span class="toc-number">5.2.</span> <span class="toc-text">4.2 查询增强</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%89%A9%E5%B1%95"><span class="toc-number">5.2.1.</span> <span class="toc-text">扩展</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%94%B9%E5%86%99"><span class="toc-number">5.2.2.</span> <span class="toc-text">改写</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8B%86%E5%88%86"><span class="toc-number">5.2.3.</span> <span class="toc-text">拆分</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E8%AE%A8%E8%AE%BA"><span class="toc-number">5.3.</span> <span class="toc-text">4.3 讨论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E6%A3%80%E7%B4%A2"><span class="toc-number">6.</span> <span class="toc-text">5 检索</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E7%A8%80%E7%96%8F%E6%A3%80%E7%B4%A2"><span class="toc-number">6.1.</span> <span class="toc-text">5.1 稀疏检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E7%A8%A0%E5%AF%86%E6%A3%80%E7%B4%A2"><span class="toc-number">6.2.</span> <span class="toc-text">5.2 稠密检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2"><span class="toc-number">6.3.</span> <span class="toc-text">5.3 混合检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-%E7%BB%93%E6%9E%84%E5%8C%96%E6%A3%80%E7%B4%A2"><span class="toc-number">6.4.</span> <span class="toc-text">5.4 结构化检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-%E8%AE%A8%E8%AE%BA"><span class="toc-number">6.5.</span> <span class="toc-text">5.5 讨论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E6%A3%80%E7%B4%A2%E5%90%8E%E5%A4%84%E7%90%86"><span class="toc-number">7.</span> <span class="toc-text">6 检索后处理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E9%87%8D%E6%8E%92%E5%BA%8F"><span class="toc-number">7.1.</span> <span class="toc-text">6.1 重排序</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%99%AE%E9%80%9A%E9%87%8D%E6%8E%92%E5%BA%8F"><span class="toc-number">7.1.1.</span> <span class="toc-text">普通重排序</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E9%87%8D%E6%8E%92%E5%BA%8F"><span class="toc-number">7.1.2.</span> <span class="toc-text">动态重排序</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E7%B2%BE%E7%82%BC"><span class="toc-number">7.2.</span> <span class="toc-text">6.2 精炼</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8A%BD%E5%8F%96%E4%B8%8E%E5%88%A0%E5%87%8F"><span class="toc-number">7.2.1.</span> <span class="toc-text">抽取与删减</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E8%AF%A2%E6%97%B6%E9%87%8D%E5%BB%BA%E7%BB%93%E6%9E%84"><span class="toc-number">7.2.2.</span> <span class="toc-text">查询时重建结构</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-%E8%9E%8D%E5%90%88"><span class="toc-number">7.3.</span> <span class="toc-text">6.3 融合</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%9B%E5%85%A5%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-number">7.3.1.</span> <span class="toc-text">进入提示词</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%9B%E5%85%A5%E7%BC%96%E7%A0%81%E5%99%A8%E6%88%96-token"><span class="toc-number">7.3.2.</span> <span class="toc-text">进入编码器或 token</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%9B%E5%85%A5%E8%A7%A3%E7%A0%81%E5%88%86%E5%B8%83"><span class="toc-number">7.3.3.</span> <span class="toc-text">进入解码分布</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BF%9B%E5%85%A5%E5%8F%82%E6%95%B0"><span class="toc-number">7.3.4.</span> <span class="toc-text">进入参数</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-%E8%AE%A8%E8%AE%BA"><span class="toc-number">7.4.</span> <span class="toc-text">6.4 讨论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E7%BC%96%E6%8E%92%E4%B8%8E%E5%B7%A5%E4%BD%9C%E6%B5%81"><span class="toc-number">8.</span> <span class="toc-text">7 编排与工作流</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-%E7%BA%BF%E6%80%A7"><span class="toc-number">8.1.</span> <span class="toc-text">7.1 线性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E5%88%86%E6%94%AF"><span class="toc-number">8.2.</span> <span class="toc-text">7.2 分支</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-%E8%BF%AD%E4%BB%A3"><span class="toc-number">8.3.</span> <span class="toc-text">7.3 迭代</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-%E9%80%92%E5%BD%92"><span class="toc-number">8.4.</span> <span class="toc-text">7.4 递归</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-5-%E8%AE%A8%E8%AE%BA"><span class="toc-number">8.5.</span> <span class="toc-text">7.5 讨论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E6%99%BA%E8%83%BD%E4%BD%93-RAG"><span class="toc-number">9.</span> <span class="toc-text">8 智能体 RAG</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-%E5%B8%A6%E8%87%AA%E6%88%91%E5%88%A4%E6%96%AD%E7%9A%84%E6%A3%80%E7%B4%A2"><span class="toc-number">9.1.</span> <span class="toc-text">8.1 带自我判断的检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-%E6%8E%A7%E5%88%B6%E6%A3%80%E7%B4%A2%E8%BF%87%E7%A8%8B"><span class="toc-number">9.2.</span> <span class="toc-text">8.2 控制检索过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-%E5%A4%9A%E4%B8%AA%E6%99%BA%E8%83%BD%E4%BD%93%E5%88%86%E5%B7%A5"><span class="toc-number">9.3.</span> <span class="toc-text">8.3 多个智能体分工</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-4-%E5%AD%A6%E4%B9%A0%E6%A3%80%E7%B4%A2%E7%AD%96%E7%95%A5"><span class="toc-number">9.4.</span> <span class="toc-text">8.4 学习检索策略</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-5-%E8%AE%A8%E8%AE%BA"><span class="toc-number">9.5.</span> <span class="toc-text">8.5 讨论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-%E8%AF%84%E6%B5%8B"><span class="toc-number">10.</span> <span class="toc-text">9 评测</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-%E8%AF%84%E6%B5%8B%E9%9C%80%E8%A6%81%E7%A1%AE%E5%AE%9A%E7%9A%84%E5%9B%9B%E4%B8%AA%E6%96%B9%E9%9D%A2"><span class="toc-number">10.1.</span> <span class="toc-text">9.1 评测需要确定的四个方面</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-%E5%A6%82%E4%BD%95%E8%AF%84%E6%B5%8B%E6%99%BA%E8%83%BD%E4%BD%93%E6%A3%80%E7%B4%A2"><span class="toc-number">10.2.</span> <span class="toc-text">9.2 如何评测智能体检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-%E8%AE%A8%E8%AE%BA"><span class="toc-number">10.3.</span> <span class="toc-text">9.3 讨论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-%E5%BA%94%E7%94%A8"><span class="toc-number">11.</span> <span class="toc-text">10 应用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E8%88%AC%E9%97%AE%E7%AD%94%E4%B8%8E%E4%B8%AA%E6%80%A7%E5%8C%96%E8%BE%85%E5%8A%A9"><span class="toc-number">11.1.</span> <span class="toc-text">一般问答与个性化辅助</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A2%86%E5%9F%9F%E9%97%AE%E7%AD%94"><span class="toc-number">11.2.</span> <span class="toc-text">领域问答</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%91%98%E8%A6%81%E4%B8%8E%E8%B5%84%E6%96%99%E7%BB%BC%E5%90%88"><span class="toc-number">11.3.</span> <span class="toc-text">摘要与资料综合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%85%E5%AE%B9%E7%94%9F%E6%88%90%E4%B8%8E%E7%A7%91%E7%A0%94%E6%9E%84%E6%80%9D"><span class="toc-number">11.4.</span> <span class="toc-text">内容生成与科研构思</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5%E4%B8%8E%E6%96%87%E6%9C%AC%E4%BF%AE%E8%AE%A2"><span class="toc-number">11.5.</span> <span class="toc-text">事实核查与文本修订</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%93%E5%BA%93%E7%BA%A7%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8"><span class="toc-number">11.6.</span> <span class="toc-text">仓库级代码补全</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-%E5%B0%9A%E6%9C%AA%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">12.</span> <span class="toc-text">11 尚未解决的问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%90%E6%9C%AC%E6%8C%89%E6%AF%8F%E6%AC%A1%E6%9F%A5%E8%AF%A2%E8%AE%A1%E7%AE%97"><span class="toc-number">12.1.</span> <span class="toc-text">成本按每次查询计算</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%8D%E8%83%BD%E4%BF%AE%E6%94%B9%E7%B4%A2%E5%BC%95"><span class="toc-number">12.2.</span> <span class="toc-text">智能体不能修改索引</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A3%80%E7%B4%A2%E5%86%B3%E7%AD%96%E7%9A%84%E4%BF%A1%E7%94%A8%E5%88%86%E9%85%8D"><span class="toc-number">12.3.</span> <span class="toc-text">检索决策的信用分配</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E5%87%86%E4%B8%8E%E5%AE%9E%E9%99%85%E4%BB%BB%E5%8A%A1%E4%B8%8D%E5%86%8D%E7%9B%B8%E7%AC%A6"><span class="toc-number">12.4.</span> <span class="toc-text">基准与实际任务不再相符</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-%E7%BB%93%E8%AE%BA"><span class="toc-number">13.</span> <span class="toc-text">12 结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B3%E4%BA%8E%E4%BD%BF%E7%94%A8-AI-%E7%9A%84%E5%A3%B0%E6%98%8E"><span class="toc-number">14.</span> <span class="toc-text">关于使用 AI 的声明</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-history"></i><span>最近发布</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/RAG%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%8A%80%E6%9C%AF%E8%A1%A8/" title="RAG 生命周期技术表"><img src="https://bu.dusays.com/2026/11/21/6b01b3111155f.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="RAG 生命周期技术表"/></a><div class="content"><a class="title" href="/2026/12/01/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/RAG%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%8A%80%E6%9C%AF%E8%A1%A8/" title="RAG 生命周期技术表">RAG 生命周期技术表</a><time datetime="2026-12-01T07:00:00.000Z" title="发表于 2026-12-01 15:00:00">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect-%E5%AF%BC%E8%AF%BB/" title="Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读"><img src="https://bu.dusays.com/2026/11/21/6b01b310b61bb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读"/></a><div class="content"><a class="title" href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-in-the-Agentic-Era-Tradition-Present-and-Prospect-%E5%AF%BC%E8%AF%BB/" title="Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读">Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect 导读</a><time datetime="2026-11-30T06:20:00.000Z" title="发表于 2026-11-30 14:20:00">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation-%E5%AF%BC%E8%AF%BB/" title="Searching for Best Practices in Retrieval-Augmented Generation 导读"><img src="https://bu.dusays.com/2026/11/21/6b01b30feb533.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Searching for Best Practices in Retrieval-Augmented Generation 导读"/></a><div class="content"><a class="title" href="/2026/11/30/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Searching-for-Best-Practices-in-Retrieval-Augmented-Generation-%E5%AF%BC%E8%AF%BB/" title="Searching for Best Practices in Retrieval-Augmented Generation 导读">Searching for Best Practices in Retrieval-Augmented Generation 导读</a><time datetime="2026-11-30T01:15:00.000Z" title="发表于 2026-11-30 09:15:00">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/" title="Retrieval-Augmented Generation for Large Language Models: A Survey 导读"><img src="https://bu.dusays.com/2026/11/21/6b01b30f69eb2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Retrieval-Augmented Generation for Large Language Models: A Survey 导读"/></a><div class="content"><a class="title" href="/2026/11/29/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/RAG%E4%B8%93%E9%A2%98/Retrieval-Augmented-Generation-for-Large-Language-Models-A-Survey-%E5%AF%BC%E8%AF%BB/" title="Retrieval-Augmented Generation for Large Language Models: A Survey 导读">Retrieval-Augmented Generation for Large Language Models: A Survey 导读</a><time datetime="2026-11-29T13:53:00.000Z" title="发表于 2026-11-29 21:53:00">2026-11-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/29/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/ASM-3D-%E6%84%8F%E5%9B%BE%E6%84%9F%E7%9F%A5%E7%9A%84%E4%B8%89%E7%BB%B4%E8%87%AA%E6%88%91%E4%B8%AD%E5%BF%83%E8%A7%86%E7%BA%BF%E9%A2%84%E6%B5%8B/" title="ASM-3D：面向意图感知的三维自我中心视线预测"><img src="https://bu.dusays.com/2026/11/21/6b01b30ebecc6.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ASM-3D：面向意图感知的三维自我中心视线预测"/></a><div class="content"><a class="title" href="/2026/11/29/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/ASM-3D-%E6%84%8F%E5%9B%BE%E6%84%9F%E7%9F%A5%E7%9A%84%E4%B8%89%E7%BB%B4%E8%87%AA%E6%88%91%E4%B8%AD%E5%BF%83%E8%A7%86%E7%BA%BF%E9%A2%84%E6%B5%8B/" title="ASM-3D：面向意图感知的三维自我中心视线预测">ASM-3D：面向意图感知的三维自我中心视线预测</a><time datetime="2026-11-29T03:12:00.000Z" title="发表于 2026-11-29 11:12:00">2026-11-29</time></div></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2025 - 2026 By 飞向月球的猫</div><div id="workboard"><div id="runtimeTextTip"></div></div><p id="ghbdages"><a class="github-badge" target="_blank" href="https://hexo.io/" style="margin-inline:5px" data-title="博客框架为 Hexo" title="博客框架为 Hexo"><img src="https://cdn.jsdelivr.net/npm/anzhiyu-blog@2.1.5/img/badge/Frame-Hexo.svg" alt="博客框架为 Hexo"/></a><a class="github-badge" target="_blank" href="https://blog.anheyu.com/" style="margin-inline:5px" data-title="本站使用安知鱼主题" title="本站使用安知鱼主题"><img src="https://cdn.jsdelivr.net/npm/anzhiyu-theme-static@1.0.9/img/Theme-AnZhiYu-2E67D3.svg" alt="本站使用安知鱼主题"/></a><a class="github-badge" target="_blank" href="https://github.com/kaiyiya/kaiyiya.github.io" style="margin-inline:5px" data-title="站点由 GitHub Pages 托管" title="站点由 GitHub Pages 托管"><img src="https://cdn.jsdelivr.net/npm/anzhiyu-blog@2.1.5/img/badge/Source-Github.svg" alt="站点由 GitHub Pages 托管"/></a><a class="github-badge" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" data-title="本站采用 CC BY-NC-SA 4.0 许可协议" title="本站采用 CC BY-NC-SA 4.0 许可协议"><img src="https://cdn.jsdelivr.net/npm/anzhiyu-blog@2.2.0/img/badge/Copyright-BY-NC-SA.svg" alt="本站采用 CC BY-NC-SA 4.0 许可协议"/></a></p></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">文章</div><div class="length-num">233</div></a><a href="/tags/" title="tag"><div class="headline">标签</div><div class="length-num">39</div></a><a href="/categories/" title="category"><div class="headline">分类</div><div class="length-num">6</div></a></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="显示模式"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>显示模式</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://blog.anheyu.com/" title="博客"><img class="back-menu-item-icon" src="/img/favicon.ico" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://image.anheyu.com/" title="安知鱼图床"><img class="back-menu-item-icon" src="https://image.anheyu.com/favicon.ico" alt="安知鱼图床"/><span class="back-menu-item-text">安知鱼图床</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/ELK/" style="font-size: 0.88rem;">ELK<sup>1</sup></a><a href="/tags/LLM/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">LLM<sup>4</sup></a><a href="/tags/React/" style="font-size: 0.88rem;">React<sup>10</sup></a><a href="/tags/centos7/" style="font-size: 0.88rem;">centos7<sup>1</sup></a><a href="/tags/docker/" style="font-size: 0.88rem;">docker<sup>3</sup></a><a href="/tags/go/" style="font-size: 0.88rem;">go<sup>2</sup></a><a href="/tags/k8s/" style="font-size: 0.88rem;">k8s<sup>4</sup></a><a href="/tags/linux/" style="font-size: 0.88rem;">linux<sup>4</sup></a><a href="/tags/nodejs/" style="font-size: 0.88rem;">nodejs<sup>21</sup></a><a href="/tags/react%E6%BA%90%E7%A0%81/" style="font-size: 0.88rem;">react源码<sup>3</sup></a><a href="/tags/ts/" style="font-size: 0.88rem;">ts<sup>4</sup></a><a href="/tags/uniapp/" style="font-size: 0.88rem;">uniapp<sup>3</sup></a><a href="/tags/%E4%B9%A6%E5%8D%95/" style="font-size: 0.88rem;">书单<sup>1</sup></a><a href="/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">前端开发<sup>76</sup></a><a href="/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">后端开发<sup>36</sup></a><a href="/tags/%E6%88%91%E7%9A%84%E8%AE%BA%E6%96%87/" style="font-size: 0.88rem;">我的论文<sup>2</sup></a><a href="/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">推荐系统<sup>3</sup></a><a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">深度学习<sup>11</sup></a><a href="/tags/%E8%AE%BA%E6%96%87%E6%9C%AD%E8%AE%B0/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">论文札记<sup>7</sup></a><a href="/tags/%E8%AF%BB%E4%B9%A6/" style="font-size: 0.88rem; font-weight: 500; color: var(--anzhiyu-lighttext)">读书<sup>1</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="anzhiyufont anzhiyu-icon-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="anzhiyufont anzhiyu-icon-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="anzhiyufont anzhiyu-icon-comments"></i></a><button id="go-up" type="button" title="回到顶部"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="algolia-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><button class="search-close-button"><i class="anzhiyufont anzhiyu-icon-xmark"></i></button></nav><div class="search-wrap"><div id="algolia-search-input"></div><hr/><div id="algolia-search-results"><div id="algolia-hits"></div><div id="algolia-pagination"></div><div id="algolia-info"><div class="algolia-stats"></div><div class="algolia-poweredBy"></div></div></div></div></div><div id="search-mask"></div></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://y.qq.com/n/ryqq/playlist/8802438608&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.cbd.int/instant.page@5.2.0/instantpage.js" type="module"></script><script src="https://cdn.cbd.int/vanilla-lazyload@17.8.5/dist/lazyload.iife.min.js"></script><script src="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.js"></script><canvas id="universe"></canvas><script async src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/dark/dark.js"></script><script>// 消除控制台打印
+var HoldLog = console.log;
+console.log = function () {};
+let now1 = new Date();
+queueMicrotask(() => {
+  const Log = function () {
+    HoldLog.apply(console, arguments);
+  }; //在恢复前输出日志
+  const grt = new Date("06/01/2025 00:00:00"); //此处修改你的建站时间或者网站上线时间
+  now1.setTime(now1.getTime() + 250);
+  const days = (now1 - grt) / 1000 / 60 / 60 / 24;
+  const dnum = Math.floor(days);
+  const ascll = [
+    `生活明朗, 万物可爱`,
+    `
+
+       █████╗ ███╗   ██╗███████╗██╗  ██╗██╗██╗   ██╗██╗   ██╗
+      ██╔══██╗████╗  ██║╚══███╔╝██║  ██║██║╚██╗ ██╔╝██║   ██║
+      ███████║██╔██╗ ██║  ███╔╝ ███████║██║ ╚████╔╝ ██║   ██║
+      ██╔══██║██║╚██╗██║ ███╔╝  ██╔══██║██║  ╚██╔╝  ██║   ██║
+      ██║  ██║██║ ╚████║███████╗██║  ██║██║   ██║   ╚██████╔╝
+      ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝
+
+        `,
+    "已上线",
+    dnum,
+    "天",
+    "©2025 By 安知鱼 V1.6.14",
+  ];
+  const ascll2 = [`NCC2-036`, `调用前置摄像头拍照成功，识别为【小笨蛋】.`, `Photo captured: `, `🤪`];
+
+  setTimeout(
+    Log.bind(
+      console,
+      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      ""
+    )
+  );
+  setTimeout(
+    Log.bind(
+      console,
+      `%c ${ascll2[0]} %c ${ascll2[1]} %c \n${ascll2[2]} %c\n${ascll2[3]}\n`,
+      "color:white; background-color:#4fd953",
+      "",
+      "",
+      'background:url("https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/tinggge.gif") no-repeat;font-size:450%'
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c WELCOME %c 你好，小笨蛋.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(
+      console,
+      "%c ⚡ Powered by 安知鱼 %c 你正在访问 飞向月球的猫 的博客.",
+      "color:white; background-color:#f0ad4e",
+      ""
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c W23-12 %c 你已打开控制台.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(console, "%c S013-782 %c 你现在正处于监控中.", "color:white; background-color:#d9534f", "")
+  );
+});</script><script async src="/anzhiyu/random.js"></script><script async="async">(function () {
+  var grt = new Date("06/01/2025 00:00:00"); //设置网站上线时间
+  var now = new Date();
+  var dnum;
+  var hnum;
+  var mnum;
+  var snum;
+  var nowHour;
+
+  // 计算并更新天数、小时数、分钟数和秒数
+  function updateTime() {
+    now = new Date(); // 更新 now 的值
+    nowHour = now.getHours(); // 更新 nowHour 的值
+    var days = (now - grt) / 1000 / 60 / 60 / 24;
+    dnum = Math.floor(days);
+    var hours = (now - grt) / 1000 / 60 / 60 - 24 * dnum;
+    hnum = Math.floor(hours);
+    if (String(hnum).length == 1) {
+      hnum = "0" + hnum;
+    }
+    var minutes = (now - grt) / 1000 / 60 - 24 * 60 * dnum - 60 * hnum;
+    mnum = Math.floor(minutes);
+    if (String(mnum).length == 1) {
+      mnum = "0" + mnum;
+    }
+    var seconds = (now - grt) / 1000 - 24 * 60 * 60 * dnum - 60 * 60 * hnum - 60 * mnum;
+    snum = Math.round(seconds);
+    if (String(snum).length == 1) {
+      snum = "0" + snum;
+    }
+  }
+
+  // 更新网页中显示的网站运行时间
+  function updateHtml() {
+    const footer = document.getElementById("footer");
+    if (!footer) return
+    let currentTimeHtml = "";
+    if (nowHour < 18 && nowHour >= 9) {
+      // 如果是上班时间，默认就是"安知鱼-上班摸鱼中.svg"图片，不需要更改
+      currentTimeHtml = `本站居然运行了 ${dnum} 天<span id='runtime'> ${hnum} 小时 ${mnum} 分 ${snum} 秒 </span><i class='anzhiyufont anzhiyu-icon-heartbeat' style='color:red'></i>`;
+    } else {
+      // 如果是下班时间，插入"安知鱼-下班啦.svg"图片
+      let img = document.querySelector("#workboard .workSituationImg");
+      if (img != null) {
+        img.src = "";
+        img.title = "";
+        img.alt = "";
+      }
+
+      currentTimeHtml = `本站居然运行了 ${dnum} 天<span id='runtime'> ${hnum} 小时 ${mnum} 分 ${snum} 秒 </span><i class='anzhiyufont anzhiyu-icon-heartbeat' style='color:red'></i>`;
+    }
+
+    if (document.getElementById("runtimeTextTip")) {
+      document.getElementById("runtimeTextTip").innerHTML = currentTimeHtml;
+    }
+  }
+
+  setInterval(() => {
+    updateTime();
+    updateHtml();
+  }, 1000);
+})();</script><script src="https://cdn.cbd.int/algoliasearch@4.18.0/dist/algoliasearch-lite.umd.js"></script><script src="https://cdn.cbd.int/instantsearch.js@4.60.0/dist/instantsearch.production.min.js"></script><script src="/js/search/algolia.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, '']
+      }
+    }
+  }
+
+  const script = document.createElement('script')
+  script.src = 'https://cdn.cbd.int/mathjax@3.2.2/es5/tex-mml-chtml.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script><script>(() => {
+  const initValine = () => {
+    const valine = new Valine(Object.assign({
+      el: '#vcomment',
+      appId: '9cdEFDShTeEeLXIzDivO7iel-gzGzoHsz',
+      appKey: 'MrAc9UGI8JwDxY4TJjkOqQ2w',
+      avatar: 'mp',
+      serverURLs: '',
+      emojiMaps: "",
+      path: window.location.pathname,
+      visitor: true
+    }, ))
+  }
+
+  const loadValine = async () => {
+    if (typeof Valine === 'function') initValine()
+    else {
+      await getScript('https://cdn.cbd.int/valine@1.5.1/dist/Valine.min.js')
+      initValine()
+    }
+  }
+
+  if ('Valine' === 'Valine' || !true) {
+    if (true) anzhiyu.loadComment(document.getElementById('vcomment'),loadValine)
+    else setTimeout(loadValine, 0)
+  } else {
+    window.loadOtherComment = loadValine
+  }
+})()</script><input type="hidden" name="page-type" id="page-type" value="post"></div><script async data-pjax src="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/waterfall/waterfall.js"></script><script src="/js/qrcode.min.js"></script><script src="/js/anzhiyu/right_click_menu.js"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css"><script async src="https://at.alicdn.com/t/c/font_4942227_qgbgf4yxr5m.js?spm=a313x.manage_type_myprojects.i1.10.3e7e3a81jTvspY&amp;file=font_4942227_qgbgf4yxr5m.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="true" data-click="true"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/canvas-fluttering-ribbon.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="true" src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/canvas-nest.min.js"></script><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.cbd.int/anzhiyu-blog-static@1.0.1/js/APlayer.min.js"></script><script src="https://cdn.cbd.int/hexo-anzhiyu-music@1.0.1/assets/js/Meting2.min.js"></script><script src="https://cdn.cbd.int/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+var pjax = new Pjax({
+  elements: 'a:not([target="_blank"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+})
+
+document.addEventListener('pjax:send', function () {
+  // removeEventListener scroll 
+  anzhiyu.removeGlobalFnEvent('pjax')
+  anzhiyu.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+})
+
+document.addEventListener('pjax:complete', function () {
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+  }
+})</script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>
