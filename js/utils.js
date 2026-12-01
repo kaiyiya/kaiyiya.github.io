@@ -369,7 +369,7 @@ const anzhiyu = (window.anzhiyu = {
           canvas.height = image.height;
           let context = canvas.getContext("2d");
           context.drawImage(image, 0, 0, image.width, image.height);
-          let url = canvas.toDataURL("得到图片的base64编码数据
+          let url = canvas.toDataURL("image/png"); // 得到图片的base64编码数据
           let a = document.createElement("a"); // 生成一个a元素
           let event = new MouseEvent("click"); // 创建一个单击事件
           a.download = name || "photo"; // 设置图片名称
@@ -1317,13 +1317,12 @@ const anzhiyu = (window.anzhiyu = {
   },
   // 切换菜单显示热评
   switchRightClickMenuHotReview: function () {
-    const postComment = document.getElementById("post-comment");
     const menuCommentBarrageDom = document.getElementById("menu-commentBarrage");
-    if (postComment) {
-      menuCommentBarrageDom.style.display = "flex";
-    } else {
-      menuCommentBarrageDom.style.display = "none";
-    }
+    if (!menuCommentBarrageDom) return;
+    const barrageOn =
+      !!document.querySelector(".comment-barrage") ||
+      (typeof GLOBAL_CONFIG !== "undefined" && GLOBAL_CONFIG.commentBarrageConfig);
+    menuCommentBarrageDom.style.display = barrageOn ? "flex" : "none";
   },
   // 切换作者卡片状态文字
   changeSayHelloText: function () {
@@ -1345,7 +1344,7 @@ const anzhiyu = (window.anzhiyu = {
     }
     authorInfoSayHiElement.textContent = randomGreeting;
   },
-};
+});
 
 const anzhiyuPopupManager = {
   queue: [],
@@ -1441,4 +1440,4 @@ const anzhiyuPopupManager = {
       this.processQueue();
     }, duration);
   },
-});
+};

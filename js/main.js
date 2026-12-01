@@ -1713,6 +1713,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 处理右键
     $rightMenu = document.getElementById("rightMenu");
+    const menuDarkmodeText = $rightMenu && $rightMenu.querySelector(".menu-darkmode-text");
+    if (menuDarkmodeText) {
+      menuDarkmodeText.textContent =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "浅色模式" : "深色模式";
+    }
     addDarkModeEventListener("menu-darkmode");
     addDarkModeEventListener("sidebar", ".darkmode_switchbutton");
 

@@ -1,5 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
-  const { defaultEncoding, translateDelay, msgToTraditionalChinese, msgToSimplifiedChinese } = GLOBAL_CONFIG.translate
+  const {
+    defaultEncoding,
+    translateDelay,
+    msgToTraditionalChinese,
+    msgToSimplifiedChinese,
+    rightMenuMsgToTraditionalChinese,
+    rightMenuMsgToSimplifiedChinese
+  } = GLOBAL_CONFIG.translate
   const snackbarData = GLOBAL_CONFIG.Snackbar
   let currentEncoding = defaultEncoding
   const targetEncodingCookie = 'translate-chn-cht'
@@ -30,7 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const obj = objs.item(i)
       if (
         '||BR|HR|'.indexOf('|' + obj.tagName + '|') > 0 ||
-        obj === translateButtonObject
+        obj === translateButtonObject ||
+        obj === translateRightMenuButtonObject
       ) {
         continue
       }
@@ -52,20 +60,26 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
   function translatePage () {
+    let menuText = ''
     if (targetEncoding === 1) {
       currentEncoding = 1
       targetEncoding = 2
-      translateButtonObject.textContent = msgToTraditionalChinese
+      if (translateButtonObject) translateButtonObject.textContent = msgToTraditionalChinese
+      menuText = rightMenuMsgToTraditionalChinese || msgToTraditionalChinese
       isSnackbar && anzhiyu.snackbarShow(snackbarData.cht_to_chs)
     } else if (targetEncoding === 2) {
       currentEncoding = 2
       targetEncoding = 1
-      translateButtonObject.textContent = msgToSimplifiedChinese
+      if (translateButtonObject) translateButtonObject.textContent = msgToSimplifiedChinese
+      menuText = rightMenuMsgToSimplifiedChinese || msgToSimplifiedChinese
       isSnackbar && anzhiyu.snackbarShow(snackbarData.chs_to_cht)
     }
     saveToLocal.set(targetEncodingCookie, targetEncoding, 2)
     setLang()
     translateBody()
+    if (translateRightMenuButtonObject && menuText) {
+      translateRightMenuButtonObject.textContent = menuText
+    }
   }
 
   function JTPYStr () {
@@ -104,13 +118,16 @@ document.addEventListener('DOMContentLoaded', function () {
     if (translateButtonObject || translateRightMenuButtonObject) {
       if (currentEncoding !== targetEncoding) {
         const textContent = targetEncoding === 1 ? msgToSimplifiedChinese : msgToTraditionalChinese;
+        const menuText = targetEncoding === 1
+          ? (rightMenuMsgToSimplifiedChinese || msgToSimplifiedChinese)
+          : (rightMenuMsgToTraditionalChinese || msgToTraditionalChinese);
 
         if (translateButtonObject) {
           translateButtonObject.textContent = textContent;
         }
 
         if (translateRightMenuButtonObject) {
-          translateRightMenuButtonObject.textContent = textContent;
+          translateRightMenuButtonObject.textContent = menuText;
         }
 
         setLang();
